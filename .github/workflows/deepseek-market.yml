@@ -1,0 +1,28 @@
+name: A4 DeepSeek market test
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ai-market
+  cancel-in-progress: false
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test DeepSeek live search
+        id: test
+        run: python3 scripts/deepseek_market.py
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+      - name: Save report or diagnostic
+        if: always()
+        run: |
+          git config user.name "market-data-bot"
+          git config user.email "market-data-bot@users.noreply.github.com"
+          git add ai-market.json
+          git diff --cached --quiet || git commit -m "Refresh DeepSeek market research"
+          git pull --rebase
+          git push
