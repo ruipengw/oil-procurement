@@ -16,7 +16,7 @@ jobs:
         id: test
         run: python3 scripts/deepseek_market.py
         env:
-          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY || secrets.DEEPSEEK }}
       - name: Save report or diagnostic
         if: always()
         run: |
