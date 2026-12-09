@@ -1,0 +1,28 @@
+name: A4.4 Market acquisition audit
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: market-audit
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit 21 indicators
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY || secrets.DEEPSEEK }}
+        run: python3 scripts/market_audit.py
+      - name: Save audit
+        if: always()
+        run: |
+          if [ ! -f market-audit.json ]; then exit 1; fi
+          git config user.name "market-data-bot"
+          git config user.email "market-data-bot@users.noreply.github.com"
+          git add market-audit.json
+          git diff --cached --quiet || git commit -m "Save market acquisition audit"
+          git pull --rebase
+          git push
