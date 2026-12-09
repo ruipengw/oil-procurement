@@ -1,0 +1,24 @@
+name: Update public market data
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 0,2,6,9 * * *'
+    - cron: '0 4,15 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: market-update
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/update_market.py
+      - name: Save data
+        run: |
+          git config user.name "market-data-bot"
+          git config user.email "market-data-bot@users.noreply.github.com"
+          git add market.json
+          git diff --cached --quiet || git commit -m "Refresh public market data"
+          git push
