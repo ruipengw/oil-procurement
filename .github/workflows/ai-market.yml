@@ -1,0 +1,28 @@
+name: A3 AI market research
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 0,9 * * *'
+    - cron: '0 4 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: ai-market
+  cancel-in-progress: false
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/ai_market.py
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+      - run: |
+          git config user.name "market-data-bot"
+          git config user.email "market-data-bot@users.noreply.github.com"
+          git add ai-market.json
+          git diff --cached --quiet || git commit -m "Refresh A3 public research"
+          git pull --rebase
+          git push
