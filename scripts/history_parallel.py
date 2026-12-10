@@ -10,14 +10,17 @@ def token(task):
     return hashlib.sha256(json.dumps(task,sort_keys=True).encode()).hexdigest()
 def execute(task):
     g,a,b,ids=task
+    accumulated={}
+    stats={}
     for attempt in range(3):
         try:
             rows,stats=collect(g,date.fromisoformat(a),date.fromisoformat(b),ids)
-            if rows and stats.get("response_status")=="completed" and all(any(x.get("id")==i and not x.get("issues") for x in rows) for i in ids.split()): return {"rows":rows,"stats":stats,"status":"complete"}
+            for x in rows: accumulated[token({k:v for k,v in x.items() if k not in ("raw_path","collected_at")})]=x
+            if rows and stats.get("response_status")=="completed" and all(any(x.get("id")==i and not x.get("issues") for x in rows) for i in ids.split()): return {"rows":list(accumulated.values()),"stats":stats,"status":"complete"}
         except Exception as e:
             stats={"error":type(e).__name__,"http_status":getattr(e,"code",None)}
         time.sleep(2**attempt)
-    return {"rows":locals().get("rows",[]),"stats":stats,"status":"retry"}
+    return {"rows":list(accumulated.values()),"stats":stats,"status":"retry"}
 def main():
     report=audit()
     batches={}
