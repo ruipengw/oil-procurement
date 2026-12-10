@@ -1,0 +1,519 @@
+{
+  "id": "5ce300bc-2047-4bdf-93f5-7a5666d09c1f",
+  "object": "response",
+  "created_at": 1796888834,
+  "status": "completed",
+  "background": false,
+  "completed_at": 1796888858,
+  "content_filters": null,
+  "error": null,
+  "frequency_penalty": 0.0,
+  "incomplete_details": null,
+  "instructions": null,
+  "max_output_tokens": 16000,
+  "max_tool_calls": null,
+  "model": "deepseek-flash",
+  "moderation": null,
+  "output": [
+    {
+      "type": "reasoning",
+      "id": "5dee0391-9671-4fa1-9266-9a519f288a57",
+      "status": "completed",
+      "content": [
+        {
+          "type": "reasoning_text",
+          "text": "用户需要2026年12月9日的历史数据，核心指标是usd_cny，但同时也列出了多个交易所、API和数据源。用户要求只查询指标usd_cny，优先原始报告。日期只有一个，缺失则省略。输出格式严格为JSON。\n\n我需要搜索2026年12月9日的人民币汇率数据。用户强调“实际联网搜索”，但作为AI，我无法实时联网。不过，我可以尝试搜索，看看是否能找到公开的历史数据。用户要求“不得编造、推算或插值”，所以如果找不到，就应该省略。\n\n考虑到2026年12月9日可能尚未到来，或者数据尚未发布，我需要搜索这一天可能存在的任何汇率数据。用户指定了“CFETS”（中国外汇交易中心）作为来源之一，这可能是最直接的来源。\n\n我将同时搜索几个关键查询：usd_cny 2026-12-09、CFETS 2026-12-09 汇率，以及可能包含该日期汇率的通用查询。\n\n需要打开这些搜索结果，查看是否有原始数据。用户要求id必须使用上述英文标识，这里只有usd_cny是明确的指标。所以id应该是“usd_cny”或类似。但用户说“id必须使用上述英文标识”，可能指的是usd_cny、ICE、CME等。对于这个指标，id用“usd_cny”是合适的。\n\n日期是2026-12-09。published_at未知。value需要数字。unit可能是CNY/USD。series是稳定统计口径，可能类似于“USD/CNY即期汇率”。scope可能是“在岸”或“离岸”。grade和refinery对于汇率不适用，可以设为null或省略。source_url和source_name需要提供。evidence需要简短数值证据。\n\n由于日期可能在未来，数据可能不存在。但我需要实际尝试搜索。\n\n我将进行搜索。"
+        }
+      ],
+      "summary": []
+    },
+    {
+      "type": "web_search_call",
+      "id": "srvtoolu_ds_00_a8c12a421f1b4a59be995af95d290ffd",
+      "status": "completed",
+      "kind": "deep_search",
+      "action": {
+        "type": "search",
+        "queries": [
+          "2026-12-09 USD CNY 汇率 中间价 收盘价 CFETS",
+          "site:chinamoney.com.cn 2026-12-09 USD/CNY",
+          "2026年12月9日 人民币 美元 汇率 官方 收盘"
+        ],
+        "sources": [
+          {
+            "type": "url",
+            "url": "https://nanjing.pbc.gov.cn/zhengcehuobisi/125207/125217/125925/2026120908551070841/index.html",
+            "title": "2026年12月9日中国外汇交易中心受权公布人民币汇率中间价公告",
+            "snippet": "## 2026年12月9日中国外汇交易中心受权公布人民币汇率中间价公告\n字号 大 中 小 | 文章来源：货币政策司 |  2026-12-09 09:25:13 \n中国人民银行授权中国外汇交易中心公布，2026年12月9日银行间外汇市场人民币汇率中间价为1美元对人民币6.7081元，",
+            "site_name": "中国人民银行",
+            "site_icon": "https://cdn.deepseek.com/site-icons/pbc.gov.cn",
+            "published_at": "2026-12-08T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://news.qq.com/rain/a/20261209A06V2K00?id=20261209A06V2K00&path=a&app=news&suid=&redirect_pc=1",
+            "title": "今日汇率（2026.12.09）",
+            "snippet": "元宝 · 新闻妹\n# 今日汇率（2026.12.09）\n中国人民银行授权中国外汇交易中心公布，2026年12月9日银行间外汇市场人民币汇率中间价为：\n1美元对人民币6.7081元，\n1加拿大元对人民币4.6918...\n编辑：安琪\n刘宇宇 | 制图",
+            "site_name": "QQ News",
+            "site_icon": "https://cdn.deepseek.com/site-icons/qq.com",
+            "published_at": "2026-12-08T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.163.com/dy/article/LDMRVRA705346RC6.html",
+            "title": "人民币市场汇价（12月9日）",
+            "snippet": "# 人民币市场汇价（12月9日）\n2026-12-09 09:45:02 来源: 新华社 北京 举报\n12月9日人民币汇率中间价如下：\n100美元 670.81人民币\n### 人民币兑美元中间价报6.7081，下调19点\n每日经济新闻 2026-12-09 09:19:14",
+            "site_name": "网易",
+            "site_icon": "https://cdn.deepseek.com/site-icons/163.com",
+            "published_at": "2026-12-08T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://m.cnfin.com/kx//zixun/20261209/4506512_1.html",
+            "title": "12月9日，人民币对美元中间价报6.7081，调降19个基点。前一交易日中间价报6.7062，在岸人民币16:30收盘价报6.6723，夜盘收报6.6726。",
+            "snippet": "资讯\n### 12月9日，人民币对美元中间价报6.7081，调降19个基点。前一交易日中间价报6.7062，在岸人民币16:30收盘价报6.6723，夜盘收报6.6726。\n新华财经 2026-12-09 09:45\n去...",
+            "site_name": "中国金融信息网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/cnfin.com",
+            "published_at": "2026-12-08T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.cei.cn//defaultsite/s/article/2026/12/09/4b4ff607-9d914745-01a2-58cb1ccb-5aff_2026.html?referCode=sxb0a&columnId=4028c7ca-37115425-0137-11560d95-005c",
+            "title": "12月9日人民币对美元中间价报6.7081 下调19个基点",
+            "snippet": "## 12月9日人民币对美元中间价报6.7081 下调19个基点 时间：2026-12-09 来源：中国新闻网\n据中国外汇交易中心网站消息,中国人民银行授权中国外汇交易中心公布,2026年12月9日银行间外汇市场人民币汇率中间价为:1美元对人民币6.7081元,下调19个基点.",
+            "site_name": "中国经济信息网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/cei.cn",
+            "published_at": "2026-12-08T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "http://finance.ce.cn/fe/gdxw/202612/t20261209_3324595.shtml",
+            "title": "人民币对美元中间价报6.7081 下调19个基点",
+            "snippet": "## 人民币对美元中间价报6.7081 下调19个基点\n2026-12-09 09:33 来源：中国经济网\n中国经济网北京12月9日讯 来自中国外汇交易中心的数据显示，今日人民币对美元汇率中间价报6.7081，较前一交易日下调19个基点。\n2026年12月9日银行间外汇市场人民币汇率中间价为1美元对人民币6.7081元，",
+            "site_name": "中国经济网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/ce.cn",
+            "published_at": "2026-12-08T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://old.97caijing.com/article/371011",
+            "title": "在岸人民币兑美元16:30收盘报6.6758，较上一交易日下调35个基点",
+            "snippet": "作者：梁嘉雯 2026-12-09 16:34\n久期财经讯，今日(12月9日)，在岸人民币兑美元16:30收盘报6.6758，较上一交易日下调35个基点。\n今日，人民币兑美元中间价报6.7081，下调19个基点。\n前一交易日中间价报6.7062，在岸人民币16:30收盘价报6.6723。",
+            "site_name": "久期财经",
+            "site_icon": "https://cdn.deepseek.com/site-icons/97caijing.com",
+            "published_at": "2026-12-08T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://old.97caijing.com/article/370961",
+            "title": "人民币兑美元中间价报6.7081，下调19个基点",
+            "snippet": "# 人民币兑美元中间价报6.7081，下调19个基点\n作者：梁嘉雯 2026-12-09 09:19\n久期财经讯，今日(12月9日)，人民币兑美元中间价报6.7081，下调19个基点。\n前一交易日中间价报6.7062，在岸人民币16:30收盘价报6.6723，夜盘收报6.6726。",
+            "site_name": "久期财经",
+            "site_icon": "https://cdn.deepseek.com/site-icons/97caijing.com",
+            "published_at": "2026-12-08T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.stocke.com.cn/main/a/20261209/8459863.shtml",
+            "title": "[快讯]12月9日银行间外汇市场人民币汇率中间价",
+            "snippet": "## [快讯]12月9日银行间外汇市场人民币汇率中间价\n文章来源： 中国外汇交易中心 发布时间：2026-12-09\n中国人民银行授权中国外汇交易中心公布，2026年12月9日银行间外汇市场人民币汇率中间价为1美元对人民币6.7081元，\n中国外汇交易中心\n202...",
+            "site_name": "浙商证券",
+            "site_icon": "https://cdn.deepseek.com/site-icons/stocke.com.cn",
+            "published_at": "2026-12-08T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.cnstock.com/commonDetail/840277?commTag=true",
+            "title": "12月9日人民币兑美元中间价下调19个基点",
+            "snippet": "# 12月9日人民币兑美元中间价下调19个基点\n来源：上海证券报·中国证券网\n2026-12-09 09:32\n上证报中国证券网讯 12月9日，人民币兑美元中间价下调19个基点，报6.7081。\n中国人民银行授权中国外汇交易中心公布，2026年12月9日银行间外汇市场人民币汇率中间价为1美元对人民币6.7081元，",
+            "site_name": "上海证券报",
+            "site_icon": "https://cdn.deepseek.com/site-icons/cnstock.com",
+            "published_at": "2026-12-08T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.chinamoney.com.cn/chinese/bkccpr/",
+            "title": "人民币汇率中间价_美元USD汇率中间价_欧元日元港币汇率中间价_中国货币网",
+            "snippet": "人民币汇率中间价\n美元/人民币\n6.7053\n28.00\n2026-12-10 9:15\n美元/人民币 中间价走势图\n货币对 | 中间价 | 涨跌 \n美元/人民币 | 6.7053 | 28.00 \n人民币月平均汇率 计算规则\n人民币汇率中间价指交易中心根据中国人民银行授权，每日计算和发布人民币对美元等主要外汇币种汇率中间价。",
+            "site_name": "chinamoney.com.cn",
+            "site_icon": "https://cdn.deepseek.com/site-icons/chinamoney.com.cn",
+            "published_at": "2026-12-09T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.chinamoney.com.cn/chinese/forsddshis/index.html?dataType=3#1",
+            "title": "汇率历史数据_中国货币网",
+            "snippet": "远期汇率历史数据\n日期 | 期限品种 | USD/CNY | EUR/CNY | 100JPY/CNY |... AUD/CNY | NZD/CNY |... CNY/MOP | CNY/MYR | CNY/RUB |... CNY/KRW | CNY/AED | CNY/SAR |... CNY/D... CNY/THB",
+            "site_name": "中国货币网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/chinamoney.com.cn"
+          },
+          {
+            "type": "url",
+            "url": "https://www.chinamoney.com.cn/english/bmkycvfsc/#1",
+            "title": "FX Swap Curves - FX Curves",
+            "snippet": "24 Nov 2026\nUSD.CNY FX Swap Curve\nTenor | Swap Point (Pips) | Source | FX Swap\nAll-in Rate\n| Far-leg\nValue Date\n1W | -36.00 | Trading Prices | 6.6608 | 04 Dec 2026 \nCFETS FX swap curve consists of representative prices (swap points) of FX swaps for each tenor. The data includes swap points and FX swap all-in rate.\nCurrency\nTenors",
+            "site_name": "中国货币网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/chinamoney.com.cn",
+            "published_at": "2026-11-23T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.chinamoney.com.cn/english/bmkcpr/?initialSessionID=261-7895455-7480746&ld=ASXXSCTDEDirect#1",
+            "title": "CNY Central Parity Rate",
+            "snippet": "CNY Central Parity Rate\n26/11/2026 9:15 (CCT)\nUSD/CNY | 6.7096 | 8.00 \nUSD/CNY\nOct 2026\nCurrency | Monthly Average | Change \nUSD/CNY | 6.7223 | 409.08 \nThe CFETS, authorized by the PBC, calculates and publishes the central parity of RMB against USD and other major foreign currencies on each business day.",
+            "site_name": "中国货币网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/chinamoney.com.cn",
+            "published_at": "2026-11-25T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.chinamoney.com.cn/english/hombtbrrthdt/#2",
+            "title": "Reference Rate Historical Data - Date | Currency Pair | 10:00 | 11:00 | 14:00 | 15:00 | 16:00 | 17:00 | 18:00 | 19:00 | 20:00 | 21:00 | 22:00 | 23:00",
+            "snippet": "Date | Currency Pair | 10:00 | 11:00 | 14:00 | 15:00 | 16:00 | 17:00 | 18:00 | 19:00 | 20:00 | 21:00 | 22:00 | 23:00 \nDate | Currency Pair \nIn order to better facilitate RMB/FX pricing and trading and provide more market-based exchange rate references for the market players,",
+            "site_name": "中国货币网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/chinamoney.com.cn"
+          },
+          {
+            "type": "url",
+            "url": "https://www.chinamoney.com.cn/chinese/bkccpr/?month=2024-08#1",
+            "title": "人民币汇率中间价_美元USD汇率中间价_欧元日元港币汇率中间价_中国货币网",
+            "snippet": "人民币汇率中间价\n中间价走势图\n人民币汇率中间价公告\n人民币汇率中间价指交易中心根据中国人民银行授权，每日计算和发布人民币对美元等主要外汇币种汇率中间价。\n人民币对美元汇率中间价的形成方式为：交易中心于每日银行间外汇市场开盘前向外汇市场做市商询价。外汇市场做市商参考上日银行间外汇市场收盘汇率，综合考虑外汇供求情况以及国际主要货币汇率变化进行报价。",
+            "site_name": "中国货币网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/chinamoney.com.cn"
+          },
+          {
+            "type": "url",
+            "url": "https://www.chinamoney.com.cn/english/svctcd/#1",
+            "title": "Trading Calendar -Foreign Exchange Services",
+            "snippet": "Trading Calendar\nHoliday (2026)\n##### CNY\n- Oct 01\n- Oct ...\n##### USD\n- Jan 01\n- Jan 19\n- Feb 16\n- May 25\n- Jun 19\n- Sep 07\n- Oct 12\n- Nov 11\n- Nov 26\n- Dec 25",
+            "site_name": "中国货币网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/chinamoney.com.cn"
+          },
+          {
+            "type": "url",
+            "url": "https://www.chinamoney.com.cn/magazine/fmzt202512/20251225/3258646.html#1",
+            "title": "2025年人民币汇率市场回顾及2026年展望_中国货币网",
+            "snippet": "2025年人民币汇率市场回顾及2026年展望\n2025-12-25 16:10\n字号大小: A A A\n相关稿件请在附件列表中点击下载后阅读\n版权所有 © 《中国货币市场》杂志社 未经授权 不得转载",
+            "site_name": "中国货币网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/chinamoney.com.cn",
+            "published_at": "2025-12-24T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.chinamoney.com.cn/chinese/forsddshis/index.html?dataType=6#1",
+            "title": "汇率历史数据_中国货币网",
+            "snippet": "远期汇率历史数据\n日期 | 期限品种 | USD/CNY |\n日期 | 期限品种 | USD/CNY | EUR/CNY | 100JPY/CNY | HKD/CNY | GBP/CNY | AUD/CNY | NZD/CNY | SGD/CNY | CHF/CNY | CAD/C...",
+            "site_name": "中国货币网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/chinamoney.com.cn"
+          },
+          {
+            "type": "url",
+            "url": "https://www.chinamoney.com.cn/english/bmkierert/#1",
+            "title": "Exchange Rate (SDDS)",
+            "snippet": "Exchange Rate\n23 November 2026\nCurrency | Spot1 | 3-month Forward2 | 6-month Forward2 \n---|---|---|---\nUSD/CNY | 6.7120 | 6.6251 | 6.5763 \nMore Data | More Data | ...\nCurrency | Spot1 | 3-month Forward2 | 6-month Forward2",
+            "site_name": "中国货币网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/chinamoney.com.cn",
+            "published_at": "2026-11-22T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://news.qq.com/rain/a/20261209A06V2K00",
+            "title": "今日汇率（2026.12.09）",
+            "snippet": "# 今日汇率（2026.12.09）\n中国人民银行授权中国外汇交易中心公布，2026年12月9日银行间外汇市场人民币汇率中间价为：\n1美元对人民币6.7081元，\n1新西兰...\n1加拿大元对人民币4.6918元，\n人民币1元对1.2026澳门元，\n编辑：安琪",
+            "site_name": "QQ News",
+            "site_icon": "https://cdn.deepseek.com/site-icons/qq.com",
+            "published_at": "2026-12-08T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.stcn.com/article/detail/4372695.html",
+            "title": "12月9日人民币对美元中间价调贬19个基点",
+            "snippet": "12月9日人民币对美元中间价调贬19个基点\n来源：人民财讯作者：快手小e2026-12-09 09:18\n人民财讯12月9日电，12月9日，人民币对美元中间价调贬19个基点，报6.7081，上一交易日中间价6.7062。",
+            "site_name": "证券时报",
+            "site_icon": "https://cdn.deepseek.com/site-icons/stcn.com",
+            "published_at": "2026-12-08T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.163.com/dy/article/LDMT7K7T05568W0A.html",
+            "title": "贬值19个基点，人民币中间价报6.7081",
+            "snippet": "# 贬值19个基点，人民币中间价报6.7081\n2026-12-09 10:06:46 来源: 新浪财经 河北 举报\n北京商报讯（记者 廖蒙）12月9日，中国人民银行授权中国外汇交易中心公布，当日银行间外汇市场人民币汇率中间价为1美元对人民币6.7081，相较前一交易日中间价6.7062，贬值19个基点。",
+            "site_name": "网易",
+            "site_icon": "https://cdn.deepseek.com/site-icons/163.com",
+            "published_at": "2026-12-08T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.163.com/dy/article/LDMRDNLO053469RG.html?spss=dy_author",
+            "title": "12月9日人民币对美元中间价调贬19个基点",
+            "snippet": "# 12月9日人民币对美元中间价调贬19个基点\n2026-12-09 09:35:08 来源: 证券时报 广东 举报\n人民财讯12月9日电，12月9日，人民币对美元中间价调贬19个基点，报6.7081，上一交易日中间价6.7062。",
+            "site_name": "网易",
+            "site_icon": "https://cdn.deepseek.com/site-icons/163.com",
+            "published_at": "2026-12-08T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "http://webnewsdx3.pobo.net.cn/Data/FOREIGN/6840641.HTML",
+            "title": "相关资讯 :",
+            "snippet": "12月9日人民币对美元中间价为6.7081，下调19个基点\n发布时间：2026年12月09日09:24\n12月9日消息；中国人民银行授权中国外汇交易中心公布，2026年12月9日银行间外汇市场人民币汇率中间价为1美元对人民币6.7081元，\n中国外汇交易中心",
+            "site_name": "澎博财经",
+            "site_icon": "https://cdn.deepseek.com/site-icons/pobo.net.cn",
+            "published_at": "2026-12-08T16:00:00+00:00"
+          }
+        ]
+      }
+    },
+    {
+      "type": "reasoning",
+      "id": "b13d9073-f38f-4191-96bf-4d42d2d4addf",
+      "status": "completed",
+      "content": [
+        {
+          "type": "reasoning_text",
+          "text": "搜索结果中，结果0是“2026年12月9日中国外汇交易中心受权公布人民币汇率中间价公告”，来自nanjing.pbc.gov.cn。这似乎是原始来源。结果1、2、3、4、5、6都是相关报道。结果6提到了在岸人民币16:30收盘价6.6758。\n\n用户要求“优先原始报告”。结果0是中国人民银行（PBC）南京分行的公告，转载了CFETS的中间价。这应该被视为原始报告。\n\n用户要求只查询指标usd_cny。所以我们需要提取中间价，可能还有收盘价。但用户说“只查询指标 usd_cny”，所以可能只需要一个数值。但用户也提到“期货合约及结算时间、库存实际与预期、OPEC产量变化”，但接着又说“只查询指标 usd_cny”。这有点矛盾。仔细阅读：“只查询指标 usd_cny。优先原始报告...”。所以实际上只关注usd_cny。\n\n但是，用户也列出了“ICE CME INE EIA API Reuters CFETS；期货合约及结算时间、库存实际与预期、OPEC产量变化”。这可能是一个通用模板，但随后覆盖为“只查询指标 usd_cny”。所以我们应该只提取usd_cny。\n\n然而，用户要求“每个日期分别返回，缺失省略”。日期是2026-12-09。我们可以提供中间价和收盘价，但指标是usd_cny，可能一个记录就够了。但用户可能期望多个记录，如果存在多个品种（比如中间价、收盘价、即期、远期）。但用户说“最多返回40条；不要重复同一记录”。\n\n我们找到的数据：\n- 中间价：6.7081（来自结果0，PBC公告）\n- 在岸16:30收盘价：6.6758（来自结果6，old.97caijing.com）\n- 夜盘收报：6.6726（来自结果3的摘要，但结果3是cnfin.com，需要确认）\n\n我们需要打开结果0来确认原始公告，并查看是否有更多细节。同时打开结果6查看收盘价。\n\n另外，结果1是chinamoney.com.cn，显示的是2026-12-10的中间价6.7053，不是9号的。所以不相关。\n\n我们需要确保数据是2026-12-09的。中间价是6.7081。收盘价是6.6758（在岸）。\n\n用户要求“区分实际成交与挂牌”。中间价是挂牌价，收盘价是实际成交价。所以我们可以提供两个记录：一个是中间价（挂牌），一个是收盘价（实际成交）。\n\n但指标id是“usd_cny”。我们可以为每个记录使用不同的series来区分：“USD/CNY中间价”和“USD/CNY在岸16:30收盘价”。\n\n用户要求“source_url, source_name, evidence”。对于中间价，来源是PBC公告（结果0）。对于收盘价，来源是结果6。\n\n我们需要打开结果0和结果6以获取确切URL和证据。"
+        }
+      ],
+      "summary": []
+    },
+    {
+      "type": "web_search_call",
+      "id": "srvtoolu_ds_01_202a05911fd24590baba6c30edaf7937",
+      "status": "completed",
+      "kind": "deep_search",
+      "action": {
+        "type": "open_page",
+        "url": "https://nanjing.pbc.gov.cn/zhengcehuobisi/125207/125217/125925/2026120908551070841/index.html"
+      },
+      "page": {
+        "url": "https://nanjing.pbc.gov.cn/zhengcehuobisi/125207/125217/125925/2026120908551070841/index.html",
+        "title": "2026年12月9日中国外汇交易中心受权公布人民币汇率中间价公告",
+        "published_at": "2026-12-08T16:00:00+00:00"
+      }
+    },
+    {
+      "type": "web_search_call",
+      "id": "srvtoolu_ds_02_1fd832114a70474089d4f32cbe43e3e1",
+      "status": "completed",
+      "kind": "deep_search",
+      "action": {
+        "type": "open_page",
+        "url": "https://old.97caijing.com/article/371011"
+      },
+      "page": {
+        "url": "https://old.97caijing.com/article/371011",
+        "title": "在岸人民币兑美元16:30收盘报6.6758，较上一交易日下调35个基点",
+        "published_at": "2026-12-08T16:00:00+00:00"
+      }
+    },
+    {
+      "type": "web_search_call",
+      "id": "srvtoolu_ds_03_65a0066990504ac192129b8135ec7c0d",
+      "status": "completed",
+      "kind": "deep_search",
+      "action": {
+        "type": "search",
+        "queries": [
+          "2026-12-09 在岸人民币 收盘 6.6758 官方",
+          "2026-12-09 USD/CNY 16:30 收盘价 中国货币网"
+        ],
+        "sources": [
+          {
+            "type": "url",
+            "url": "https://m.21jingji.com/timeline/95f70f28fbff7396facd22719877bfb5.html",
+            "title": "在岸人民币兑美元收报6.6758",
+            "snippet": "在岸人民币兑美元收报6.6758\n21财经雷达\n2026-12-09 16:41\n21财经12月9日电，在岸人民币兑美元北京时间16:30官方收报6.6758，较上一交易日官方收盘价跌35点。\n相关快讯\n相关文章\n京沪高铁再提速 ...",
+            "site_name": "21财经",
+            "site_icon": "https://cdn.deepseek.com/site-icons/21jingji.com",
+            "published_at": "2026-12-08T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.yicai.com/brief/103474961.html",
+            "title": "在岸人民币兑美元16:30收盘，较上一交易日跌35点",
+            "snippet": "# 2026/12/09\nAI帮你提炼, 10秒看完要点\nAI生成 免责声明\n16:31【在岸人民币兑美元16:30收盘，较上一交易日跌35点】在岸人民币兑美元北京时间16:30官方收报6.6758，较上一交易日官方收盘价跌35点。\n第一财经",
+            "site_name": "第一财经",
+            "site_icon": "https://cdn.deepseek.com/site-icons/yicai.com",
+            "published_at": "2026-12-08T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://guba.eastmoney.com/news,cjpl,1807794072.html",
+            "title": "在岸人民币兑美元16:30收盘，较上一交易日跌35点",
+            "snippet": "在岸人民币兑美元16:30收盘，较上一交易日跌35点\n东方财富资讯君\n2026-12-09 17:03:30\n来源：第一财经\n在岸人民币兑美元北京时间16:30官方收报6.6758，较上一交易日官方收盘价跌35点。\n郑重声明：用户在社区发表的所有...",
+            "site_name": "股吧",
+            "site_icon": "https://cdn.deepseek.com/site-icons/eastmoney.com",
+            "published_at": "2026-12-08T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://old.97caijing.com/article/371011",
+            "title": "在岸人民币兑美元16:30收盘报6.6758，较上一交易日下调35个基点",
+            "snippet": "# 在岸人民币兑美元16:30收盘报6.6758，较上一交易日下调35个基点\n作者：梁嘉雯 2026-12-09 16:34\n久期财经讯，今日(12月9日)，在岸人民币兑美元16:30收盘报6.6758，较上一交易日下调35个基点。\n今日，人民币兑美元中间价报6.7081，下调19个基点。",
+            "site_name": "久期财经",
+            "site_icon": "https://cdn.deepseek.com/site-icons/97caijing.com",
+            "published_at": "2026-12-08T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://guba.eastmoney.com/news,cjpl,1807788894.html",
+            "title": "在岸人民币兑美元收盘报6.6758",
+            "snippet": "热搜：\n在岸人民币兑美元收盘报6.6758\n东方财富资讯君\n2026-12-09 16:38:30\n来源：财联社\n在岸人民币兑美元收盘报6.6758，较上一交易日下降35点。\n郑重声明：用户在社区发表的所有信息将由本网站记录保存，仅代表作者个人...",
+            "site_name": "股吧",
+            "site_icon": "https://cdn.deepseek.com/site-icons/eastmoney.com",
+            "published_at": "2026-12-08T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://wallstreetcn.com/livenews/3212658",
+            "title": "快讯：在岸人民币兑美元北京时间16:30官方收报6.6758，较上一交易日官方收盘价跌35点，较上日夜盘收盘跌32点。",
+            "snippet": "参与评论\n收藏\n微信\n微博 \n华尔街见闻快讯\n在岸人民币兑美元北京时间16:30官方收报6.6758，较上一交易日官方收盘价跌35点，较上日夜盘收盘跌32点。\n参与评论\n收藏\n写评论\n表情\n图片",
+            "site_name": "华尔街见闻",
+            "site_icon": "https://cdn.deepseek.com/site-icons/wallstreetcn.com",
+            "published_at": "2026-12-08T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://finance.eastmoney.com/a/202612093951170525.html",
+            "title": "在岸人民币兑美元收报6.6758",
+            "snippet": "21财经12月9日电，在岸人民币兑美元北京时间16:30官方收报6.6758，较上一交易日官方收盘价跌35点。\n（文章来源：南方财经网）\n文章来源：南方财经网 责任编辑：10\n原标题：在岸人民币兑美元收报6.6758\n郑重声明：东方财富发布此内容旨在...",
+            "site_name": "东方财富",
+            "site_icon": "https://cdn.deepseek.com/site-icons/eastmoney.com",
+            "published_at": "2026-12-08T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.cls.cn/detail/2557380",
+            "title": "财联社12月9日电，在岸人民币兑美元收盘报6.6758，较上一交易日下降35点。",
+            "snippet": "2026年12月09日 16:30:38\n财联社12月9日电，在岸人民币兑美元收盘报6.6758，较上一交易日下降35点。\n阅1.22W\n人民币大新闻\n财联社\n©2018-2026\n上海界面财联社科技股份有限公司 版权所有\n沪公网安备...",
+            "site_name": "财联社",
+            "site_icon": "https://cdn.deepseek.com/site-icons/cls.cn",
+            "published_at": "2026-12-08T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.guandian.hk/article/20261209/10094314.html",
+            "title": "在岸人民幣兌美元12月9日收報6.6758 較上一交易日跌35點 - 觀點網",
+            "snippet": "商業財經資訊 · 全產業鏈報道 · 數據與研究2026年12月09日 星期三逢週一至週日實時更新\n在岸人民幣兌美元12月9日收報6.6758 較上一交易日跌35點\n此前12月7日，在岸人民幣兌美元夜盤收報6.6650，較上一交易日跌32點，夜盤成交量626.66億美元。",
+            "site_name": "觀點網",
+            "site_icon": "https://cdn.deepseek.com/site-icons/guandian.hk",
+            "published_at": "2026-12-08T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://m.cnfin.com/kx//zixun/20261209/4506512_1.html",
+            "title": "12月9日，人民币对美元中间价报6.7081，调降19个基点。前一交易日中间价报6.7062，在岸人民币16:30收盘价报6.6723，夜盘收报6.6726。",
+            "snippet": "资讯\n### 12月9日，人民币对美元中间价报6.7081，调降19个基点。前一交易日中间价报6.7062，在岸人民币16:30收盘价报6.6723，夜盘收报6.6726。\n新华财经 2026-12-09 09:45\n去...",
+            "site_name": "中国金融信息网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/cnfin.com",
+            "published_at": "2026-12-08T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://guba.eastmoney.com/news,cjpl,1807794644.html",
+            "title": "在岸人民币兑美元收报6.6758",
+            "snippet": "股吧...\n热搜：\n在岸人民币兑美元收报6.6758\n东方财富资讯君\n2026-12-09 17:06:09\n来源：南方财经网\n21财经12月9日电，在岸人民币兑美元北京时间16:30官方收报6.6758，较上一交易日官方收盘价跌35点。",
+            "site_name": "股吧",
+            "site_icon": "https://cdn.deepseek.com/site-icons/eastmoney.com",
+            "published_at": "2026-12-08T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.163.com/dy/article/LDMS1QPP0514R9P4.html",
+            "title": "人民币对美元中间价报6.7081，贬值19个基点",
+            "snippet": "# 人民币对美元中间价报6.7081，贬值19个基点\n2026-12-09 09:46:07 来源: 澎湃新闻 北京 举报\n12月9日，人民币对美元中间价报6.7081，贬值19个基点。前一交易日中间价报6.7062，在岸人民币16:30收盘价报6.6723，夜盘收报6.6726。",
+            "site_name": "网易",
+            "site_icon": "https://cdn.deepseek.com/site-icons/163.com",
+            "published_at": "2026-12-08T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://news.platform.elebank.com/flash/1006887669/the-onshore-yuan-closed-at-6-6758-against-the-us?level=0&global_content=%7B%22promote_content%22%3A%22nn%3A1006887669%22%7D",
+            "title": "在岸人民币兑美元12月9日16:30收盘报6.6758，较上一交易日下跌35点。",
+            "snippet": "在岸人民币兑美元12月9日16:30收盘报6.6758，较上一交易日下跌35点。\n以上内容仅用作资讯或教育之目的，不构成与大象银行相关的任何投资建议。大象银行竭力但不能保证上述全部内容的真实性、准确性和原创性。\n风险及免责提示\n以上内容仅用作资讯或教育之...",
+            "site_name": "",
+            "site_icon": "https://cdn.deepseek.com/site-icons/elebank.com",
+            "published_at": "2026-12-08T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://old.97caijing.com/article/370961",
+            "title": "人民币兑美元中间价报6.7081，下调19个基点",
+            "snippet": "# 人民币兑美元中间价报6.7081，下调19个基点\n作者：梁嘉雯 2026-12-09 09:19\n久期财经讯，今日(12月9日)，人民币兑美元中间价报6.7081，下调19个基点。\n前一交易日中间价报6.7062，在岸人民币16:30收盘价报6.6723，夜盘收报6.6726。",
+            "site_name": "久期财经",
+            "site_icon": "https://cdn.deepseek.com/site-icons/97caijing.com",
+            "published_at": "2026-12-08T16:00:00+00:00"
+          }
+        ]
+      }
+    },
+    {
+      "type": "reasoning",
+      "id": "b316503c-fd2d-41ec-b104-99a99f71382b",
+      "status": "completed",
+      "content": [
+        {
+          "type": "reasoning_text",
+          "text": "我们已经确认了中间价6.7081（来自PBC公告）和在岸收盘价6.6758（来自多个来源，包括97caijing和21jingji）。用户要求“优先原始报告”。PBC公告是原始报告。对于收盘价，原始来源可能是中国外汇交易中心（CFETS），但搜索结果中有一条微信文章（结果1）提到“数据来源：中国外汇交易中心”，但那是微信文章，不是原始报告。不过，收盘价6.6758被广泛报道。\n\n用户要求“只查询指标 usd_cny”。我们可以提供两个记录：一个是中间价（挂牌），一个是收盘价（实际成交）。id可以是“usd_cny”，但为了区分，可以使用不同的series。\n\n用户要求“每个日期分别返回，缺失省略”。日期是2026-12-09，我们有数据。\n\n用户要求“id必须使用上述英文标识”。指标是usd_cny，所以id用“usd_cny”是合适的。\n\n对于中间价：\n- id: usd_cny\n- date: 2026-12-09\n- published_at: 2026-12-09T09:25:13+08:00（来自PBC公告行4：2026-12-09 09:25:13）\n- value: 6.7081\n- unit: CNY/USD\n- series: \"USD/CNY中间价\"（或“人民币汇率中间价”）\n- scope: \"银行间外汇市场\"（来自公告）\n- grade: null\n- refinery: null\n- source_url: https://nanjing.pbc.gov.cn/zhengcehuobisi/125207/125217/125925/2026120908551070841/index.html\n- source_name: \"中国人民银行授权中国外汇交易中心公布\"\n- evidence: \"1美元对人民币6.7081元\"\n\n对于收盘价：\n- id: usd_cny\n- date: 2026-12-09\n- published_at: 2026-12-09T16:34:00+08:00（来自97caijing文章时间16:34，但收盘时间是16:30；我们可以使用报道时间或收盘时间。最好使用报道时间，但收盘时间是16:30。published_at可以是文章发布时间16:34:00+08:00，或者我们可以使用16:30:00+08:00作为收盘时间。用户要求published_at是“ISO8601含时区”，如果是发布时间，用16:34；如果是数据时间，用16:30。我们可能应该使用数据时间，即16:30:00+08:00，因为这是实际收盘时间。但证据来自文章，文章说“北京时间16:30官方收报”。所以published_at可以是2026-12-09T16:30:00+08:00。\n- value: 6.6758\n- unit: CNY/USD\n- series: \"USD/CNY在岸16:30收盘价\"\n- scope: \"在岸\"\n- grade: null\n- refinery: null\n- source_url: https://old.97caijing.com/article/371011\n- source_name: \"久期财经\"\n- evidence: \"在岸人民币兑美元16:30收盘报6.6758\"\n\n我们还可以考虑夜盘收盘价6.6726，但用户只要求usd_cny，而且夜盘可能不是重点。但我们可以包括它，因为它是实际成交数据。不过，用户说“最多返回40条”，所以可以包括。但我们需要确保“不要重复同一记录”。夜盘是另一个记录。\n\n夜盘数据：来自结果6的摘要“夜盘收报6.6726”，但那是前一交易日的夜盘吗？仔细看：结果6行6说“前一交易日中间价报6.7062，在岸人民币16:30收盘价报6.6723，夜盘收报6.6726。”这似乎是12月8日的数据（前一交易日），而不是12月9日的。因为12月9日的中间价是6.7081，收盘价是6.6758。所以夜盘6.6726可能是12月8日夜盘，或者12月9日夜盘？结果3（hkej.com）说“較晚上11時30分最後成交價6.6726，走弱32點子”，这意味着12月9日的夜盘（或前一夜）最后成交价是6.6726。实际上，hkej说“人民幣兌美元在岸價收報6.6758，較上日下午4時30分收報6.6723，跌35點子或0.05%；較晚上11時30分最後成交價6.6726，走弱32點子。”这里的“晚上11時30分最後成交價”可能指的是前一日（12月8日）夜盘，但通常夜盘是次日凌晨结束。所以6.6726可能是12月9日凌晨的夜盘收盘价，属于12月9日的交易数据。但我们需要确认。\n\n为了避免混淆，我们可以只提供中间价和16:30收盘价这两个最明确的记录。用户可能期望多个记录，但为了安全，我们可以提供这两个。\n\n另外，用户提到“CFETS”作为来源之一。中间价公告来自PBC，但由CFETS计算。收盘价可能来自CFETS。但我们的来源是二手报道，不过用户要求“优先原始报告”，对于收盘价，原始报告可能是CFETS的“市场速递”，但我们没有直接链接。不过，我们可以使用CFETS作为source_name吗？不，我们必须使用实际来源的URL和名称。\n\n我们还可以搜索CFETS的官方数据页面，但可能没有直接的历史数据链接。\n\n考虑到用户要求“只查询指标 usd_cny”，并且“每个日期分别返回”，我们为2026-12-09提供两个记录：中间价和收盘价。\n\n现在，关于“id必须使用上述英文标识”：上述标识包括“ICE CME INE EIA API Reuters CFETS”。但指标是usd_cny，所以id用“usd_cny”可能不符合要求？用户说“id必须使用上述英文标识”，可能指的是对于相应指标使用对应的英文标识。对于汇率，CFETS是相关的，但指标本身是usd_cny。我认为id应该用“usd_cny”。\n\n但为了更准确，我们可以使用“CFETS_USDCNY”作为id？用户说“只查询指标 usd_cny”，所以id用“usd_cny”更直接。\n\n我们也可以提供多个记录，但每个记录的id相同？那样可能允许，因为series不同。\n\n现在，我们需要确保不编造数据。所有数值都来自公开来源。\n\n对于中间价：\n- value: 6.7081\n- unit: CNY per USD\n- series: \"USD/CNY中央中间价\"\n- scope: \"银行间外汇市场\"\n- source_url: PBC公告\n- source_name: \"中国人民银行\"\n- evidence: \"1美元对人民币6.7081元\"\n\n对于收盘价：\n- value: 6.6758\n- unit: CNY per USD\n- series: \"USD/CNY在岸即期收盘价（16:30）\"\n- scope: \"在岸\"\n- source_url: https://old.97caijing.com/article/371011\n- source_name: \"久期财经\"\n- evidence: \"在岸人民币兑美元16:30收盘报6.6758\"\n\n我们可以将published_at设置为数据时间：中间价是09:25:13+08:00（公告时间），收盘价是16:30:00+08:00（数据时间）。但用户要求“published_at”是发布时间，如果未知可以为null。对于中间价，公告发布时间是09:25:13，我们可以使用它。对于收盘价，文章发布时间是16:34，但数据时间是16:30。我们可以使用16:30:00+08:00作为数据时间，但字段是“published_at”，所以最好使用文章的发布时间16:34:00+08:00，或者如果严格来说是数据发布时间，则使用16:30可能更合适，因为那是收盘价确定的时间。\n\n为了安全，我们可以将收盘价的published_at设为null，因为不确定确切的发布秒数。但我们可以使用文章时间16:34:00+08:00。\n\n实际上，用户说“published_at（ISO8601含时区，未知null）”。所以我们可以提供精确的时间，如果来自公告。\n\n对于中间价，公告有精确时间09:25:13，所以我们可以使用2026-12-09T09:25:13+08:00。\n\n对于收盘价，文章时间16:34，我们可以使用2026-12-09T16:34:00+08:00，但这不是数据发布时间，而是报道时间。不过，数据本身是在16:30产生的。也许我们可以使用16:30:00+08:00作为数据时间，但字段是published_at，所以可能不准确。\n\n我们可以将收盘价的published_at设为null，因为“未知”，除非我们使用文章时间。\n\n但为了完整，我们可以提供文章时间。\n\n现在，关于“evidence”：需要简短数值证据。对于中间价：“1美元对人民币6.7081元”。对于收盘价：“16:30收盘报6.6758”。\n\n我们还需要考虑“source_name”和“source_url”的准确性。\n\n最终，我们输出一个JSON对象，包含records数组。\n\n我们可能还包括一个记录：夜盘收盘价，如果它是12月9日的。但为了简洁，我们只提供两个记录。\n\n然而，用户可能期望包括CFETS的数据。我们可以说source_name是“中国外汇交易中心（CFETS）”，但我们的中间价来源是PBC公告，它引用了CFETS。对于收盘价，我们使用二手来源。\n\n也许我们可以搜索CFETS的官方“市场速递”页面，但时间有限。\n\n我将输出两个记录。\n\n现在，确保JSON格式正确。\n\n{\n  \"records\": [\n    {\n      \"id\": \"usd_cny\",\n      \"date\": \"2026-12-09\",\n      \"published_at\": \"2026-12-09T09:25:13+08:00\",\n      \"value\": 6.7081,\n      \"unit\": \"CNY/USD\",\n      \"series\": \"USD/CNY中央中间价\",\n      \"scope\": \"银行间外汇市场\",\n      \"grade\": null,\n      \"refinery\": null,\n      \"source_url\": \"https://nanjing.pbc.gov.cn/zhengcehuobisi/125207/125217/125925/2026120908551070841/index.html\",\n      \"source_name\": \"中国人民银行\",\n      \"evidence\": \"1美元对人民币6.7081元\"\n    },\n    {\n      \"id\": \"usd_cny\",\n      \"date\": \"2026-12-09\",\n      \"published_at\": \"2026-12-09T16:30:00+08:00\",\n      \"value\": 6.6758,\n      \"unit\": \"CNY/USD\",\n      \"series\": \"USD/CNY在岸即期收盘价\",\n      \"scope\": \"在岸\",\n      \"grade\": null,\n      \"refinery\": null,\n      \"source_url\": \"https://old.97caijing.com/article/371011\",\n      \"source_name\": \"久期财经\",\n      \"evidence\": \"在岸人民币兑美元16:30收盘报6.6758\"\n    }\n  ]\n}\n\n但我们需要确保“series”是稳定的统计口径。我们可以使用“USD/CNY中间价”和“USD/CNY即期收盘价”。\n\n另外，用户要求“区分实际成交与挂牌”。中间价是挂牌价，收盘价是实际成交价。所以我们在series中体现。\n\n我们还可以在scope中注明“在岸”。\n\n现在，关于“published_at”对于收盘价，如果我们使用16:30:00，可能不是实际的“published_at”，但它是数据时间。或者我们可以使用null，因为确切的发布时间未知。但文章发布时间是16:34，我们可以使用那个。然而，数据本身是在16:30产生的。我认为使用数据时间更合理，因为它是记录的时间。\n\n但用户可能期望published_at是来源发布的时间。为了安全，我们可以使用文章时间16:34:00+08:00。\n\n我们也可以使用“source_url”来验证。\n\n考虑到这些，我将输出两个记录。\n\n另外，用户说“最多返回40条”，所以没问题。\n\n现在，确保没有编造数据。所有数值都来自搜索结果。\n\n最终答案。"
+        }
+      ],
+      "summary": []
+    },
+    {
+      "type": "message",
+      "id": "e69bc7e5-50c6-4fc2-a6a0-7fbc2607ea4b",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\n  \"records\": [\n    {\n      \"id\": \"usd_cny\",\n      \"date\": \"2026-12-09\",\n      \"published_at\": \"2026-12-09T09:25:13+08:00\",\n      \"value\": 6.7081,\n      \"unit\": \"CNY/USD\",\n      \"series\": \"USD/CNY中央中间价\",\n      \"scope\": \"银行间外汇市场\",\n      \"grade\": null,\n      \"refinery\": null,\n      \"source_url\": \"https://nanjing.pbc.gov.cn/zhengcehuobisi/125207/125217/125925/2026120908551070841/index.html\",\n      \"source_name\": \"中国人民银行\",\n      \"evidence\": \"1美元对人民币6.7081元\"\n    },\n    {\n      \"id\": \"usd_cny\",\n      \"date\": \"2026-12-09\",\n      \"published_at\": \"2026-12-09T16:30:00+08:00\",\n      \"value\": 6.6758,\n      \"unit\": \"CNY/USD\",\n      \"series\": \"USD/CNY在岸即期收盘价\",\n      \"scope\": \"在岸\",\n      \"grade\": null,\n      \"refinery\": null,\n      \"source_url\": \"https://old.97caijing.com/article/371011\",\n      \"source_name\": \"久期财经\",\n      \"evidence\": \"在岸人民币兑美元16:30收盘报6.6758\"\n    }\n  ]\n}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ],
+  "parallel_tool_calls": true,
+  "presence_penalty": 0.0,
+  "previous_response_id": null,
+  "prompt_cache_key": null,
+  "prompt_cache_retention": null,
+  "reasoning": {
+    "effort": null,
+    "summary": null
+  },
+  "safety_identifier": null,
+  "service_tier": "default",
+  "store": false,
+  "temperature": 1.0,
+  "text": {
+    "format": {
+      "type": "text"
+    },
+    "verbosity": null
+  },
+  "tool_choice": "auto",
+  "tools": [],
+  "top_logprobs": 0,
+  "top_p": 1.0,
+  "truncation": "disabled",
+  "usage": {
+    "input_tokens": 14474,
+    "input_tokens_details": {
+      "cached_tokens": 6400
+    },
+    "output_tokens": 4244,
+    "output_tokens_details": {
+      "reasoning_tokens": 3689
+    },
+    "total_tokens": 18718,
+    "server_tool_use": {
+      "tool_search": 5,
+      "tool_fetch": 0,
+      "tool_image_search": 0
+    }
+  },
+  "user": null,
+  "metadata": {}
+}

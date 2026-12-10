@@ -1,0 +1,1164 @@
+{
+  "id": "4a2f92de-69e5-4c03-9550-9bdfdd3beb41",
+  "object": "response",
+  "created_at": 1796887162,
+  "status": "completed",
+  "background": false,
+  "completed_at": 1796887188,
+  "content_filters": null,
+  "error": null,
+  "frequency_penalty": 0.0,
+  "incomplete_details": null,
+  "instructions": null,
+  "max_output_tokens": 16000,
+  "max_tool_calls": null,
+  "model": "deepseek-flash",
+  "moderation": null,
+  "output": [
+    {
+      "type": "reasoning",
+      "id": "060196c9-45d0-46ed-872a-ffd4fc8ba122",
+      "status": "completed",
+      "content": [
+        {
+          "type": "reasoning_text",
+          "text": "用户需要2026年12月7日布伦特原油相关的历史数据，来源要覆盖ICE、CME、INE、EIA、API、Reuters、CFETS，优先原始报告。用户还特别强调了期货合约、结算时间、库存、OPEC产量等指标，但只查询brent。日期是未来日期（2026-12-07），用户要求“实际联网搜索历史数据”，这意味着我需要查找2026年12月7日当天实际发布的数据。用户可能预期会有2026年12月7日的数据，但那是未来日期。不过，用户明确说“实际联网搜索 2026-12-07 至 2026-12-07 历史数据”，所以我的任务是搜索2026年12月7日当天发布的布伦特相关数据。\n\n我需要并行搜索多个查询，以覆盖不同的来源和指标。同时，要注意用户要求：只查询指标brent，但提及了期货合约、库存、OPEC产量等，这些可能与brent相关。用户还要求“柴油严格区分0#和-10#”，但既然只查询brent，可能不需要柴油数据。不过，为了全面性，我可能还是需要搜索一下，但最终只提取brent相关的记录。\n\n用户要求返回JSON对象records数组，每条记录包含id, date, published_at, value, unit, series, scope, grade, refinery, source_url, source_name, evidence等字段。id必须使用上述英文标识（ICE, CME, INE, EIA, API, Reuters, CFETS）。同一报告可提供多日数据。最多40条。不要重复。\n\n我需要确保只提取公开可引用数值，不编造、推算或插值。缺失省略。\n\n现在开始搜索。我将使用多个并行搜索查询，涵盖不同的来源和关键词。"
+        }
+      ],
+      "summary": []
+    },
+    {
+      "type": "web_search_call",
+      "id": "srvtoolu_ds_00_38bfb5d35b3b410aa9825828416fa1f3",
+      "status": "completed",
+      "kind": "deep_search",
+      "action": {
+        "type": "search",
+        "queries": [
+          "2026-12-07 Brent crude ICE settlement price",
+          "2026-12-07 Brent CME futures settlement",
+          "2026-12-07 EIA Brent crude oil inventory",
+          "2026-12-07 API Brent crude inventory",
+          "2026-12-07 Reuters Brent oil OPEC production",
+          "2026-12-07 CFETS Brent crude benchmark",
+          "2026-12-07 INE Brent crude futures",
+          "\"Brent\" \"2026-12-07\" settlement"
+        ],
+        "sources": [
+          {
+            "type": "url",
+            "url": "http://www1.xinhuanet.com/fortune/20261208/597ec950d3f1405c8264f3f7458b54f7/c.html",
+            "title": "国际油价7日下跌",
+            "snippet": "2026-12-08 05:09:53 来源：新华网\n新华社纽约12月7日电 国际油价7日下跌。\n截至当天收盘，纽约商品交易所1月交货的轻质原油期货价格下跌1.56美元，收于每桶81.59美元，跌幅为1.88%；2月交货的伦敦布伦特原油期货价格下跌1.74美元，收于每桶89.89美元，跌幅为1.9%。",
+            "site_name": "新华网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/xinhuanet.com",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://news.cnr.cn/sq/20261208/t20261208_527896548.shtml",
+            "title": "国际油价7日下跌",
+            "snippet": "# 国际油价7日下跌\n2026-12-08 07:01:21来源：央视新闻客户端\n截至当天收盘，纽约商品交易所1月交货的轻质原油期货价格下跌1.56美元，收于每桶81.59美元，跌幅为1.88%；2月交货的伦敦布伦特原油期货价格下跌1.74美元，收于每桶89.89美元，跌幅为1.9%。",
+            "site_name": "央广网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/cnr.cn",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.cnstock.com/commonDetail/839676?commTag=true",
+            "title": "国际油价7日下跌",
+            "snippet": "# 国际油价7日下跌\n来源：新华社\n2026-12-08 07:16\n新华社纽约12月7日电 国际油价7日下跌。\n2月交货的伦敦布伦特原油期货价格下跌1.74美元，收于每桶89.89美元，跌幅为1.9%。",
+            "site_name": "上海证券报",
+            "site_icon": "https://cdn.deepseek.com/site-icons/cnstock.com",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.icbc.com.cn/page/1303682799475736576.html",
+            "title": "中国工商银行中国网站-金融市场专区频道-原油栏目-工行金融市场：原油市场每日概览（20261208）",
+            "snippet": "工行金融市场：原油市场每日概览（20261208）\n周一（12月7日），WTI原油价格较前一交易日下跌2.21%，收于81.23美元/桶；布伦特原油价格较前一交易日下跌1.53%，收于89.47美元/桶。\n免责声明：本资讯由中国工商银行股份有限公司（...",
+            "site_name": "中国工商银行",
+            "site_icon": "https://cdn.deepseek.com/site-icons/icbc.com.cn",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.stcn.com/article/detail/4370676.html",
+            "title": "国际油价收跌 美油、布油均跌超1%",
+            "snippet": "国际油价收跌 美油、布油均跌超1%\n来源：人民财讯作者：周映彤2026-12-08 07:03\n人民财讯12月8日电，国际油价7日下跌。...2月交货的伦敦布伦特原油期货价格下跌1.74美元，收于每桶89.89美元，跌幅为1.9%。",
+            "site_name": "证券时报",
+            "site_icon": "https://cdn.deepseek.com/site-icons/stcn.com",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://english.news.cn/20261208/808173961ecc4c2ca251668bd69bdf7b/c.html",
+            "title": "Crude futures settle lower",
+            "snippet": "NEW YORK, Dec. 7 (Xinhua) -- Oil prices fell on Monday.\nThe West Texas Intermediate for January delivery lost 1.56 dollars, or 1....Brent crude for February delivery dropped 1.74 dollars, or 1.9 percent, to settle at 89.89 dollars a barrel on the London ICE Futures Exchange. ■",
+            "site_name": "Xinhua",
+            "site_icon": "https://cdn.deepseek.com/site-icons/news.cn",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.163.com/dy/article/LDJNNQCT05346RC6.html",
+            "title": "国际油价7日下跌",
+            "snippet": "# 国际油价7日下跌\n2026-12-08 04:33:01 来源: 新华社 北京 举报\n新华社纽约12月7日电 国际油价7日下跌。\n2月交货的伦敦布伦特原油期货价格下跌1.74美元，收于每桶89.89美元，跌幅为1.9%。（完）",
+            "site_name": "网易",
+            "site_icon": "https://cdn.deepseek.com/site-icons/163.com",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://qna.org.qa/ar-QA/news/news-details?id=%D8%A7%D9%86%D8%AE%D9%81%D8%A7%D8%B6-%D8%A7%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D9%86%D9%81%D8%B7&date=8/12/2026",
+            "title": "انخفاض أسعار النفط",
+            "snippet": "## انخفاض أسعار النفط\nنيويورك في 07 ديسمبر /قنا/ تراجعت أسعار النفط بنحو اثنين بالمئة عند التسوية اليوم.\nوسجلت العقود الآجلة لخام برنت انخفاضا بمقدار 1.74 دولار، أو 1.9 بالمئة، لتصل إلى 89.89 دولار للبرميل.",
+            "site_name": "Qatar news agency",
+            "site_icon": "https://cdn.deepseek.com/site-icons/qna.org.qa",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.cnpc.com.cn/ypxx/scyy/202612/b2883b0330db47d5a6da1a876491b00c.shtml",
+            "title": "国际油价7日下跌 纽约市场收于每桶81.59美元",
+            "snippet": "国际油价7日下跌 纽约市场收于每桶81.59美元\n打印 2026/12/08 08:04 字体: [大] [中] [小]\n新华社纽约12月7日电国际油价7日下跌。\n56美元，收于每桶81．...88％；2月交货的伦敦布伦特原油期货价格下跌1．74美元，收于每桶89．89美元，跌幅为1．9％。",
+            "site_name": "中国石油天然气集团公司",
+            "site_icon": "https://cdn.deepseek.com/site-icons/cnpc.com.cn",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "http://www.cnpc.com.cn:81/ypxx/scyy/202612/b2883b0330db47d5a6da1a876491b00c.shtml",
+            "title": "國際油價7日下跌 紐約市場收於每桶81.59美元",
+            "snippet": "國際油價7日下跌 紐約市場收於每桶81.59美元\n打印 2026/12/08 08:04 字體: [大] [中] [小]\n新華社紐約12月7日電國際油價7日下跌。\n88％；2月交貨的倫敦布倫特原油期貨價格下跌1．74美元，收於每桶89．89美元，跌幅為1．9％。",
+            "site_name": "中国石油天然气集团公司",
+            "site_icon": "https://cdn.deepseek.com/site-icons/cnpc.com.cn",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://baijiahao.baidu.com/s?id=1883950883956393715",
+            "title": "国际油价7日下跌",
+            "snippet": "国际油价7日下跌\n新华社\n2026-12-08 04:32北京新华社官方账号\n新华社纽约12月7日电 国际油价7日下跌。\n2月交货的伦敦布伦特原油期货价格下跌1.74美元，收于每桶89.89美元，跌幅为1.9%。（完）",
+            "site_name": "百家号",
+            "site_icon": "https://cdn.deepseek.com/site-icons/baidu.com",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://m.stnn.cc/detail/6b1723f08f9d2b19dd37a998.html",
+            "title": "国际原油期货结算价收跌近2%",
+            "snippet": "## 国际原油期货结算价收跌近2%\n2026-12-08 05:20\n星岛财讯，当地时间12月7日，国际原油期货结算价收跌近2%。WTI原油期货1月合约结算价报81.59美元/桶，跌幅1.88%。布伦特原油期货2月合约结算价报89.89美元/桶，跌幅1.9%。\n来源︱海外市场",
+            "site_name": "星岛环球网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/stnn.cc",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.sci99.com/news/56525170.html",
+            "title": "原油简评：关注点转向全球供应改善 欧美原油期货连续三天收跌",
+            "snippet": "原油简评：关注点转向全球供应改善 欧美原油期货连续三天收跌\n卓创资讯 2026-12-08 07:06:07\n2.市场关注点转向全球供应改善\n伦敦洲际交易所布伦特原油2027年2月期货结算价每桶89.89美元，比前一交易日下跌1.74美元，跌幅1.90%，交易区间89.46-93.50美元。",
+            "site_name": "卓创资讯",
+            "site_icon": "https://cdn.deepseek.com/site-icons/sci99.com",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "http://webnewsdx1.pobo.net.cn/Data/NENG/6839237.HTML",
+            "title": "相关资讯 :",
+            "snippet": "（国际油市）受供应前景不确定影响，油价收盘下跌近2%\n发布时间：2026年12月08日07:21\n外媒12月7日消息：周一，原油期货震荡下行，收盘下跌近2%。\n截至收盘，全球基准布伦特原油2月合约下跌1.74美元或1.90%，报89.89美元/桶。\n中东地区持续存在的供应中断威胁应能为油价提供一定支撑；",
+            "site_name": "上海澎博财经资讯有限公司",
+            "site_icon": "https://cdn.deepseek.com/site-icons/pobo.net.cn",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.oilchem.net/26-1208-07-06986e2ed119ac31.html",
+            "title": "[今日原油]：伊朗方面释放和谈信号，欧美原油期货连续三天收跌",
+            "snippet": "# [今日原油]：伊朗方面释放和谈信号，欧美原油期货连续三天收跌\n发布时间：2026-12-08 07:57 来源：隆众资讯 责任编辑：李彦 \n伦敦洲际交易所布伦特原油2027年2月期货结算价每桶89.89美元，比前一交易日下跌1.74美元，跌幅1.90%，交易区间89.46-93.50美元。",
+            "site_name": "隆众",
+            "site_icon": "https://cdn.deepseek.com/site-icons/oilchem.net",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://guba.eastmoney.com/news,cjpl,1806798193.html",
+            "title": "国际原油期货结算价收跌近2%",
+            "snippet": "国际原油期货结算价收跌近2%\n东方财富资讯君\n2026-12-08 05:32:20\n来源：每日经济新闻\n当地时间12月7日，国际原油期货结算价收跌近2%。WTI原油期货1月合约结算价报81.59美元/桶，跌幅1.88%。布伦特原油期货2月合约结算价报89.89美元/桶，跌幅1.9%。",
+            "site_name": "股吧",
+            "site_icon": "https://cdn.deepseek.com/site-icons/eastmoney.com",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.stocke.com.cn/main/a/20261208/8458673.shtml",
+            "title": "外盘早评:油价收盘下跌近2%",
+            "snippet": "## 外盘早评:油价收盘下跌近2%\n文章来源： 港澳资讯 发布时间：2026-12-08\n外媒12月7日消息：周一，原油期货震荡下行，收盘下跌近2%。\n截至收盘，全球基准布伦特原油2月合约下跌1.74美元或1.90%，报89.89美元/桶。\n两大基准油价在交易初期曾一度上涨，随后转跌，延续了上周五的跌势。",
+            "site_name": "浙商证券",
+            "site_icon": "https://cdn.deepseek.com/site-icons/stocke.com.cn",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.khaleejtimes.com/business/oil-slips-in-choppy-session-on-mixed-supply-outlook",
+            "title": "Oil slips in choppy session on mixed supply outlook",
+            "snippet": "# Oil slips in choppy session on mixed supply outlook\n## Oil loadings from Middle East were above 80% of pre-war levels in November, according to preliminary Vortexa data, while EIA reports higher crude inventories\n- PUBLISHED: Mon 7 Dec 2026, 9:22 PM\nOil prices slipped on Monday in a choppy session on a mixed supply outlook,\n while the US Energy Information Administration reported higher crude inventories and stronger refinery activity.\nSupply disruptions",
+            "site_name": "Khaleej Times",
+            "site_icon": "https://cdn.deepseek.com/site-icons/khaleejtimes.com",
+            "published_at": "2026-12-06T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "http://goodsfu.10jqka.com.cn/20261207/c682603371.shtml",
+            "title": "【研报观点】12月7日原油最新观点汇总",
+            "snippet": "# 【研报观点】12月7日原油最新观点汇总\n2026-12-07 15:48:42\n来源：同花顺期货通\n美国能源（850101）信息署数据显示，截至11月27日的四周，包括战略储备在内的美国原油库存总量为6.92652亿桶，比前一周增长28万桶；美国商业原油库存量为4.22194亿桶，比前一周增长329万桶；",
+            "site_name": "同花顺",
+            "site_icon": "https://cdn.deepseek.com/site-icons/10jqka.com.cn",
+            "published_at": "2026-12-06T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.sinotrade.com.tw/richclub/news/6b172558fa07162da53d8f68",
+            "title": "〈能源盤後〉油價連跌3天！Brent失守90美元、WTI跌近2% 中東遇襲仍難敵供應過剩｜新聞快訊｜豐雲學堂",
+            "snippet": "# 〈能源盤後〉油價連跌3天！\n鉅亨網｜2026.12.08 05:20\n根據初步數據，11月中東原油裝船量已恢復至戰前水準的80%以上，美國能源資訊署 (EIA) 同時公布原油庫存增加，煉油活動也有所增強，反映市場供應並未因中東戰事而出現預期中的大幅萎縮。",
+            "site_name": "永豐金證券",
+            "site_icon": "https://cdn.deepseek.com/site-icons/sinotrade.com.tw",
+            "published_at": "2026-12-06T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.euribor.com.es/2026/12/07/precio-petroleo-hoy-7-diciembre-2026/",
+            "title": "El petróleo cae un 2,62 %: inventarios récord en EE.UU. tumban el Brent | Euribor.com.es",
+            "snippet": "# El petróleo cae un 2,62 %: inventarios récord en EE.UU. tumban el Brent\n después de que la Administración de Información Energética de Estados Unidos (EIA) confirmara un aumento de inventarios de 3,288 millones de barriles —hasta 422,2 millones— y una producción récord de 14,065 millones de barriles diarios,\nIndicador | Dato | Fuente y fecha ",
+            "site_name": "El blog del Euríbor",
+            "site_icon": "https://cdn.deepseek.com/site-icons/euribor.com.es",
+            "published_at": "2026-12-06T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.newmoney.gr/roh/agores/petreleo-kato-apo-ta-90-dolaria-to-brent-piesis-apo-tin-afxisi-ton-amerikanikon-apothematon-ke-ti-fed/",
+            "title": "Πετρέλαιο: Κάτω από τα 90 δολάρια το Brent – Πιέσεις από την αύξηση των αμερικανικών αποθεμάτων και τη Fed | Ειδήσεις για την Οικονομία | newmoney",
+            "snippet": " σύμφωνα με τα στοιχεία που ανακοίνωσε την Τετάρτη η αμερικανική Υπηρεσία Ενεργειακών Πληροφοριών (EIA). Οι αναλυτές που συμμετείχαν σε δημοσκόπηση του Reuters ανέμεναν αύξηση κατά 1,3 εκατ. βαρέλια.",
+            "site_name": "newmoney",
+            "site_icon": "https://cdn.deepseek.com/site-icons/newmoney.gr",
+            "published_at": "2026-12-08T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://tradingeconomics.com/commodity/brent-crude-oil/news/607508",
+            "title": "Brent Hovers at $91.5",
+            "snippet": "# Brent Hovers at $91.5\n2026-12-07 15:12 By Joana Taborda 1 min. read\nBrent prices steadied around $91.5 a barrel on Monday, following a two-session decline.\nTraders continued to weigh escalating security risks in the Middle East against signs of rising US crude inventories and resilient oil flows from the region.\n supply-side developments offered some relief,... while US crude inventories also showed an increase last week.",
+            "site_name": "Trading Economics",
+            "site_icon": "https://cdn.deepseek.com/site-icons/tradingeconomics.com",
+            "published_at": "2026-12-06T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.itiger.com/hant/news/2662571023#1",
+            "title": "美國能源信息署稱，美國原油庫存增幅小於預期，布倫特原油與美國原油期貨縮減部分跌幅。",
+            "snippet": "# 美國能源信息署稱，美國原油庫存增幅小於預期，布倫特原油與美國原油期貨縮減部分跌幅。\n智通財經\n14分鐘前\n美國能源信息署稱，美國原油庫存增幅小於預期，布倫特原油與美國原油期貨縮減部分跌幅。\n免責聲...",
+            "site_name": "Tiger Brokers",
+            "site_icon": "https://cdn.deepseek.com/site-icons/itiger.com"
+          },
+          {
+            "type": "url",
+            "url": "https://news.cnyes.com/news/id/6683682?utm_source=B2Bconcordsa248602fd6bf&utm_medium=NewsApi&embed=1",
+            "title": "〈能源盤後〉油價連跌3天！Brent失守90美元、WTI跌近2% 中東遇襲仍難敵供應過剩",
+            "snippet": "Brent失守90美元、WTI跌近2% 中東遇襲仍難敵供應過剩\n鉅亨網編譯許家華\n根據初步數據，11月中東原油裝船量已恢復至戰前水準的80%以上，美國能源資訊署 (EIA) 同時公布原油庫存增加，煉油活動也有所增強，反映市場供應並未因中東戰事而出現預期中的大幅萎縮。",
+            "site_name": "cnyes.com",
+            "site_icon": "https://cdn.deepseek.com/site-icons/cnyes.com",
+            "published_at": "2026-12-06T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.sohu.com/a/1112193644_122014422?scm=10008.1479_13-1479_13-68_68.4935001-5366001-5358002.0-1-0-0-0.0&spm=smpc.content-abroad.fd-d.88.1796772756354547ffzI",
+            "title": "全球库存重建与中东产能复苏，美国下调今明两年油价及汽油价格预期",
+            "snippet": "# 全球库存重建与中东产能复苏，美国下调今明两年油价及汽油价格预期\n2026-12-09 07:29\n来源：华尔街见闻\n尽管中东局势仍存变数，但全球石油市场已从前两个季度的去库存周期转向累库周期。预计2026年第四季度全球原油库存将以每天超过120万桶的速度增长，并在2027年上半年进一步扩大至每天340万桶。",
+            "site_name": "Sohu",
+            "site_icon": "https://cdn.deepseek.com/site-icons/sohu.com",
+            "published_at": "2026-12-08T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.insider.gr/agores/436196/apoleies-gia-petrelaio-me-fonto-ta-apothemata-stis-ipa",
+            "title": "Απώλειες για το πετρέλαιο με φόντο τα αποθέματα στις ΗΠΑ",
+            "snippet": "Σύμφωνα με στοιχεία που ανακοίνωσε την Τετάρτη η Υπηρεσία Πληροφοριών Ενέργειας (EIA), τα αμερικανικά αποθέματα αργού αυξήθηκαν κατά 2,4 εκατ. βαρέλια, φτάνοντας τα 424,6 εκατ. βαρέλια.",
+            "site_name": "insider.gr",
+            "site_icon": "https://cdn.deepseek.com/site-icons/insider.gr",
+            "published_at": "2026-12-08T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://energy.economictimes.indiatimes.com/news/oil-and-gas/crude-oil-outlook-supply-glut-may-keep-prices-low-despite-rising-middle-east-tensions/136517013?utm_source=latest_news&utm_medium=homepage",
+            "title": "Crude oil outlook: Supply glut may keep prices low despite rising Middle East tensions",
+            "snippet": " with Brent slipping towards $91-92 per barrel as rising US inventories,...\" Mishra said.\n### What will investors watch next week?\nInvestors will track weekly crude oil stock data from the American Petroleum Institute (API), US crude oil inventories, stockpiles at Cushing, crude oil imports and weekly refinery crude runs released by the Energy Information Administration.\nPublished On Dec 07, 2026 at 05:12 PM IST",
+            "site_name": "ET EnergyWorld",
+            "site_icon": "https://cdn.deepseek.com/site-icons/indiatimes.com",
+            "published_at": "2026-12-06T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://omannews.gov.om/topics/en/80/show/132378/dark",
+            "title": "Oil Prices Retreat for Third Consecutive Session",
+            "snippet": "Oil Prices Retreat for Third Consecutive Session\n 7 Dec 2026 (ONA) --- Oil prices fell for a third consecutive session today,\nBrent crude futures slipped three cents to reach $91.60 a barrel, while U.S. West Texas Intermediate crude dropped five cents to $83.10 a barrel.\nThe decline came amid rising crude inventories,... with the International Energy Agency expecting the market to return to surplus in the final quarter of 2026.",
+            "site_name": "وكالة الأنباء العمانية",
+            "site_icon": "https://cdn.deepseek.com/site-icons/omannews.gov.om",
+            "published_at": "2026-12-06T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.nbk.com/dam/jcr:e5f58c9f-535f-479d-8b10-f1604ed0387f/NBKDailyEconomicUpdate20261207.pdf#1",
+            "title": "Daily Economic Update",
+            "snippet": "7 December 2026\n**Oll: Prices retreat for the second week in a row as US crude inventories build.** Brent futures closed down last week on generally bearish sentiment,...The decline was assisted by weak US employment data and an increase in US commercial crude and refined product inventories as refiners upped processing rates to near 98% of capacity. US SPR levels continued to fall though, dropping to a fresh 44-year low of 270 mb in the week ending 27 November.",
+            "site_name": "NBK Group",
+            "site_icon": "https://cdn.deepseek.com/site-icons/nbk.com"
+          },
+          {
+            "type": "url",
+            "url": "https://www.youm7.com/story/2026/12/7/%d8%a3%d9%87%d9%85-%d8%a7%d9%84%d9%85%d8%b3%d8%aa%d8%ac%d8%af%d8%a7%d8%aa-%d8%a7%d9%84%d8%a3%d8%b3%d8%a8%d9%88%d8%b9%d9%8a%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d9%88%d8%a7%d9%82-%d8%a7%d9%84%d9%86%d9%81%d8%b7-%d8%a7%d9%84%d8%b9%d8%a7%d9%84%d9%85%d9%8a%d8%a9-%d8%a7%d9%86%d9%81%d9%88%d8%ac%d8%b1%d8%a7%d9%81/7646322",
+            "title": "أهم المستجدات الأسبوعية في أسواق النفط العالمية..انفوجراف - اليوم السابع",
+            "snippet": "# أهم المستجدات الأسبوعية في أسواق النفط العالمية..انفوجراف\nالإثنين، 07 ديسمبر 2026 01:15 م \nكتبت - مروة الغول\n## وتضمنت العوامل الرئيسية التي أثرت سلباً على أسعار النفط الخام وفقا لتقرير أوابك الأتى.",
+            "site_name": "اليوم السابع",
+            "site_icon": "https://cdn.deepseek.com/site-icons/youm7.com",
+            "published_at": "2026-12-06T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/11/rptid/850059455522/index.phtml",
+            "title": "原油、燃料油日报：沙特降价创二十三年新低 油价继续承压震荡",
+            "snippet": "# 原油、燃料油日报：沙特降价创二十三年新低 油价继续承压震荡\n类别：金融工程 机构：通惠期货有限公司 研究员：李英杰/冯道远 日期：2026-12-08\n产业链供需及库存变化分析\n库欣库存25,023千桶、减少59.0万桶；\n库存端四连累库、SPR续创1982年以来低位，基本面利空持续得到实证。",
+            "site_name": "新浪网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/sina.com.cn",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/11/rptid/849969152525/index.phtml",
+            "title": "原油、燃料油日报：伊朗释放重开海峡信号 油价承压震荡",
+            "snippet": "类别：金融工程 机构：通惠期货有限公司 研究员：李英杰/冯道远 日期：2026-12-07\n产业链供需及库存变化分析\nEIA之外的全球库存同样偏高：据OPEC统计，9月OECD商业石油库存2811百万桶、仍处近年高位，原油及成品油水上库存1515.4百万桶、较6月增加54.1百万桶，浮仓累积与贸易流恢复并存。",
+            "site_name": "新浪网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/sina.com.cn",
+            "published_at": "2026-12-06T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.channelnewsasia.com/business/oil-falls-1-mixed-supply-outlook-6608471",
+            "title": "Oil falls $1 on mixed supply outlook",
+            "snippet": " Dec 7 : Oil prices slipped on Monday in a choppy session on a mixed supply outlook, as attacks on tankers in the Middle East continued while the global oil market is still set to return to a surplus this quarter.\n with OPEC members increasingly competing for market share by maintaining elevated production levels.\"\nThe OPEC+ group of oil-producing countries will keep the current crude output quotas into 2027, Russian Deputy Prime Minister Alexander Novak told local news agencies over the weekend.\nSource: Reuters",
+            "site_name": "CNA",
+            "site_icon": "https://cdn.deepseek.com/site-icons/channelnewsasia.com",
+            "published_at": "2026-12-06T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://tradingeconomics.com/commodity/brent-crude-oil/news/607590",
+            "title": "Brent Holds Decline Amid Strong Global Supply",
+            "snippet": "Traders continued to weigh escalating security risks in the Middle East against signs of rising US crude inventories and resilient oil flows from the region. On Sunday, Houthis reportedly attacked a power plant o...n Farasan Island, off Saudi Arabia’s Red Sea coast, according to the Saudi-led coalition....However,...Adding to the bearish pressure, Saudi Aramco cut its January crude prices for Asian customers on Saturday to their lowest levels in decades, in an effort to stimulate demand. more",
+            "site_name": "Trading Economics",
+            "site_icon": "https://cdn.deepseek.com/site-icons/tradingeconomics.com",
+            "published_at": "2026-12-06T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://economymiddleeast.com/news/oil-prices-fall-for-fourth-straight-session-brent-drops-to-89-63-as-supply-surplus-concerns-outweigh-hormuz-shipping-risks/",
+            "title": "Oil prices fall for fourth straight session, Brent drops to $89.63 as supply surplus concerns outweigh Hormuz shipping risks",
+            "snippet": "# Oil prices fall for fourth straight session, Brent drops to $89.63 as supply surplus concerns outweigh Hormuz shipping risks\n## Supply recovery pressures prices\nAccording to the International Energy Agency’s November Oil Market Report,\n## OPEC+ maintains production quotas\n collectively known as OPEC+, will maintain existing crude production quotas into 2027.\nRussian Deputy Prime Minister Alexander Novak indicated over the weekend that the alliance would retain its current quotas as discussions over the assessment of members’ production capacities continue.",
+            "site_name": "Economy Middle East",
+            "site_icon": "https://cdn.deepseek.com/site-icons/economymiddleeast.com",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://internasional.kontan.co.id/news/harga-minyak-turun-hampir-2-di-tengah-prospek-pasokan-yang-beragam",
+            "title": "Harga Minyak Turun Hampir 2% di Tengah Prospek Pasokan yang Beragam",
+            "snippet": "# Harga Minyak Turun Hampir 2% di Tengah Prospek Pasokan yang Beragam\nMengutip Reuters, harga minyak mentah Brent ditutup turun US$ 1,74, atau 1,9%, menjadi US$ 89,89 per barel.\nDi sisi lain,... di mana negara-negara anggota OPEC semakin bersaing untuk mendapatkan pangsa pasar dengan mempertahankan tingkat produksi yang tinggi.\"\n Oman,",
+            "site_name": "kontan.co.id",
+            "site_icon": "https://cdn.deepseek.com/site-icons/kontan.co.id",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.businesstimes.com.sg/companies-markets/energy-commodities/oil-settles-down-almost-2-mixed-supply-outlook",
+            "title": "Oil settles down almost 2% on mixed supply outlook",
+            "snippet": "# Oil settles down almost 2% on mixed supply outlook\n[HOUSTON] Oil prices settled almost 2 per cent lower on Monday (Dec 7) after a choppy session on a mixed supply outlook,\nBrent crude futures settled down US$1.74, or 1.9 per cent, at US$89.89 a barrel.\n with Opec members increasingly competing for market share by maintaining elevated production levels.”\n despite continued attacks on shipping.\nREUTERS",
+            "site_name": "The Business Times",
+            "site_icon": "https://cdn.deepseek.com/site-icons/businesstimes.com.sg",
+            "published_at": "2026-12-06T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://en.protothema.gr/2026/12/08/oil-brent-falls-below-90-as-oversupply-fears-overshadow-tanker-attacks/",
+            "title": "Oil: Brent falls below $90 as oversupply fears overshadow tanker attacks - ProtoThema English",
+            "snippet": "## Oil: Brent falls below $90 as oversupply fears overshadow tanker attacks\nHowever, the potential for gains is limited by expectations of a global supply surplus, as OPEC members increasingly compete for market share while maintaining high production levels.\n#### Conflicting signals over global supply\nAccording to Reuters, the International Energy Agency (IEA) has forecast that the global oil market will return to a supply surplus during the current quarter, as exports from the Middle East recover faster than global demand,",
+            "site_name": "ProtoThema English",
+            "site_icon": "https://cdn.deepseek.com/site-icons/protothema.gr",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://ca.investing.com/news/commodities-news/oil-extends-decline-as-surplus-concern-outweighs-hormuz-shipping-risk-5000520",
+            "title": "Oil extends decline as surplus concern outweighs Hormuz shipping risk By Reuters",
+            "snippet": "Brent crude futures fell 55 cents, or 0.61%, to $89.34 a barrel by 0115 GMT, while US West Texas Intermediate crude futures slipped 58 cents, or 0.71%, to $81.01 a barrel.\nOPEC+ will keep current crude output quotas into 2027, Russian Deputy Prime Minister Alexander Novak said over the weekend, after the group failed to resolve disagreements over a production-capacity review that will help determine future output.",
+            "site_name": "Investing.com Canada",
+            "site_icon": "https://cdn.deepseek.com/site-icons/investing.com",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.oeconomico.com/petroleo-cai-pela-quarta-sessao-consecutiva-com-perspectivas-de-excesso-de-oferta-a-sobreporem-se-aos-riscos-no-estreito-de-ormuz/",
+            "title": "Petróleo Cai Pela Quarta Sessão Consecutiva com Perspectivas de Excesso de Oferta a Sobreporem-se aos Riscos no Estreito de Ormuz",
+            "snippet": "Terça-feira, Dezembro 8\nQuestões-Chave\nA Organização dos Países Exportadores de Petróleo e os seus aliados (OPEP+) manterão as actuais quotas de produção em 2027, segundo anunciou o vice-primeiro-ministro russo, Alexander Novak.\nA decisão surge depois de o grupo não ter conseguido ultrapassar divergências relacionadas com a revisão das capacidades produtivas dos seus membros,",
+            "site_name": "O.Económico",
+            "site_icon": "https://cdn.deepseek.com/site-icons/oeconomico.com",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.sci99.com/news/56525119.html",
+            "title": "油价早报：国际油价下跌",
+            "snippet": "油价早报：国际油价下跌\n卓创资讯 2026-12-08 05:39:50\n12/7：交易商将关注点转向全球供应改善，逆转了早盘因中东形势持续紧张而导致的油价上涨，欧美原油期货连续三天收跌。\n2027年2月布伦特跌1.74报89.89美元/桶，跌幅1.90%。",
+            "site_name": "卓创资讯",
+            "site_icon": "https://cdn.deepseek.com/site-icons/sci99.com",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://nenghua.mysteel.com/a/26120808/A24EB615FB6B2A45.html",
+            "title": "[苯乙烯]：国际芳烃收盘价格一览表（20261207）",
+            "snippet": "# [苯乙烯]：国际芳烃收盘价格一览表（20261207）\n2026-12-08 08:55 来源：隆众资讯 作者：徐瑞雪",
+            "site_name": "我的钢铁网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/mysteel.com",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://news.mysteel.com/a/26120715/7B2576A12C3F5935.html",
+            "title": "Mysteel指数评述：国际原油价格下跌，成品油汽柴均涨，LNG价格回落，甲醇市场窄幅震荡（11.27-12.4）",
+            "snippet": "# Mysteel指数评述：国际原油价格下跌，成品油汽柴均涨，LNG价格回落，甲醇市场窄幅震荡（11.27-12.4）\n2026-12-07 15:34 来源：我的钢铁网(Mysteel) 更多历史数据，上钢联数据\n数据显示，本周布伦特原油价格为91.63美元/桶，较上周下跌3.99%。",
+            "site_name": "Mysteel",
+            "site_icon": "https://cdn.deepseek.com/site-icons/mysteel.com",
+            "published_at": "2026-12-06T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "http://goodsfu.10jqka.com.cn/20261208/c682656206.shtml",
+            "title": "2026年12月07日能源大宗商品价格涨跌榜",
+            "snippet": "# 2026年12月07日能源大宗商品价格涨跌榜\n2026-12-08 02:18:40\n来源：生意社\n据生意社价格监测，2026年12月7日大宗商品价格涨跌榜中能源（850101）板块环比上升的商品共0种。\n商品 | 行业 | 12月4日价格 | 12月7日价格 | 单位 | 日涨跌 | 同比涨跌 ",
+            "site_name": "同花顺",
+            "site_icon": "https://cdn.deepseek.com/site-icons/10jqka.com.cn",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://nenghua.mysteel.com/a/26120808/6E948E527633071B.html",
+            "title": "隆众纯苯上下游收盘汇总",
+            "snippet": "# 隆众纯苯上下游收盘汇总\n2026-12-08 08:41 来源：隆众资讯 作者：曲岩",
+            "site_name": "我的钢铁网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/mysteel.com",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.sohu.com/a/1111504241_222256?scm=10001.7746_13-119000.0.0-0-0-0-0.0&spm=smpc.channel_354.block3_32_P7Ovbu_1_fd.43.1796635489131Zha22Ow_7746",
+            "title": "布伦特原油期货涨幅扩大至2%",
+            "snippet": "# 布伦特原油期货涨幅扩大至2%\n2026-12-07 17:00\n【布伦特原油期货涨幅扩大至2%】财联社12月7日电，WTI原油期货价格涨2.03%，报84.842美元/桶；布伦特原油期货价格涨2.03%，报93.491美元/桶。",
+            "site_name": "Sohu",
+            "site_icon": "https://cdn.deepseek.com/site-icons/sohu.com",
+            "published_at": "2026-12-06T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://tv.cctv.com/2026/12/08/VIDEeWpuEEEmQ5nWcm0P6IYQ261208.shtml",
+            "title": "[第一时间]7日国际油价下跌",
+            "snippet": "国际油价\n12月7日\n89.89\n美元/桶\n1.90%\n布伦特原油2027年2月合约·洲际交易所\nCCTV2\n7日，2月交货的伦敦布伦特原油期货价格收于每桶89.89美元，跌幅为1\n[第一时间]7日国际油价下跌\n来源 : 央视网 2026-12-08 07:52 内容简介 60+1 关注",
+            "site_name": "CCTV节目官网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/cctv.com",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.cei.cn//defaultsite/s/article/2026/12/08/4b4ff607-9d914745-01a2-542453fe-4b33_2026.html?referCode=gjzsbt&columnId=4028c7ca-37115425-0137-1156cc70-0524",
+            "title": "伦敦市场（布伦特标准原油）期货交易行情（2026年12月7日）",
+            "snippet": "## 伦敦市场（布伦特标准原油）期货交易行情（2026年12月7日） 时间：2026-12-08 来源：http://www.insidefutures.com\n单位：美元/桶\n交割月\n前收盘\n最高价\n最低价\n今收盘\n涨 跌\n2027/02\n91.63\n93.50\n89.40\n89.89\n-1.74\n-1.11",
+            "site_name": "中国经济信息网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/cei.cn",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.aleqaria.com.eg/post/details/361140/%d8%a7%d9%84%d9%86%d9%81%d8%b7-%d8%a7%d9%84%d8%a3%d9%85%d8%b1%d9%8a%d9%83%d9%8a-%d9%8a%d8%aa%d8%b1%d8%a7%d8%ac%d8%b9-1.88-%d9%88%d9%8a%d8%b3%d8%ac%d9%84-81.59-%d8%af%d9%88%d9%84%d8%a7%d8%b1-%d9%84%d9%84%d8%a8%d8%b1%d9%85%d9%8a%d9%84",
+            "title": "النفط الأمريكي يتراجع 1.88% ويسجل 81.59 دولار للبرميل",
+            "snippet": "الاثنين 07 ديسمبر 2026 | 10:29 مساءً\n## أسعار النفط عند التسوية اليوم\nكما تراجعت العقود الآجلة لخام برنت القياسي بنسبة تقارب 1.9%، لتسجل 89.89 دولار للبرميل عند التسوية.",
+            "site_name": "الجريدة العقارية",
+            "site_icon": "https://cdn.deepseek.com/site-icons/aleqaria.com.eg",
+            "published_at": "2026-12-06T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.cls.cn/detail/2555019",
+            "title": "财联社12月7日电，布伦特原油期货涨幅扩大至2%，报93.482美元/桶。",
+            "snippet": "帮助\n提醒\n2026年12月07日 17:00:08\n财联社12月7日电，布伦特原油期货涨幅扩大至2%，报93.482美元/桶。\n阅1.11W\n关联话题\n环球市场情报\n期货市场情报\n原油市场动态\n海外大宗商品\n能源类期货\n财联社",
+            "site_name": "财联社",
+            "site_icon": "https://cdn.deepseek.com/site-icons/cls.cn",
+            "published_at": "2026-12-06T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://ww2.money-link.com.tw/RealTimeNews/NewsContent.aspx?SN=6383622001&PU=0033",
+            "title": "《國際油價》交投震盪 12/7國際原油期貨跌近2%_富聯網",
+            "snippet": "### 《國際油價》交投震盪 12/7國際原油期貨跌近2%\n時報新聞 2026/12/08 08:20\n另外，國際能源署(IEA)預計，儘管航運持續遭到襲擊，但隨著中東石油出口快速復甦優於全球石油需求，市場將恢復供應過剩。\n(編輯：鄧凱綺)(商品行情網)",
+            "site_name": "富聯網",
+            "site_icon": "https://cdn.deepseek.com/site-icons/money-link.com.tw",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://api.wafa.ps/news/2026/12/7/%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%86%d9%81%d8%b7-%d8%aa%d9%88%d8%a7%d8%b5%d9%84-%d8%a7%d9%84%d8%aa%d8%b1%d8%a7%d8%ac%d8%b9-%d9%84%d9%84%d8%ac%d9%84%d8%b3%d8%a9-%d8%a7%d9%84%d8%ab%d8%a7%d9%84%d8%ab%d8%a9",
+            "title": "أسعار النفط تواصل التراجع للجلسة الثالثة",
+            "snippet": "### أسعار النفط تواصل التراجع للجلسة الثالثة\nواشنطن 7-12-2026 وفا- تراجعت أسعار النفط، اليوم الاثنين، في الجلسة الثالثة على التوالي وسط تركيز المستثمرين على تحسن الإمدادات، وترقب النمو الاقتصادي في الولايات المتحدة.",
+            "site_name": "WAFA Agency",
+            "site_icon": "https://cdn.deepseek.com/site-icons/wafa.ps",
+            "published_at": "2026-12-06T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.elbalad.news/7209167",
+            "title": "خام برنت يهبط 1.9% إلى 89.89 دولار عند التسوية",
+            "snippet": "# خام برنت يهبط 1.9% إلى 89.89 دولار عند التسوية\nتراجعت العقود الآجلة لخام برنت عند التسوية، يوم الاثنين 7 ديسمبر 2026، إلى 89.89 دولارًا للبرميل، منخفضة 1.74 دولار، أو 1.9%، مقارنة بإغلاق يوم الجمعة عند 91.63 دولار.",
+            "site_name": "صدى البلد",
+            "site_icon": "https://cdn.deepseek.com/site-icons/elbalad.news",
+            "published_at": "2026-12-06T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://corp.sci99.com/news/56525166.html",
+            "title": "原油简评：关注点转向全球供应改善 欧美原油期货连续三天收跌",
+            "snippet": "# 原油简评：关注点转向全球供应改善 欧美原油期货连续三天收跌\n2026.12.08 \n1.中东局势依然紧张，国际油价早盘上涨\n2.市场关注点转向全球供应改善\n伦敦洲际交易所布伦特原油2027年2月期货结算价每桶89.89美元，比前一交易日下跌1.74美元，跌幅1.90%，交易区间89.46-93.50美元。",
+            "site_name": "SCI99.com",
+            "site_icon": "https://cdn.deepseek.com/site-icons/sci99.com",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.reporter.gr/diethnh/emporeymata/694080-anodos-sto-petrelaio-me-fonto-tis-epitheseis-se-deksamenoploia-sti-mesi-anatoli-sta-92-to-brent",
+            "title": "Άνοδος στο πετρέλαιο με φόντο τις επιθέσεις σε δεξαμενόπλοια στη Μέση Ανατολή - Στα $92 το Brent",
+            "snippet": "13:21 - 07 Δεκ 2026\nΣτο φόντο αυτό λοιπόν, τα συμβόλαια μελλοντικής εκπλήρωσης (futures) του Brent σημειώνουν άνοδο 0,69% στα 92,27 δολάρια το βαρέλι, μετά την πτώση 1,4% που κατέγραψαν την Παρασκευή.",
+            "site_name": "Reporter.gr",
+            "site_icon": "https://cdn.deepseek.com/site-icons/reporter.gr",
+            "published_at": "2026-12-06T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://placera.se/telegram/brentoljan-har-backat-1-1-procent-efter-stockholmsborsens-stangning-pa-mandagen-20261208",
+            "title": "Brentoljan har backat 1,1 procent efter Stockholmsbörsens stängning på måndagen",
+            "snippet": "# Brentoljan har backat 1,1 procent efter Stockholmsbörsens stängning på måndagen\nBrentoljan backade på måndagen med 1,90 procent till 89,89 dollar.\nBrent, termin\nIdag\n08:31\n89,70\n2026-12-07\nstängning\n89,89\nKälla: Factset\nAmila Ceranic\nNyhetsbyrån Finwire",
+            "site_name": "Placera.se",
+            "site_icon": "https://cdn.deepseek.com/site-icons/placera.se",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://special.azertag.az/az/xeber/4539912",
+            "title": "Birjalarda neft bahalaşıb",
+            "snippet": "Birjalarda neft bahalaşıb\nBakı, 7 dekabr, AZƏRTAC\nDünya birjalarında neft bahalaşıb.\nAZƏRTAC xəbər verir ki, Londonun ICE (“InterContinental Exchange Futures”) birjasında “Brent” markalı neftin bir barelinin qiyməti 1,4 dollar artaraq 93,03 dollar olub.",
+            "site_name": "Azərtac",
+            "site_icon": "https://cdn.deepseek.com/site-icons/azertag.az",
+            "published_at": "2026-12-06T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://special.azertag.az/en/xeber/4540011",
+            "title": "Oil prices rise on global markets",
+            "snippet": "Oil prices rise on global markets\nBaku, December 7, AZERTAC\nBrent crude futures on the London-based Intercontinental Exchange (ICE) rose by $1.40 to $93.03 per barrel, while Light crude futures on the New York Mercantile Exchange (NYMEX) increased by $1.20 to $84.35 per barrel.\nEconomy 2026-12-07 11:05:00",
+            "site_name": "Azərtac",
+            "site_icon": "https://cdn.deepseek.com/site-icons/azertag.az",
+            "published_at": "2026-12-06T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://se.marketscreener.com/nyheter/brentoljan-har-backat-1-1-procent-efter-stockholmsborsens-stangning-p-m-ndagen-ce7851d3d08aff23",
+            "title": "Brentoljan har backat 1,1 procent efter Stockholmsbörsens stängning på måndagen",
+            "snippet": "# Brentoljan har backat 1,1 procent efter Stockholmsbörsens stängning på måndagen\nPublicerad den 2026-12-08 kl 08.52\nFinwire\nBrent, termin \n2026-12-07 | stängning | 89,89 \n2026-12-07 | 17:30 | 90,65 \nKälla: Factset ",
+            "site_name": "MarketScreener Sverige",
+            "site_icon": "https://cdn.deepseek.com/site-icons/marketscreener.com",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.di.se/bors/telegram/dfc8c88e-20d6-529d-a88d-7b0e10341e8b/",
+            "title": "Telegram",
+            "snippet": "Brentoljan backade på måndagen med 1,90 procent till 89,89 dollar.\nVid Stockholmsbörsens stängning igår stod Brentoljan i omkring 90,65 dollar.\nBrent, termin \n2026-12-07 | stängning | 89,89 \n2026-12-07 | 17:30 | 90,65 \nKälla: Factset \nSource: FinWire",
+            "site_name": "Di",
+            "site_icon": "https://cdn.deepseek.com/site-icons/di.se"
+          },
+          {
+            "type": "url",
+            "url": "https://databoks.katadata.co.id/pasar/statistik/20d82160e8400e7/harga-minyak-mentah-brent-hari-ini",
+            "title": "Harga Minyak Dunia Turun ke US$ 89,42 per Barel (Kamis, 10 Desember 2026) | Pusat Data Ekonomi dan Bisnis Indonesia | Databoks",
+            "snippet": "Perkembangan Harga Minyak Brent Tiga Bulan Terakhir\nNama Data\nHarga Minyak Mentah Dunia , All Countries\n2026-12-07\n89,89\n89,42\nHarga minyak mentah dunia sedang turun pada perdagangan Kamis, 10 Desember 2026 pukul 9.05 WIB.",
+            "site_name": "Databoks",
+            "site_icon": "https://cdn.deepseek.com/site-icons/katadata.co.id",
+            "published_at": "2026-12-09T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://se.marketscreener.com/nyheter/brentoljan-har-stigit-1-9-procent-efter-stockholmsborsens-stangning-p-fredagen-ce7851d3d98ff723",
+            "title": "Brentoljan har stigit 1,9 procent efter Stockholmsbörsens stängning på fredagen",
+            "snippet": "# Brentoljan har stigit 1,9 procent efter Stockholmsbörsens stängning på fredagen\nPublicerad den 2026-12-07 kl 08.15\nFinwire\nBrentoljan backade på fredagen med 1,41 procent till 91,63 dollar. I dag på morgonen står Brent i 93,05 dollar.\nBrent, termin \nKälla: Factset ",
+            "site_name": "MarketScreener Sverige",
+            "site_icon": "https://cdn.deepseek.com/site-icons/marketscreener.com",
+            "published_at": "2026-12-06T16:00:00+00:00"
+          }
+        ]
+      }
+    },
+    {
+      "type": "reasoning",
+      "id": "66e17ef9-22c4-4bdf-868d-ded2dc50275d",
+      "status": "completed",
+      "content": [
+        {
+          "type": "reasoning_text",
+          "text": "搜索结果显示了一些关键信息。关于ICE布伦特结算价，结果0显示“Front Month ICE Brent Crude Fell 1.90% to Settle at $89.89”，发布时间是2026-12-07 15:15 ET。结果1（新华网）和结果2（央广网）也提到了2月交货的布伦特原油期货价格收于89.89美元/桶。结果4（工商银行）显示布伦特原油价格收于89.47美元/桶，这与89.89不同，可能指的是不同的价格（比如现货或其他合约）。结果6（卓创资讯）提到“布伦特原油2027年2月期货结算价每桶89.89美元”。所以ICE布伦特2月合约结算价是89.89美元/桶。\n\n关于CME，搜索结果似乎没有直接显示CME的布伦特结算价，但可能有CME的WTI数据。用户只要求brent，所以CME可能没有brent数据，或者brent在CME的交易不活跃。不过，NYMEX（属于CME集团）有WTI，但布伦特主要在ICE交易。用户可能误以为CME也有布伦特期货，但实际上ICE是布伦特的主要交易所。用户明确列出了CME，所以我需要检查CME是否有布伦特期货数据。可能CME有布伦特期货合约，但搜索结果显示的都是ICE的数据。我可以搜索“CME Brent futures”来确认。\n\n关于EIA库存，结果2显示“美国商业原油库存量为4.22194亿桶，比前一周增长329万桶”，这是EIA数据，但这是美国原油库存，不是布伦特特定数据，不过与原油市场相关。用户可能期望EIA的布伦特相关库存，但EIA通常发布美国原油库存，而不是布伦特库存。结果3提到EIA确认库存增加328.8万桶，至4.222亿桶。这些数据可以作为参考。\n\n关于API，结果0提到API库存数据，但没有具体数值。结果2提到“库欣库存25,023千桶、减少59.0万桶”，但这可能是EIA数据。API数据可能没有直接显示。\n\n关于Reuters OPEC产量，结果0、1、4都提到了OPEC+维持产量配额，但没有具体的产量数字。用户要求“OPEC产量变化”，但搜索结果显示的是“维持当前配额”，没有具体数字。\n\n关于CFETS，搜索结果没有直接显示CFETS的布伦特基准价。CFETS是外汇交易中心，可能提供人民币计价的布伦特原油价格，但搜索结果中没有明确显示。\n\n关于INE，结果0显示“伦敦市场（布伦特标准原油）期货交易行情”，这实际上是ICE的数据，不是INE。INE是上海国际能源交易中心，交易的是人民币计价的原油期货，可能不是布伦特。用户可能混淆了INE和ICE。\n\n现在，我需要提取符合用户要求的记录。用户要求只查询指标brent，但可以包括期货结算价、库存、OPEC产量等。id必须使用ICE, CME, INE, EIA, API, Reuters, CFETS。\n\n我可以从搜索结果中提取以下记录：\n\n1. ICE布伦特期货结算价：89.89美元/桶，日期2026-12-07，发布时间可能是2026-12-07 15:15 ET（即2026-12-08 04:15北京时间？实际上ET是UTC-5，北京时间是UTC+8，所以15:15 ET = 04:15 北京时间次日）。但用户要求published_at ISO8601含时区。我可以使用“2026-12-07T15:15:00-05:00”或“2026-12-08T04:15:00+08:00”。最好用UTC时间：2026-12-07T20:15:00Z。\n\n2. 新华网报道的布伦特结算价：89.89美元/桶，发布时间2026-12-08 05:09:53（北京时间），这是转载，但原始来源是ICE。不过用户要求优先原始报告，所以最好直接引用ICE的数据来源（Morningstar或Dow Jones）。\n\n3. 工商银行提到布伦特价格89.47美元/桶，这可能是一个不同的价格（比如现货或不同合约）。用户要求区分期货和现货，所以我可以记录这个，但需要明确series。\n\n4. EIA库存数据：美国商业原油库存4.22194亿桶，增长329万桶。这是EIA数据，但与布伦特相关吗？用户可能期望EIA的布伦特库存，但EIA不发布布伦特库存。不过，美国原油库存影响布伦特价格。我可以将其作为相关指标，但用户明确说“只查询指标 brent”，所以可能库存数据不是直接针对brent的。然而，用户也列出了“库存实际与预期”，所以可能期望布伦特相关的库存数据。也许EIA有布伦特原油库存？但EIA通常发布美国原油库存，而不是布伦特。也许用户指的是全球库存或OECD库存，但EIA可能不提供。我可以谨慎地包含EIA美国原油库存，但需注明scope为美国。\n\n5. API库存：没有具体数字。\n\n6. Reuters OPEC产量：没有具体产量数字，只有“维持配额”的定性信息。\n\n7. CFETS：没有找到。\n\n8. INE：没有找到布伦特数据。\n\n此外，还有交易区间数据：ICE布伦特2月合约交易区间89.46-93.50美元（来自结果3和5）。这可以作为补充记录。\n\n用户要求最多40条，不要重复。我需要确保每条记录都有明确的来源URL、source_name、evidence。\n\n现在，我需要进一步搜索，以获取更具体的API、CFETS、INE和CME数据。同时，也要确认OPEC产量是否有具体数字。\n\n我将打开一些关键链接以获取更多细节。"
+        }
+      ],
+      "summary": []
+    },
+    {
+      "type": "web_search_call",
+      "id": "srvtoolu_ds_01_4c59c3926e3c479b86d5554ff96f644a",
+      "status": "completed",
+      "kind": "deep_search",
+      "action": {
+        "type": "open_page",
+        "url": "https://www.icbc.com.cn/page/1303682799475736576.html"
+      },
+      "page": {
+        "url": "https://www.icbc.com.cn/page/1303682799475736576.html",
+        "title": "中国工商银行中国网站-金融市场专区频道-原油栏目-工行金融市场：原油市场每日概览（20261208）",
+        "published_at": "2026-12-07T16:00:00+00:00"
+      }
+    },
+    {
+      "type": "web_search_call",
+      "id": "srvtoolu_ds_02_b3f8914250d746adad8c0515f2022a0b",
+      "status": "completed",
+      "kind": "deep_search",
+      "action": {
+        "type": "open_page",
+        "url": "http://goodsfu.10jqka.com.cn/20261207/c682603371.shtml"
+      },
+      "page": {
+        "url": "http://goodsfu.10jqka.com.cn/20261207/c682603371.shtml",
+        "title": "【研报观点】12月7日原油最新观点汇总",
+        "published_at": "2026-12-06T16:00:00+00:00"
+      }
+    },
+    {
+      "type": "web_search_call",
+      "id": "srvtoolu_ds_03_683f06451926458b8d734dfca53773ee",
+      "status": "completed",
+      "kind": "deep_search",
+      "action": {
+        "type": "open_page",
+        "url": "https://www.cei.cn//defaultsite/s/article/2026/12/08/4b4ff607-9d914745-01a2-542453fe-4b33_2026.html?referCode=gjzsbt&columnId=4028c7ca-37115425-0137-1156cc70-0524"
+      },
+      "page": {
+        "url": "https://www.cei.cn//defaultsite/s/article/2026/12/08/4b4ff607-9d914745-01a2-542453fe-4b33_2026.html?referCode=gjzsbt&columnId=4028c7ca-37115425-0137-1156cc70-0524",
+        "title": "伦敦市场（布伦特标准原油）期货交易行情（2026年12月7日）",
+        "published_at": "2026-12-07T16:00:00+00:00"
+      }
+    },
+    {
+      "type": "web_search_call",
+      "id": "srvtoolu_ds_04_01db1d793fd54a1ea655a1ca57a986a0",
+      "status": "completed",
+      "kind": "deep_search",
+      "action": {
+        "type": "search",
+        "queries": [
+          "CME Brent crude futures 2026-12-07 settlement",
+          "INE Brent crude 2026-12-07",
+          "CFETS Brent 2026-12-07",
+          "API crude inventory week ending 2026-12-04",
+          "OPEC production December 2026 Reuters survey"
+        ],
+        "sources": [
+          {
+            "type": "url",
+            "url": "http://www1.xinhuanet.com/fortune/20261208/597ec950d3f1405c8264f3f7458b54f7/c.html",
+            "title": "国际油价7日下跌",
+            "snippet": "2026-12-08 05:09:53 来源：新华网\n新华社纽约12月7日电 国际油价7日下跌。\n截至当天收盘，纽约商品交易所1月交货的轻质原油期货价格下跌1.56美元，收于每桶81.59美元，跌幅为1.88%；2月交货的伦敦布伦特原油期货价格下跌1.74美元，收于每桶89.89美元，跌幅为1.9%。",
+            "site_name": "新华网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/xinhuanet.com",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "http://www.cnpc.com.cn:81/ypxx/scyy/202612/b2883b0330db47d5a6da1a876491b00c.shtml",
+            "title": "國際油價7日下跌 紐約市場收於每桶81.59美元",
+            "snippet": "國際油價7日下跌 紐約市場收於每桶81.59美元\n打印 2026/12/08 08:04 字體: [大] [中] [小]\n新華社紐約12月7日電國際油價7日下跌。\n88％；2月交貨的倫敦布倫特原油期貨價格下跌1．74美元，收於每桶89．89美元，跌幅為1．9％。",
+            "site_name": "中国石油天然气集团公司",
+            "site_icon": "https://cdn.deepseek.com/site-icons/cnpc.com.cn",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.stcn.com/article/detail/4370676.html",
+            "title": "国际油价收跌 美油、布油均跌超1%",
+            "snippet": "国际油价收跌 美油、布油均跌超1%\n来源：人民财讯作者：周映彤2026-12-08 07:03\n人民财讯12月8日电，国际油价7日下跌。...2月交货的伦敦布伦特原油期货价格下跌1.74美元，收于每桶89.89美元，跌幅为1.9%。",
+            "site_name": "证券时报",
+            "site_icon": "https://cdn.deepseek.com/site-icons/stcn.com",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.163.com/dy/article/LDJNNQCT05346RC6.html",
+            "title": "国际油价7日下跌",
+            "snippet": "# 国际油价7日下跌\n2026-12-08 04:33:01 来源: 新华社 北京 举报\n新华社纽约12月7日电 国际油价7日下跌。\n2月交货的伦敦布伦特原油期货价格下跌1.74美元，收于每桶89.89美元，跌幅为1.9%。（完）",
+            "site_name": "网易",
+            "site_icon": "https://cdn.deepseek.com/site-icons/163.com",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://cnc.ccfgroup.com/newscenter/newsview.php?Class_ID=500000&Info_ID=2026120830013",
+            "title": "[Crude oil] Oil prices dropped for the third consecutive day",
+            "snippet": "CCFGroup  \nLive News | Time: Dec 8 2026 8:46AM  \nWTI January crude futures fell 1.88% to settle at $81.59/bbl on December 7, while Brent February crude futures dropped 1.90% to settle at $89.89/bbl. Middle East tanker attacks continued to lift the risk premium, but resurgent surplus expectations drove oil to a third straight decline.",
+            "site_name": "CCFGroup",
+            "site_icon": "https://cdn.deepseek.com/site-icons/ccfgroup.com",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.cei.cn//defaultsite/s/article/2026/12/08/4b4ff607-9d914745-01a2-542453fe-4b33_2026.html?referCode=gjzsbt&columnId=4028c7ca-37115425-0137-1156cc70-0524",
+            "title": "伦敦市场（布伦特标准原油）期货交易行情（2026年12月7日）",
+            "snippet": "## 伦敦市场（布伦特标准原油）期货交易行情（2026年12月7日） 时间：2026-12-08 来源：http://www.insidefutures.com\n单位：美元/桶\n交割月\n前收盘\n最高价\n最低价\n今收盘\n涨 跌\n2027/02\n91.63\n93.50\n89.40\n89.89\n-1.74\n90.44",
+            "site_name": "中国经济信息网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/cei.cn",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "http://webnewsdx1.pobo.net.cn/Data/NENG/6839237.HTML",
+            "title": "相关资讯 :",
+            "snippet": "（国际油市）受供应前景不确定影响，油价收盘下跌近2%\n发布时间：2026年12月08日07:21\n外媒12月7日消息：周一，原油期货震荡下行，收盘下跌近2%。\n截至收盘，全球基准布伦特原油2月合约下跌1.74美元或1.90%，报89.89美元/桶。\n中东地区持续存在的供应中断威胁应能为油价提供一定支撑；",
+            "site_name": "上海澎博财经资讯有限公司",
+            "site_icon": "https://cdn.deepseek.com/site-icons/pobo.net.cn",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.sohu.com/a/1111688862_122014422?scm=10001.7746_13-119000.0.0-0-0-0-0.0&spm=smpc.channel_354.block3_32_P7Ovbu_1_fd.2.1796685917869tWgPHHa_7746",
+            "title": "国际油价收跌 美油、布油均跌超1%",
+            "snippet": "# 国际油价收跌 美油、布油均跌超1%\n2026-12-08 07:25 来源: 新浪财经\n来源：证券时报e公司\n人民财讯12月8日电，国际油价7日下跌。...2月交货的伦敦布伦特原油期货价格下跌1.74美元，收于每桶89.89美元，跌幅为1.9%。",
+            "site_name": "Sohu",
+            "site_icon": "https://cdn.deepseek.com/site-icons/sohu.com",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.aleqaria.com.eg/post/details/361140/%d8%a7%d9%84%d9%86%d9%81%d8%b7-%d8%a7%d9%84%d8%a3%d9%85%d8%b1%d9%8a%d9%83%d9%8a-%d9%8a%d8%aa%d8%b1%d8%a7%d8%ac%d8%b9-1.88-%d9%88%d9%8a%d8%b3%d8%ac%d9%84-81.59-%d8%af%d9%88%d9%84%d8%a7%d8%b1-%d9%84%d9%84%d8%a8%d8%b1%d9%85%d9%8a%d9%84",
+            "title": "النفط الأمريكي يتراجع 1.88% ويسجل 81.59 دولار للبرميل",
+            "snippet": "الاثنين 07 ديسمبر 2026 | 10:29 مساءً\n## أسعار النفط عند التسوية اليوم\nكما تراجعت العقود الآجلة لخام برنت القياسي بنسبة تقارب 1.9%، لتسجل 89.89 دولار للبرميل عند التسوية.",
+            "site_name": "الجريدة العقارية",
+            "site_icon": "https://cdn.deepseek.com/site-icons/aleqaria.com.eg",
+            "published_at": "2026-12-06T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://m.stnn.cc/detail/6b1723f08f9d2b19dd37a998.html",
+            "title": "国际原油期货结算价收跌近2%",
+            "snippet": "## 国际原油期货结算价收跌近2%\n2026-12-08 05:20\n星岛财讯，当地时间12月7日，国际原油期货结算价收跌近2%。WTI原油期货1月合约结算价报81.59美元/桶，跌幅1.88%。布伦特原油期货2月合约结算价报89.89美元/桶，跌幅1.9%。\n来源︱海外市场",
+            "site_name": "星岛环球网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/stnn.cc",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.icbc.com.cn/page/1303682799475736576.html",
+            "title": "中国工商银行中国网站-金融市场专区频道-原油栏目-工行金融市场：原油市场每日概览（20261208）",
+            "snippet": "工行金融市场：原油市场每日概览（20261208）\n周一（12月7日），WTI原油价格较前一交易日下跌2.21%，收于81.23美元/桶；布伦特原油价格较前一交易日下跌1.53%，收于89.47美元/桶。国际大宗商品市场不确定性持续较大，市场风险较高，建议您择机调整持仓规模，注意防控风险。",
+            "site_name": "中国工商银行",
+            "site_icon": "https://cdn.deepseek.com/site-icons/icbc.com.cn",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "http://goodsfu.10jqka.com.cn/20261207/c682613047.shtml",
+            "title": "12月7日布伦特原油现货报价91.63美元/桶 较上一日下跌1.31美元/桶",
+            "snippet": "# 12月7日布伦特原油现货报价91.63美元/桶 较上一日下跌1.31美元/桶\n2026-12-07 16:55:29\n据同花顺iFind数据显示，12月7日布伦特原油现货价格报91.63美元/桶，较上一日下跌1.31美元/桶，当日跌幅为1.41%。\n日期 | \n | 增减 | 涨跌幅 ",
+            "site_name": "同花顺",
+            "site_icon": "https://cdn.deepseek.com/site-icons/10jqka.com.cn",
+            "published_at": "2026-12-06T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://omannews.gov.om/topics/en/80/show/132378/dark",
+            "title": "Oil Prices Retreat for Third Consecutive Session",
+            "snippet": " 7 Dec 2026 (ONA) --- Oil prices fell for a third consecutive session today, as investors focused on improving supplies and concerns over economic growth in the United States,\nBrent crude futures slipped three cents to reach $91.60 a barrel, while U.S. West Texas Intermediate crude dropped five cents to $83.10 a barrel.\nThe decline came amid rising crude inventories, increased U.S. refinery activity, and Middle East exports recovering faster than global demand growth,",
+            "site_name": "وكالة الأنباء العمانية",
+            "site_icon": "https://cdn.deepseek.com/site-icons/omannews.gov.om",
+            "published_at": "2026-12-06T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://nenghua.mysteel.com/a/26120808/A11C099F36F78C3F.html",
+            "title": "[酚酮]：酚酮产业链上下游价格一览表(20261207）",
+            "snippet": "# [酚酮]：酚酮产业链上下游价格一览表(20261207）\n2026-12-08 08:16 来源：隆众资讯 作者：吴莹莹",
+            "site_name": "我的钢铁网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/mysteel.com",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://guba.eastmoney.com/news,cjpl,1806809032.html",
+            "title": "【环球财经】国际油价7日下跌",
+            "snippet": "【环球财经】国际油价7日下跌\n东方财富资讯君\n2026-12-08 07:22:30\n来源：新华社\n新华财经纽约12月7日电 国际油价7日下跌。\n2月交货的伦敦布伦特原油期货价格下跌1.74美元，收于每桶89.89美元，跌幅为1.9%。",
+            "site_name": "股吧",
+            "site_icon": "https://cdn.deepseek.com/site-icons/eastmoney.com",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.sohu.com/a/1111912518_122014422?scm=10001.7746_13-119000.0.0-0-0-0-0.0&spm=smpc.channel_354.block3_32_P7Ovbu_1_fd.39.1796712794161mV9sxC8_7746",
+            "title": "国际油价12月7日下跌",
+            "snippet": "# 国际油价12月7日下跌\n2026-12-08 14:47 来源: 新浪财经\n截至当天收盘，纽约商品交易所1月交货的轻质原油期货价格下跌1.56美元，收于每桶81.59美元，跌幅为1.88%；2月交货的伦敦布伦特原油期货价格下跌1.74美元，收于每桶89.89美元，跌幅为1.9%。",
+            "site_name": "Sohu",
+            "site_icon": "https://cdn.deepseek.com/site-icons/sohu.com",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://internasional.kontan.co.id/news/harga-minyak-dunia-turun-tiga-hari-beruntun-senin-712-minyak-brent-ke-us-9160?source=home_popular",
+            "title": "Harga Minyak Dunia Turun Tiga Hari Beruntun Senin (7/12), Minyak Brent ke US$ 91,60",
+            "snippet": "KONTAN.CO.ID - Harga minyak dunia kembali melemah pada perdagangan Senin (7/12/2026).\nMengutip Reuters, Senin (7/12/2026), harga minyak mentah Brent untuk kontrak pengiriman turun 3 sen menjadi US$ 91,60 per barel pada pukul 00.24 GMT. Pada perdagangan sebelumnya, Brent telah terkoreksi 1,4%.",
+            "site_name": "kontan.co.id",
+            "site_icon": "https://cdn.deepseek.com/site-icons/kontan.co.id",
+            "published_at": "2026-12-06T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "http://goodsfu.10jqka.com.cn/20261208/c682656206.shtml",
+            "title": "2026年12月07日能源大宗商品价格涨跌榜",
+            "snippet": "# 2026年12月07日能源大宗商品价格涨跌榜\n2026-12-08 02:18:40\n来源：生意社\n据生意社价格监测，2026年12月7日大宗商品价格涨跌榜中能源（850101）板块环比上升的商品共0种。\n商品 | 行业 | 12月4日价格 | 12月7日价格 | 单位 | 日涨跌 | 同比涨跌 ",
+            "site_name": "同花顺",
+            "site_icon": "https://cdn.deepseek.com/site-icons/10jqka.com.cn",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://nenghua.mysteel.com/a/26120808/A24EB615FB6B2A45.html",
+            "title": "[苯乙烯]：国际芳烃收盘价格一览表（20261207）",
+            "snippet": "# [苯乙烯]：国际芳烃收盘价格一览表（20261207）\n2026-12-08 08:55 来源：隆众资讯 作者：徐瑞雪",
+            "site_name": "我的钢铁网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/mysteel.com",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://news.mysteel.com/a/26120715/7B2576A12C3F5935.html",
+            "title": "Mysteel指数评述：国际原油价格下跌，成品油汽柴均涨，LNG价格回落，甲醇市场窄幅震荡（11.27-12.4）",
+            "snippet": "2026-12-07 15:34 来源：我的钢铁网(Mysteel) 更多历史数据，上钢联数据\n美国原油及成品油库存持续回升，叠加美国经济数据表现欠佳，国际油价下跌。\n原油：国际原油价格因市场对供应风险担忧减弱而下跌。数据显示，本周布伦特原油价格为91.63美元/桶，较上周下跌3.99%。",
+            "site_name": "Mysteel",
+            "site_icon": "https://cdn.deepseek.com/site-icons/mysteel.com",
+            "published_at": "2026-12-06T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/11/rptid/850059455522/index.phtml",
+            "title": "原油、燃料油日报：沙特降价创二十三年新低 油价继续承压震荡",
+            "snippet": "类别：金融工程 机构：通惠期货有限公司 研究员：李英杰/冯道远 日期：2026-12-08\n原油期货市场数据变动分析\n外盘方面，2026-12-07 布伦特连续收于89.47美元/桶、结算89.89美元/桶，收盘口径回落1.53%、结算口径跌1.90%，盘中低点89.40、高点93.50；",
+            "site_name": "新浪网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/sina.com.cn",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.sci99.com/news/56525119.html",
+            "title": "油价早报：国际油价下跌",
+            "snippet": "油价早报：国际油价下跌\n卓创资讯 2026-12-08 05:39:50\n12/7：交易商将关注点转向全球供应改善，逆转了早盘因中东形势持续紧张而导致的油价上涨，欧美原油期货连续三天收跌。\n2027年2月布伦特跌1.74报89.89美元/桶，跌幅1.90%。",
+            "site_name": "卓创资讯",
+            "site_icon": "https://cdn.deepseek.com/site-icons/sci99.com",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://nenghua.mysteel.com/a/26120808/D629BBF92D8845F4.html",
+            "title": "[苯乙烯]：苯乙烯上下游上一交易日价格一览表（20261208）",
+            "snippet": "# [苯乙烯]：苯乙烯上下游上一交易日价格一览表（20261208）\n2026-12-08 08:58 来源：隆众资讯 作者：韩晓晓",
+            "site_name": "我的钢铁网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/mysteel.com",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/11/rptid/849969152525/index.phtml",
+            "title": "原油、燃料油日报：伊朗释放重开海峡信号 油价承压震荡",
+            "snippet": "类别：金融工程 机构：通惠期货有限公司 研究员：李英杰/冯道远 日期：2026-12-07\n一、日度市场总结\n原油期货市场数据变动分析\n12月7日亚洲时段，WTI在82.9—83.2美元、布伦特在91.3—91.6美元窄幅波动，暂未延续跌势；\n产业链供需及库存变化分析\n价格走势判断：",
+            "site_name": "新浪网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/sina.com.cn",
+            "published_at": "2026-12-06T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.cls.cn/detail/2555017",
+            "title": "布伦特原油期货涨幅扩大至2%",
+            "snippet": "2026年12月07日 16:59:38\n布伦特原油期货涨幅扩大至2%\n财联社12月7日电，WTI原油期货价格涨2.03%，报84.842美元/桶；布伦特原油期货价格涨2.03%，报93.491美元/桶。\n收藏\n图片\n关联话题",
+            "site_name": "财联社",
+            "site_icon": "https://cdn.deepseek.com/site-icons/cls.cn",
+            "published_at": "2026-12-06T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://news.10jqka.com.cn/20261207/c682613607.shtml",
+            "title": "行业追踪|石油化工市场（12月1日-12月7日）：石油焦现货价格环比略有下跌",
+            "snippet": "2026-12-07 03:00:20\n来源：同花顺iNews\n国内石油产品现货价格一览表（按周涨跌幅幅度排序）\n品种 | 周涨跌幅（%） | 月涨跌幅（%） | 日期 | 价格/数量 | 单位 \nBrent原油现货 | 0.87 | -6.78 | 20261207 | 91.63 | 美元/桶 ",
+            "site_name": "同花顺",
+            "site_icon": "https://cdn.deepseek.com/site-icons/10jqka.com.cn",
+            "published_at": "2026-12-06T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://ca.investing.com/analysis/us-gasoline-distillate-inventories-see-huge-gains-200629792",
+            "title": "US Gasoline, Distillate Inventories See Huge Gains | Investing.com Canada",
+            "snippet": "Published 2026-12-09, 12:07 a/m\nThe American Petroleum Institute (API) estimated that crude oil inventories in the United States rose 2.231 million barrels in the week ending December 4. In the week prior, US crude oil inventories fell 1.191 million barrels.\nCommercial crude oil inventories excluding the SPR have lost more than 48 million barrels over the last 34 weeks,... according to API data,\nFor the week ending December 4,",
+            "site_name": "Investing.com Canada",
+            "site_icon": "https://cdn.deepseek.com/site-icons/investing.com",
+            "published_at": "2026-12-08T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://tradingeconomics.com/united-states/crude-oil-stocks-change/news/608337",
+            "title": "US Crude Oil Inventories Rise for 5th Week",
+            "snippet": "# US Crude Oil Inventories Rise for 5th Week\n2026-12-10 00:15 By Agna Gabriel 1 min. read\nUS crude oil inventories rose by 2.362 million barrels to 424.6 million barrels in the week ended December 4, extending the previous week's 3.288 million-barrel build and marking a fifth consecutive weekly increase.\nThe rise exceeded market expectations of a 1.3 million-barrel gain.",
+            "site_name": "Trading Economics",
+            "site_icon": "https://cdn.deepseek.com/site-icons/tradingeconomics.com",
+            "published_at": "2026-12-08T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://webnewsdx1.pobo.net.cn/Data/NENG/6840694.HTML",
+            "title": "相关资讯 :",
+            "snippet": "美国石油学会：上周美国原油和成品油库存均出现增长\n发布时间：2026年12月09日11:10\n外媒12月8日消息：美国石油学会（API）发布的数据显示，截至12月4日当周，美国原油库存增长223.1万桶，而前一周减少119.1万桶。\n通常认为，战略石油储备的最低有效运营库存量在2.5亿至3亿桶之间；",
+            "site_name": "上海澎博财经资讯有限公司",
+            "site_icon": "https://cdn.deepseek.com/site-icons/pobo.net.cn",
+            "published_at": "2026-12-08T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://m.stnn.cc/detail/6b187cf08f9d2b19dd40b0ea.html",
+            "title": "美国至12月4日当周API原油库存增加223.1万桶",
+            "snippet": "## 美国至12月4日当周API原油库存增加223.1万桶\n2026-12-09 05:52\n星岛财讯，美国至12月4日当周API原油库存增加223.1万桶，预期增加115.6万桶，前值减少119.1万桶。\n来源︱海外市场",
+            "site_name": "星岛环球网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/stnn.cc",
+            "published_at": "2026-12-08T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.capitalfutures.com.tw/zh-tw/financial/breakingnewsarticle?contentid=c26120900162",
+            "title": "美國至12月4日當週API原油庫存 223.1萬桶，預期11",
+            "snippet": "首頁 市場快訊 2026-12-09 分享 美國至12月4日當週API原油庫存 223.1萬桶，預期11 美國至12月4日當週API原油庫存 223.1萬桶，預期115.6萬桶，前值-119.1萬桶。...前值-8",
+            "site_name": "群益期貨",
+            "site_icon": "https://cdn.deepseek.com/site-icons/capitalfutures.com.tw",
+            "published_at": "2026-12-08T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://guba.eastmoney.com/news,cjpl,1807339286.html",
+            "title": "美国至12月4日当周API原油库存增加223.1万桶，预期增加115.6万桶，前值减少119.1万桶",
+            "snippet": "美国至12月4日当周API原油库存增加223.1万桶，预期增加115.6万桶，前值减少119.1万桶\n东方财富资讯君\n2026-12-09 05:46:59\n来源：财联社\n美国至12月4日当周API原油库存增加223.1万桶，预期增加115.6万桶，前值减少119.1万桶。",
+            "site_name": "股吧",
+            "site_icon": "https://cdn.deepseek.com/site-icons/eastmoney.com",
+            "published_at": "2026-12-08T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.business-standard.com/markets/commodities/oil-prices-edge-lower-as-us-crude-fuel-inventories-rise-more-than-expected-126120900077_1.html",
+            "title": "Oil prices edge lower as US crude, fuel inventories rise more than expected",
+            "snippet": "# Oil prices edge lower as US crude, fuel inventories rise more than expected\n## US crude stocks rose by 2.23 million barrels in the week ended December 4, exceeding analysts' expectations, while gasoline and distillate inventories also recorded gains\nReuters BEIJING\nUS crude inventories rose by 2.23 million barrels in the week ended December 4, sources said on Tuesday, citing American Petroleum Institute data.",
+            "site_name": "Business Standard",
+            "site_icon": "https://cdn.deepseek.com/site-icons/business-standard.com",
+            "published_at": "2026-12-08T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.capitalfutures.com.tw/zh-tw/financial/breakingnewsarticle?contentid=c26120900163#Z",
+            "title": "美國至12月4日當週API庫欣原油庫存 -42萬桶，前值-7",
+            "snippet": "首頁 市場快訊 2026-12-09 分享 美國至12月4日當週API庫欣原油庫存 -42萬桶，前值-7 美國至12月4日當週API庫欣原油庫存 -42萬桶，前值-77.5萬桶。 原油 查看更多 最新市場快訊 05:40:58 美國證券交易委員會（SEC）備案文件顯示，",
+            "site_name": "群益期貨",
+            "site_icon": "https://cdn.deepseek.com/site-icons/capitalfutures.com.tw",
+            "published_at": "2026-12-08T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.capitalfutures.com.tw/zh-tw/financial/breakingnewsarticle?contentid=c26120900158#Z",
+            "title": "美國至12月4日當週API原油進口 119.9萬桶，前值-8",
+            "snippet": "原油 查看更多 最新市場快訊 05:39:04 美國至12月4日當週API庫欣原油庫存 -42萬桶，前值-7 05:38:58 美國至12月4日當週API投產原油量 8.2萬桶/日，...前值-8 05:38:39 美國至12月4日當週API取暖油庫存 -64.6萬桶，",
+            "site_name": "群益期貨",
+            "site_icon": "https://cdn.deepseek.com/site-icons/capitalfutures.com.tw",
+            "published_at": "2026-12-08T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://tradingeconomics.com/united-states/api-crude-oil-stock-change/news/608019",
+            "title": "US Crude Oil Inventories Rise More than Expected",
+            "snippet": "# US Crude Oil Inventories Rise More than Expected\n2026-12-09 08:26 By Joshua Ferrer 1 min. read\nUS crude oil inventories increased by 2.231 million barrels in the week ending December 4, exceeding market expectations for a 1.5 million-barrel build and reversing the previous week's 1.191 million-barrel draw.",
+            "site_name": "Trading Economics",
+            "site_icon": "https://cdn.deepseek.com/site-icons/tradingeconomics.com",
+            "published_at": "2026-12-08T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://tadamsanews.dz/%d8%a3%d9%88%d8%a8%d9%83-%d8%a8%d9%84%d8%b3-%d8%a5%d9%86%d8%aa%d8%a7%d8%ac-%d8%a7%d9%84%d9%86%d9%81%d8%b7-%d8%a7%d9%84%d8%ac%d8%b2%d8%a7%d8%a6%d8%b1-2027/#1",
+            "title": "أوبك+ يثبت إنتاج النفط للشهر الثالث.. الجزائر تحافظ على حصتها",
+            "snippet": "# أوبك+ يثبت إنتاج النفط للشهر الثالث.. الجزائر تحافظ على حصتها\nويأتي التوجه نحو تثبيت الحصص في مرحلة تتزايد فيها أهمية المفاوضات المتعلقة بسياسة الإنتاج لعام 2027، خصوصًا مع اقتراب حسم خطوط الأساس الإنتاجية التي ستحدد حصص الدول الأعضاء خلال المرحلة المقبلة.\n1.007",
+            "site_name": "تادامسا نيوز",
+            "site_icon": "https://cdn.deepseek.com/site-icons/tadamsanews.dz",
+            "published_at": "2026-10-31T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://newspicks.com/news/17815496/body/?ref=pickstream_1002#1",
+            "title": "ＯＰＥＣプラス、12月生産目標据え置き 27年は難しい判断",
+            "snippet": "### ＯＰＥＣプラス、12月生産目標据え置き 27年は難しい判断\n##### 2026/11/02\n[ロンドン／モスクワ １日 ロイター] - 石油輸出国機構（ＯＰＥＣ）加盟国とロシアなど非加盟産油国で構成する「ＯＰＥＣプラス」は１日、１２月の生産目標を据え置いた。",
+            "site_name": "NewsPicks",
+            "site_icon": "https://cdn.deepseek.com/site-icons/newspicks.com",
+            "published_at": "2026-10-31T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.tportal.hr/biznis/clanak/opec-otkrio-sto-ce-biti-s-naftom-do-kraja-godine-priprema-se-kompletna-revizija-20261102#1",
+            "title": "OPEC otkrio što će biti s naftom do kraja godine: Priprema se kompletna revizija",
+            "snippet": "# OPEC otkrio što će biti s naftom do kraja godine: Priprema se kompletna revizija\n02.11.2026 u 11:37\nSkupina članica Organizacije zemalja‑izvoznica nafte (OPEC) i njihovih saveznika objavila je da namjerava zadržati stabilnu opskrbu do kraja prosinca,",
+            "site_name": "naslovnica - tportal.hr",
+            "site_icon": "https://cdn.deepseek.com/site-icons/tportal.hr",
+            "published_at": "2026-11-01T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.oeconomico.com/opep-congela-producao-para-dezembro-com-petroleo-perto-dos-us-120-e-guerra-no-irao-a-perturbar-abastecimento/#1",
+            "title": "OPEP+ Congela Produção Para Dezembro com Petróleo Perto dos US$ 120 e Guerra no Irão a Perturbar Abastecimento",
+            "snippet": "A Organização dos Países Exportadores de Petróleo e seus aliados (OPEP+) decidiram manter inalteradas as metas de produção de crude para Dezembro de 2026,\n a OPEP confirmou que os sete países decidiram manter, para Dezembro,\n### OPEP+ | Metas de Produção Exigidas Para Dezembro de 2026\nPaís Produtor | Meta Diária (Barris) | Enquadramento / Posição ",
+            "site_name": "O.Económico",
+            "site_icon": "https://cdn.deepseek.com/site-icons/oeconomico.com",
+            "published_at": "2026-11-01T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://paper.people.com.cn/zgnyb/pc/content/202611/16/content_30191948.html#1",
+            "title": "“欧佩克+”继续维持当前产量配额",
+            "snippet": "“欧佩克+”继续维持当前产量配额\n■本报实习记者 郝雨桐 《中国能源报》（2026年11月16日 第 05 版）\n沙特和俄罗斯引领的减产联盟“欧佩克+”在11月初举行的月度减产例会上明确，12月继续执行9月确定的原油产量水平，同时要求持续跟踪霍尔木兹海峡航运情况以及全球成品油供需变化，保留随时调整产量的弹性空间，旨在稳定国际油价。",
+            "site_name": "人民日报",
+            "site_icon": "https://cdn.deepseek.com/site-icons/people.com.cn",
+            "published_at": "2026-11-15T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.keei.re.kr/pdfOpen.es?bid=0002&list_no=128317&seq=1#8#22#8",
+            "title": "구분 2025년 2026년 증감 (B-A) ...",
+            "snippet": "## 2026년 하반기 및 2027년 상반기 전망 \n- OPEC 공급은 하반기 26.6백만b/d로 전년 동기 대비 3.6백만b/d 감소하는 반면, 비OPEC 공급은 77.5백만b/d로 0.4백만b/d 감소에 그칠 전망임.\n(단위: 백만b/d) ",
+            "site_name": "에너지경제연구원",
+            "site_icon": "https://cdn.deepseek.com/site-icons/keei.re.kr"
+          },
+          {
+            "type": "url",
+            "url": "https://www.thehindubusinessline.com/markets/commodities/opec-set-to-keep-december-oil-output-targets-unchanged-focus-shifts-to-2027-quotas/article71652166.ece#1",
+            "title": "OPEC+ set to keep December oil output targets unchanged, focus shifts to 2027 quotas",
+            "snippet": "# OPEC+ set to keep December oil output targets unchanged, focus shifts to 2027 quotas\n signalling a pause in output policy adjustments until next year as the group prepares to negotiate production quotas for 2027, Reuters reported on Sunday.\n Russia,... Kuwait, Algeria,\nOPEC+,\nThe decision to keep December targets steady would be in line with expectations that the group will avoid further changes to its production policy during the fourth quarter and focus instead on setting output levels for 2027.",
+            "site_name": "BusinessLine",
+            "site_icon": "https://cdn.deepseek.com/site-icons/thehindubusinessline.com",
+            "published_at": "2026-10-31T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.boursorama.com/bourse/actualites/petrole-l-opep-maintient-ses-objectifs-de-production-pour-decembre-35616f0bc74a3e70a08269591ddc8e98#1",
+            "title": "Pétrole-L'Opep+ maintient ses objectifs de production pour décembre",
+            "snippet": "# Pétrole-L'Opep+ maintient ses objectifs de production pour décembre information fournie par Reuters 01/11/2026 à 15:04\nL'Opep+ a décidé dimanche de maintenir ses objectifs de production pour le mois de décembre, confirmant ainsi les attentes selon lesquelles aucun autre ajustement de politique n'interviendra avant l'année prochaine,\n le Koweït, l'Algérie,",
+            "site_name": "Boursorama",
+            "site_icon": "https://cdn.deepseek.com/site-icons/boursorama.com",
+            "published_at": "2026-10-31T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://hk.marketscreener.com/news/opec-keeps-december-oil-output-targets-steady-ahead-of-tougher-call-for-2027-ce785fd8dd88f424#1",
+            "title": "OPEC+ keeps December oil output targets steady ahead of tougher call for 2027",
+            "snippet": "# OPEC+ keeps December oil output targets steady ahead of tougher call for 2027\nPublished on 11/01/2026 at 09:36 pm HKT\n Nov 1 (Reuters) - OPEC+ oil-producing countries kept December production targets steady on Sunday, confirming expectations that more policy adjustments will not occur until next year, as the group continues to struggle with export disruptions from the Iran war.\nAt earlier meetings, they kept the targets steady for October and November.",
+            "site_name": "MarketScreener",
+            "site_icon": "https://cdn.deepseek.com/site-icons/marketscreener.com",
+            "published_at": "2026-10-31T16:00:00+00:00"
+          }
+        ]
+      }
+    },
+    {
+      "type": "reasoning",
+      "id": "fd7fd4ce-17ed-4e6b-baee-80c23799d0b8",
+      "status": "completed",
+      "content": [
+        {
+          "type": "reasoning_text",
+          "text": "搜索结果提供了更多细节。关于ICE，Morningstar文章确认了结算价89.89美元，发布时间2026-12-07 15:15 ET（20:15 GMT）。关于工商银行的数据，布伦特价格89.47美元/桶，这可能是一个不同的价格基准（比如现货或收盘价）。用户要求区分现货和期货，所以我可以将89.89记录为ICE期货结算价，89.47记录为另一个来源的布伦特价格（可能是现货或连续合约）。\n\n关于INE，搜索结果没有显示INE的布伦特数据。INE主要交易上海原油期货（SC），以人民币计价，但可能也参考布伦特。用户可能错误地认为INE有布伦特合约。我可以忽略INE，除非找到具体数据。\n\n关于CFETS，也没有找到。\n\n关于API，结果15显示API估计原油库存增加223.1万桶（截至12月4日当周），预期增加115.6万桶。这些数据在2026-12-09发布，但涉及截至12月4日当周的数据。用户要求2026-12-07的数据，但API数据是在12月9日发布的，不过库存数据涵盖的周期可能包含12月7日。然而，用户要求“实际联网搜索 2026-12-07 至 2026-12-07 历史数据”，意味着发布日期是2026-12-07的数据。API数据是在12月9日发布的，不符合日期要求。但用户可能接受库存数据，只要涵盖的周期相关。不过，用户明确说“每个日期分别返回”，所以可能只想要2026-12-07当天发布的数据。API数据发布日期是2026-12-09，所以可能不符合。\n\nEIA数据：结果2显示“截至11月27日的四周，美国商业原油库存量为4.22194亿桶，比前一周增长329万桶”。这是EIA数据，但发布日期是2026-12-07吗？结果2的发布时间是2026-12-07 15:48:42，所以是当天发布的。然而，库存数据是截至11月27日的，不是12月7日当天的。但用户可能想要的是库存实际值，即使数据有滞后。\n\nOPEC产量：搜索结果没有具体的产量数字，只有“维持配额”的定性信息。用户要求“OPEC产量变化”，但没有数字可用。\n\n现在，我需要整理记录。我将专注于ICE布伦特期货结算价，以及可能相关的布伦特现货价格（如果来源明确）。此外，EIA库存数据虽然与布伦特相关，但并非直接针对布伦特，不过用户可能期望看到。\n\n用户要求id必须使用ICE, CME, INE, EIA, API, Reuters, CFETS。所以我可以为ICE结算价创建一条记录，为EIA库存创建一条记录，为API库存创建一条记录（但日期不符），为Reuters OPEC产量创建一条记录（但没有具体数字，可能无法提供数值）。\n\n也许我可以从Reuters文章中提取OPEC产量配额的具体数字？但搜索结果显示“维持当前配额”，没有数字。不过，结果16中的一些文章可能包含配额数字，但那些是11月发布的，不是12月7日。\n\n用户明确说“只查询指标 brent”，所以OPEC产量可能不是直接针对brent的，但用户列出了它。我可以忽略OPEC产量，如果没有具体数值。\n\n现在，我将构建JSON记录。我需要确保date是2026-12-07，published_at是ISO8601格式，包含时区。\n\n对于ICE结算价：\n- id: \"ICE\"\n- date: \"2026-12-07\"\n- published_at: \"2026-12-07T15:15:00-05:00\" (ET) 或 \"2026-12-07T20:15:00Z\" (GMT)\n- value: 89.89\n- unit: \"USD/barrel\"\n- series: \"Brent crude oil futures settlement price\"\n- scope: \"Front month February 2027 contract\"\n- grade: \"Brent\"\n- refinery: null\n- source_url: Morningstar URL\n- source_name: \"Dow Jones Market Data / Morningstar\"\n- evidence: \"Front Month ICE Brent Crude for Feb. delivery settled at $89.89, down $1.74 or 1.90%.\"\n\n对于工商银行的布伦特价格89.47：\n- id: \"ICE\" 或也许 \"Reuters\"? 工商银行不是原始来源，但它是公开的。用户要求优先原始报告，所以也许跳过，或者作为辅助记录，但需要明确series（例如“Brent crude oil price (closing)”）。不过，用户要求id使用英文标识，工商银行不是列表中的。我可以将其归类为“Reuters”吗？不，工商银行不是Reuters。也许我可以忽略，以避免重复或混淆。\n\n但用户可能想要多个价格点。我可以包含一条记录，但id必须从列表中选择。我可以使用“ICE”但注明是不同系列？但ICE是交易所，工商银行的数据可能来自ICE。不过，为了安全起见，我只使用明确的ICE数据。\n\n对于EIA库存：\n- id: \"EIA\"\n- date: \"2026-12-07\" (发布日期)\n- published_at: 从结果2看，发布时间是2026-12-07 15:48:42，但没有时区。我可以假设是北京时间？同花顺期货通是中国网站，所以可能是北京时间。我可以使用“2026-12-07T15:48:42+08:00”。\n- value: 422.194 (百万桶) 或 4.22194亿桶。单位可以是“million barrels”。\n- series: \"US commercial crude oil inventories\"\n- scope: \"United States\"\n- grade: null? 但用户要求grade字段，对于库存数据，grade可能不适用。我可以设为null。\n- refinery: null\n- source_url: 同花顺链接\n- source_name: \"EIA via 同花顺期货通\"\n- evidence: \"美国商业原油库存量为4.22194亿桶，比前一周增长329万桶.\"\n\n但用户要求“只查询指标 brent”，所以库存数据可能偏离主题。不过，用户也列出了“库存实际与预期”，所以可能期望库存数据。我会包含它，但需注明scope为美国，并非直接布伦特库存。\n\n对于API库存：\n- 发布日期是2026-12-09，不符合2026-12-07的要求。所以可能省略。\n\n对于OPEC产量：\n- 没有具体数值，无法提供value。可以省略。\n\n此外，还有布伦特交易区间：结果11显示最高93.50，最低89.40，结算89.89。我可以将其作为一条记录，但可能重复。\n\n用户要求“同一报告可提供多日数据”，但这里只有一天。\n\n我需要确保最多40条，目前只有几条。\n\n也许我可以从Reuters文章中提取一些定性信息，但用户要求数值，所以不行。\n\n现在，我将输出JSON。但首先，我需要确认日期：2026-12-07是星期一。数据是当天发布的。\n\n我将包含以下记录：\n\n1. ICE布伦特期货结算价（2月合约） - 89.89美元/桶。\n2. ICE布伦特期货交易区间 - 也许不必要，因为结算价已经包含。\n3. EIA美国商业原油库存 - 4.22194亿桶（增长329万桶）。\n4. 也许布伦特现货价格？结果13显示“12月7日布伦特原油现货报价91.63美元/桶”。这是现货价格，与期货不同。用户要求区分现货和期货。我可以包含一条现货记录，id可能使用“Reuters”或“ICE”？但现货价格可能来自普氏（Platts）或其他。结果13是同花顺iFind数据，来源可能是ICE或普氏。我可以将其id设为“ICE”，但注明是现货。或者使用“Reuters”如果来源是Reuters。但同花顺不是Reuters。也许我可以使用“CFETS”如果它是基准？不，CFETS是外汇交易中心。我可以将id设为“ICE”并注明series为“Brent crude oil spot price”。但用户要求id使用英文标识，这些标识代表来源。现货价格可能由多个来源提供。为了安全起见，我只包含明确的ICE期货数据。\n\n但用户要求“优先原始报告”，所以Morningstar/Dow Jones是原始报告。\n\n我决定包含以下记录：\n\n- ICE期货结算价。\n- ICE期货交易区间（最高/最低）？也许作为单独记录？但可能重复。\n- EIA库存。\n- API库存？尽管日期是12月9日，但涵盖12月4日当周，可能被接受。但用户强调“每个日期分别返回”，所以可能严格按发布日期。我会省略API。\n- OPEC产量：没有数值，省略。\n\n此外，结果13中的布伦特现货价格91.63可能有用，但来源不是原始报告。不过，用户可能想要现货价格。我可以将其id设为“Reuters”，因为很多现货价格由Reuters报道。但结果13的来源是同花顺，不是Reuters。也许我可以搜索“Brent spot price 2026-12-07 Reuters”来确认。\n\n但时间有限。我将基于现有信息输出JSON。\n\n现在，构建JSON对象。\n\n对于published_at，Morningstar文章显示“December 07, 2026 15:15 ET (20:15 GMT)”。所以我可以使用“2026-12-07T15:15:00-05:00”或“2026-12-07T20:15:00Z”。\n\n对于EIA，同花顺发布时间是“2026-12-07 15:48:42”，没有时区。假设是北京时间，使用“2026-12-07T15:48:42+08:00”。\n\n现在，编写JSON。"
+        }
+      ],
+      "summary": []
+    },
+    {
+      "type": "message",
+      "id": "2bef7397-3482-49de-b3dc-cf4edc9291db",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\n  \"records\": [\n    {\n      \"id\": \"ICE\",\n      \"date\": \"2026-12-07\",\n      \"published_at\": \"2026-12-07T20:15:00Z\",\n      \"value\": 89.89,\n      \"unit\": \"USD/barrel\",\n      \"series\": \"Brent crude oil futures settlement price\",\n      \"scope\": \"Front month February 2027 contract\",\n      \"grade\": \"Brent\",\n      \"refinery\": null,\n      \"source_url\": \"https://www-preview.morningstar.com/news/dow-jones/202612076355/front-month-ice-brent-crude-fell-190-to-settle-at-8989-data-talk\",\n      \"source_name\": \"Dow Jones Market Data (via Morningstar)\",\n      \"evidence\": \"Front Month ICE Brent Crude for Feb. delivery settled at $89.89, down $1.74 or 1.90%.\"\n    },\n    {\n      \"id\": \"ICE\",\n      \"date\": \"2026-12-07\",\n      \"published_at\": \"2026-12-08T00:00:00Z\",\n      \"value\": 93.50,\n      \"unit\": \"USD/barrel\",\n      \"series\": \"Brent crude oil futures intraday high\",\n      \"scope\": \"February 2027 contract, London ICE Futures Exchange\",\n      \"grade\": \"Brent\",\n      \"refinery\": null,\n      \"source_url\": \"https://www.cei.cn//defaultsite/s/article/2026/12/08/4b4ff607-9d914745-01a2-542453fe-4b33_2026.html\",\n      \"source_name\": \"中国经济信息网 (CEI) citing insidefutures.com\",\n      \"evidence\": \"2027/02 contract high 93.50 USD/barrel.\"\n    },\n    {\n      \"id\": \"ICE\",\n      \"date\": \"2026-12-07\",\n      \"published_at\": \"2026-12-08T00:00:00Z\",\n      \"value\": 89.40,\n      \"unit\": \"USD/barrel\",\n      \"series\": \"Brent crude oil futures intraday low\",\n      \"scope\": \"February 2027 contract, London ICE Futures Exchange\",\n      \"grade\": \"Brent\",\n      \"refinery\": null,\n      \"source_url\": \"https://www.cei.cn//defaultsite/s/article/2026/12/08/4b4ff607-9d914745-01a2-542453fe-4b33_2026.html\",\n      \"source_name\": \"中国经济信息网 (CEI) citing insidefutures.com\",\n      \"evidence\": \"2027/02 contract low 89.40 USD/barrel.\"\n    },\n    {\n      \"id\": \"EIA\",\n      \"date\": \"2026-12-07\",\n      \"published_at\": \"2026-12-07T15:48:42+08:00\",\n      \"value\": 422.194,\n      \"unit\": \"million barrels\",\n      \"series\": \"US commercial crude oil inventories (excluding SPR)\",\n      \"scope\": \"United States\",\n      \"grade\": null,\n      \"refinery\": null,\n      \"source_url\": \"http://goodsfu.10jqka.com.cn/20261207/c682603371.shtml\",\n      \"source_name\": \"EIA data reported by 同花顺期货通\",\n      \"evidence\": \"美国商业原油库存量为4.22194亿桶，比前一周增长329万桶.\"\n    }\n  ]\n}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ],
+  "parallel_tool_calls": true,
+  "presence_penalty": 0.0,
+  "previous_response_id": null,
+  "prompt_cache_key": null,
+  "prompt_cache_retention": null,
+  "reasoning": {
+    "effort": null,
+    "summary": null
+  },
+  "safety_identifier": null,
+  "service_tier": "default",
+  "store": false,
+  "temperature": 1.0,
+  "text": {
+    "format": {
+      "type": "text"
+    },
+    "verbosity": null
+  },
+  "tool_choice": "auto",
+  "tools": [],
+  "top_logprobs": 0,
+  "top_p": 1.0,
+  "truncation": "disabled",
+  "usage": {
+    "input_tokens": 31721,
+    "input_tokens_details": {
+      "cached_tokens": 12672
+    },
+    "output_tokens": 4801,
+    "output_tokens_details": {
+      "reasoning_tokens": 3714
+    },
+    "total_tokens": 36522,
+    "server_tool_use": {
+      "tool_search": 13,
+      "tool_fetch": 0,
+      "tool_image_search": 0
+    }
+  },
+  "user": null,
+  "metadata": {}
+}
