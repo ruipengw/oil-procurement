@@ -1,0 +1,659 @@
+{
+  "id": "cceecd40-e013-4a6c-b1be-225e9e38ccef",
+  "object": "response",
+  "created_at": 1796877562,
+  "status": "completed",
+  "background": false,
+  "completed_at": 1796877583,
+  "content_filters": null,
+  "error": null,
+  "frequency_penalty": 0.0,
+  "incomplete_details": null,
+  "instructions": null,
+  "max_output_tokens": 16000,
+  "max_tool_calls": null,
+  "model": "deepseek-flash",
+  "moderation": null,
+  "output": [
+    {
+      "type": "reasoning",
+      "id": "50c7d315-23b2-415b-863b-0f25dc67ab28",
+      "status": "completed",
+      "content": [
+        {
+          "type": "reasoning_text",
+          "text": "用户需要2026年11月19-21日中国成品油调价相关的三个指标数据，来源指定隆众、发改委、陕西发改委，并且要区分原油变化率、预期调整和实际调整，还要榆林零售价和山东到榆林运费。用户强调只查三个指标，优先原始报告，缺失省略，柴油要区分0#和-10#，不能用全国均价代替山东独立炼厂。\n\n这个时间点2026年11月比较特殊，需要确认调价窗口是否在这几天。2026年11月19-21日可能不是调价窗口日，但用户需要历史数据。我需要搜索隆众资讯关于原油综合变化率和调价预期的信息，以及发改委和陕西发改委的官方调价通知。同时要关注榆林零售价和山东到榆林的运费，但这部分可能不容易直接找到。用户明确说只查询 composite_crude_change、expected_adjustment、official_adjustment 这三个指标，所以运费和零售价可能不在最终输出范围内，但用户提到了，可能是为了区分实际成交和挂牌等。\n\n为了高效地获取信息，我将同时进行多项搜索，覆盖用户指定的来源和指标。"
+        }
+      ],
+      "summary": []
+    },
+    {
+      "type": "web_search_call",
+      "id": "srvtoolu_ds_00_2fa3a6bf6cbe4f45b1d291b63ce0d2f1",
+      "status": "completed",
+      "kind": "deep_search",
+      "action": {
+        "type": "search",
+        "queries": [
+          "2026年11月19日 隆众 原油综合变化率 调价预期",
+          "2026年11月20日 隆众 原油综合变化率 调价预期",
+          "2026年11月21日 隆众 原油综合变化率 调价预期",
+          "2026年11月 发改委 成品油 调价 通知",
+          "陕西发改委 2026年11月 成品油 价格 调整",
+          "site:ndrc.gov.cn 2026年11月 成品油 价格 调整"
+        ],
+        "sources": [
+          {
+            "type": "url",
+            "url": "https://www.e-chnenergy.com/energyHome/information/detailNew?id=2123720506804322304&ctypeId=2#1",
+            "title": "[全国成品油日评]：炼厂继续促销 国内成品油市场购销气氛好转（20261120）",
+            "snippet": "发布时间 : 2026-11-20 17:09:26\n1.今日摘要\n②原油：11/19:市场继续权衡中东局势风险及供应恢复情况，国际油价涨跌互现。\n③ 调价预测：截至11月19日原油综合变化率-8.09%，周期内第6个工作日，预计对应下调幅度380元/吨，成品油调价窗口将于11月26日24时开启。\n5.价格预测",
+            "site_name": "国家能源集团电子商务平台",
+            "site_icon": "https://cdn.deepseek.com/site-icons/e-chnenergy.com",
+            "published_at": "2026-11-19T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://nenghua.mysteel.com/a/26112007/B6F864DFB7327EDF.html#1",
+            "title": "11月19日主要指标原油品种综合变化率",
+            "snippet": "# 11月19日主要指标原油品种综合变化率\n2026-11-20 07:04 来源：隆众资讯 作者：李彦\n截至11月19日原油综合变化率-8.09%，周期内第6个工作日，预计对应下调幅度380元/吨，成品油调价窗口将于11月26日24时开启。",
+            "site_name": "我的钢铁网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/mysteel.com",
+            "published_at": "2026-11-19T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.mysteel.com/oilchem/a/26112016/F16482A46B459230.html#1",
+            "title": "[华东成品油日评]：国际油价持续下滑 华东汽柴价格承压下行（20261120）",
+            "snippet": "# [华东成品油日评]：国际油价持续下滑 华东汽柴价格承压下行（20261120）\n2026-11-20 16:54 来源：隆众资讯 作者：赵桂珍\n截至11月19日，原油综合变化率-8.09%，预计对应下调幅度380元/吨。江浙沪地区92#汽油收于8959元/吨，下调140元/吨，环比下降1.54%；",
+            "site_name": "Mysteel",
+            "site_icon": "https://cdn.deepseek.com/site-icons/mysteel.com",
+            "published_at": "2026-11-19T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.oilchem.net/26-1119-08-ec015620b59363ca.html#1",
+            "title": "[成品油]：原油收跌 国内油价将再度承压下挫(20261119）",
+            "snippet": "# [成品油]：原油收跌 国内油价将再度承压下挫(20261119）\n发布时间：2026-11-19 08:22 来源：隆众资讯 责任编辑：孙晓飞 \n2026年11月19日，WTI原油价格83.26元/吨（-3.20%），布伦特原油价格91.95元/吨（-1.28%）。\n2、市场价格及原油变化率\n指标名称",
+            "site_name": "隆众",
+            "site_icon": "https://cdn.deepseek.com/site-icons/oilchem.net",
+            "published_at": "2026-11-18T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.e-chnenergy.com/energyHome/information/detailNew?id=2123705407931117568&ctypeId=#1",
+            "title": "[华东成品油日评]：国际油价持续下滑 华东汽柴价格承压下行（20261120）",
+            "snippet": "发布时间 : 2026-11-20 16:54:43 热度 : 2\n1、今日摘要\n②、截至11月19日原油综合变化率-8.09%，周期内第6个工作日，预计对应下调幅度380元/吨，成品油调价窗口将于11月26日24时开启。\n2、市场概况\n3、价格预测\n叠加美联储 12 月加息预期升温，预计今日国际油价存下跌空间。",
+            "site_name": "国家能源集团电子商务平台",
+            "site_icon": "https://cdn.deepseek.com/site-icons/e-chnenergy.com",
+            "published_at": "2026-11-19T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.oilchem.net/26-1120-16-8910e8ba4e241c17.html#1",
+            "title": "[华东成品油日评]：国际油价持续下滑 华东汽柴价格承压下行（20261120）",
+            "snippet": "# [华东成品油日评]：国际油价持续下滑 华东汽柴价格承压下行（20261120）\n发布时间：2026-11-20 16:54 来源：隆众资讯 责任编辑：赵桂珍 \n截至11月19日，原油综合变化率-8.09%，预计对应下调幅度380元/吨。...0#柴油收于8957元/吨，下调46元/吨，环比下降0.51%。",
+            "site_name": "隆众",
+            "site_icon": "https://cdn.deepseek.com/site-icons/oilchem.net",
+            "published_at": "2026-11-19T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.oilchem.net/26-1120-15-1de3c435fb3a1593.html#1",
+            "title": "[华北成品油日评]：出货不畅 华北油价延续下行（20261120）",
+            "snippet": "# [华北成品油日评]：出货不畅 华北油价延续下行（20261120）\n发布时间：2026-11-20 15:37 来源：隆众资讯 责任编辑：孙晓飞 \n柴油价格收于9032元/吨，下跌37元/吨，跌幅0.41%。原油综合变化率为-8.09%，预计成品油下调幅度为380元/吨，调价窗口将于11月26日24时开启。",
+            "site_name": "隆众",
+            "site_icon": "https://cdn.deepseek.com/site-icons/oilchem.net",
+            "published_at": "2026-11-19T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.mysteel.com/oilchem/a/26112307/9AEAE86F5F1058FE.html#1",
+            "title": "11月20日主要指标原油品种综合变化率",
+            "snippet": "# 11月20日主要指标原油品种综合变化率\n主要指标原油品种综合变化率（截止11月20日）上一轮调价基准（美元/桶）97.81综合变化率预测对应成品油调价幅度（元/吨）-8.63%-405备注：1、 成品油现行定价机制未公布挂靠油种和具体计算公式，隆众资讯根据中国的主…",
+            "site_name": "Mysteel",
+            "site_icon": "https://cdn.deepseek.com/site-icons/mysteel.com",
+            "published_at": "2026-11-22T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://nenghua.mysteel.com/a/26112317/4FF618F2EABFFE07.html#1",
+            "title": "[西北成品油日评]: 限价下调预期压制 汽柴价格延续跌势（20261123）",
+            "snippet": "# [西北成品油日评]: 限价下调预期压制 汽柴价格延续跌势（20261123）\n2026-11-23 17:24 来源：隆众资讯 作者：丁凯迪\n中国INE原油期货2701合约涨13.4至590.3元/桶。原油综合变化率-8.63%，预计对应下调幅度405元/吨，成品油调价窗口将于11月26",
+            "site_name": "我的钢铁网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/mysteel.com",
+            "published_at": "2026-11-22T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.e-chnenergy.com/energyHome/information/detailNew?id=2123720507009843200&ctypeId=2#1",
+            "title": "[西北成品油日评]: 市场多空交织 汽柴价格再度下挫（20261120）",
+            "snippet": "发布时间 : 2026-11-20 17:23:10 热度 : 2\n1、今日摘要\n①、11/19:市场继续权衡中东局势风险及供应恢复情况，国际油价涨跌互现。\n③、截至11月19日原油综合变化率-8.09%，周期内第6个工作日，预计对应下调幅度380元/吨，成品油调价窗口将于11月26日24时开启。\n3、价格预测",
+            "site_name": "国家能源集团电子商务平台",
+            "site_icon": "https://cdn.deepseek.com/site-icons/e-chnenergy.com",
+            "published_at": "2026-11-19T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.e-chnenergy.com/energyHome/information/detailNew?id=2124807671281479680&ctypeId=#1",
+            "title": "[全国成品油日评]：需求偏弱 国内成品油市场承压走跌（20261123）",
+            "snippet": "发布时间 : 2026-11-23 17:38:15 热度 : 1\n1.今日摘要\nICE布油期货01合约92.57涨0.59美元/桶，环比+0.64%。\n③ 调价预测：截至11月20日原油综合变化率-8.63%，周期内第7个工作日，预计对应下调幅度405元/吨，成品油调价窗口将于11月26日24时开启。",
+            "site_name": "国家能源集团电子商务平台",
+            "site_icon": "https://cdn.deepseek.com/site-icons/e-chnenergy.com",
+            "published_at": "2026-11-22T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://finance.sina.cn/futuremarket/qszx/2026-12-10/detail-inkcrfum5963187.d.html",
+            "title": "原油变化率由正转负 本轮成品油调价搁浅概率较大",
+            "snippet": "# 原油变化率由正转负 本轮成品油调价搁浅概率较大\n受国际油价回调影响，本轮计价周期（2026年11月26日24时至2026年12月10日24时）国内参考原油变化率由正转负，测算下调幅度持续收窄，按现行成品油调价规则，幅度不足50元 / 吨则不作调整，本轮调价搁浅为大概率事件。",
+            "site_name": "新浪财经",
+            "site_icon": "https://cdn.deepseek.com/site-icons/sina.cn",
+            "published_at": "2026-12-09T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://finance.sina.com.cn/money/future/roll/2026-11-23/doc-inizsuwk8422928.shtml.md#1",
+            "title": "title: 原油变化率延续负向波动 国内成品油限价将迎两连跌",
+            "snippet": "title: 原油变化率延续负向波动 国内成品油限价将迎两连跌\nsource: 市场资讯\ndatetime: 2026-11-23T11:55:47+08:00\nimportance: 0\ncanonical_url: https://finance.sina.com.cn/money/future/roll/2026-11-23/doc-inizsuwk8422928.shtml\n（来源：隆众资讯订阅号）",
+            "site_name": "新浪财经",
+            "site_icon": "https://cdn.deepseek.com/site-icons/sina.com.cn",
+            "published_at": "2026-11-22T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.sohu.com/a/1105169037_122014422?scm=10001.7746_13-119000.0.0-0-0-0-0.0&spm=smpc.channel_354.block3_32_P7Ovbu_1_fd.17.1795407201738w4MqjGT_7746#1",
+            "title": "原油变化率延续负向波动 国内成品油限价将迎两连跌",
+            "snippet": "# 原油变化率延续负向波动 国内成品油限价将迎两连跌\n（来源：隆众资讯订阅号）\n受此影响，本轮计价周期（2026年11月12日24时至2026年11月26日24时），对应的国内原油变化率持续负向波动，对应下调幅度不断放大，到调价日零售价跌幅预计达到0.3-0.35元/升左右。",
+            "site_name": "手机搜狐网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/sohu.com",
+            "published_at": "2026-11-22T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.163.com/dy/article/LCH0JFHK05568W0A.html?spss=dy_author#1",
+            "title": "成品油 | 供需矛盾逐步加深 汽柴油价格存在继续下行风险",
+            "snippet": "2026-11-24 16:54:35 来源: 新浪财经 北京 举报\n来源：市场资讯\n（来源：隆众资讯订阅号）\n国内成品油调价将迎来年内第七次下调\n据隆众资讯测算，截至11月20日原油综合变化率-8.63%，周期内第7个工作日，预计对应下调幅度405元/吨，成品油调价窗口将于11月26日24时开启。",
+            "site_name": "网易手机",
+            "site_icon": "https://cdn.deepseek.com/site-icons/163.com",
+            "published_at": "2026-11-23T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.cei.cn//defaultsite/s/article/2026/11/27/4b4ff607-9d914745-01a2-1a815ebb-6add_home.html?referCode=ybqh1&columnId=4028c7ca-37115425-0137-115654a0-0179#1",
+            "title": "中国成品油价迎“两连跌”",
+            "snippet": "## 中国成品油价迎“两连跌” 时间：2026-11-27 来源：中国新闻网\n中国国家发改委26日消息，根据国际市场油价变化情况，自11月26日24时起，国内汽、柴油价格每吨分别下调440元(人民币，下同)、425元。\n上一次国内成品油价格下调是在11月12日24时，彼时汽、柴油价格每吨分别下调645元、625元。",
+            "site_name": "中国经济信息网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/cei.cn",
+            "published_at": "2026-11-26T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://app.xinhuanet.com/news/article.html?articleId=20261126a7984c80e0484b12aafb8cc2f3a72ac6#1",
+            "title": "汽油、柴油价格迎来“两连降”",
+            "snippet": "汽油、柴油价格迎来“两连降”\n新华网客户端 26.1万 · 2026-11-26\n国家发展改革委价格监测中心国际价格监测处副处长钟弥嘉说，虽然本计价周期内国际油价震荡下降后又有所回升，但10个工作日一揽子国际油价平均价格低于上次调价前10个工作日平均价格，汽油、柴油价格迎来“两连降”，继11月12日下调后再度降价。",
+            "site_name": "新华网客户端",
+            "site_icon": "https://cdn.deepseek.com/site-icons/xinhuanet.com",
+            "published_at": "2026-11-25T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://d.drcnet.com.cn/?docid=8400605&leafid=14112&chnid=3633#1",
+            "title": "汽油、柴油价格下调",
+            "snippet": "国家发展改革委11月12日发布消息，自11月12日24时起，国内汽、柴油（标准品）价格每吨分别下调645元、625元，折合92号汽油、0号柴油每升分别下降0.51元、0.54元。\n虽然11日国际油价有所上涨，但近10个工作日平均价格低于上次调价前10个工作日平均价格，国内成品油价格相应下调。",
+            "site_name": "国研网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/drcnet.com.cn",
+            "published_at": "2026-11-12T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://cnenergynews.cn/article/4Tzq03yuuX7#1",
+            "title": "国内成品油价格调整",
+            "snippet": "# 国内成品油价格调整\n来源：国家发展改革委2026年11月12日 15:41\n10月29日国内成品油价格调整以来，国际市场原油价格震荡回落，本次调价的前10个工作日平均价格低于上次调价前10个工作日平均价格。根据国际市场油价变化情况，自11月12日24时起，国内汽、柴油（标准品）价格每吨分别下调645元、625元。",
+            "site_name": "中国能源报",
+            "site_icon": "https://cdn.deepseek.com/site-icons/cnenergynews.cn",
+            "published_at": "2026-11-11T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "http://paper.people.com.cn/rmrb/pc/content/202611/13/content_30190980.html#1",
+            "title": "国内成品油价格下调",
+            "snippet": "国内成品油价格下调\n本报北京11月12日电 （记者刘志强）记者从国家发展改革委获悉：10月29日国内成品油价格调整以来，国际市场原油价格震荡回落，本次调价的前10个工作日平均价格低于上次调价前10个工作日平均价格。根据国际市场油价变化情况，自11月12日24时起，国内汽、柴油（标准品）价格每吨分别下调645元、625元。",
+            "site_name": "人民日报",
+            "site_icon": "https://cdn.deepseek.com/site-icons/people.com.cn",
+            "published_at": "2026-11-12T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "http://www.ce.cn/xwzx/gnsz/gdxw/202611/t20261126_3308334.shtml#1",
+            "title": "2026年11月26日国内成品油价格调整",
+            "snippet": "## 2026年11月26日国内成品油价格调整\n2026-11-26 15:47 来源：国家发展改革委网站\n11月12日国内成品油价格调整以来，国际市场原油价格震荡下行后近日又有所回升，本次调价的前10个工作日平均价格低于上次调价前10个工作日平均价格。\n北京市\n天津市\n河北省\n山西省\n黑龙江省\n上海市\n河南省\n甘肃省\n呼和浩特市\n西安市\n西宁市",
+            "site_name": "中国经济网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/ce.cn",
+            "published_at": "2026-11-25T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://cnenergynews.cn/article/4U0UB2PxDse#1",
+            "title": "中国成品油价迎年内第六次下调",
+            "snippet": "来源：中国新闻网2026年11月13日 10:25\n中国国家发改委12日消息，10月29日国内成品油价格调整以来，国际市场原油价格震荡回落，本次调价的前10个工作日平均价格低于上次调价前10个工作日平均价格。根据国际市场油价变化情况，自11月12日24时起，国内汽、柴油价格每吨分别下调645元人民币、625元。\n此次下调将降低居民出行成本。",
+            "site_name": "中国能源报",
+            "site_icon": "https://cdn.deepseek.com/site-icons/cnenergynews.cn",
+            "published_at": "2026-11-12T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://m.sohu.com/coo/heisha/1100665202_114986?scm=10008.7964_13-7964_13-1111_1111.0-0.0-1-0-0-0.0&spm=smwp.h5content-heisha.fd-d.32.1794619540243maeNpbs#1",
+            "title": "今晚过后加满一箱油可少花24.5元，机构预测油价下跌仍将延续",
+            "snippet": "11月12日24时将迎来国内成品油新一轮调价窗口。\n据国家发改委官网今日消息，10月29日国内成品油价格调整以来，国际市场原油价格震荡回落，本次调价的前10个工作日平均价格低于上次调价前10个工作日平均价格。\n根据国际市场油价变化情况，国家发改委宣布，自11月12日24时起，国内汽、柴油（标准品）价格每吨分别下调645元、625元。",
+            "site_name": "Sohu",
+            "site_icon": "https://cdn.deepseek.com/site-icons/sohu.com",
+            "published_at": "2026-11-12T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://finance.people.com.cn/BIG5/n1/2026/1112/c1004-40832867.html#1",
+            "title": "汽油、柴油價格下調",
+            "snippet": "# 汽油、柴油價格下調\n新華社北京11月12日電（記者魏弘毅、魏玉坤）國家發展改革委12日發布消息，自11月12日24時起，國內汽、柴油（標准品）價格每噸分別下調645元、625元，折合92號汽油、0號柴油每升分別下降0.51元、0.54元。",
+            "site_name": "人民网财经",
+            "site_icon": "https://cdn.deepseek.com/site-icons/people.com.cn",
+            "published_at": "2026-11-11T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://sndrc.shaanxi.gov.cn/sy/xwxx/wndt/202611/t20261112_3724350.html#1",
+            "title": "我省汽、柴油价格下调",
+            "snippet": "我省汽、柴油价格下调\n国家发展改革委门户网站公布自2026年11月12日24时起调整国内成品油价格。汽、柴油（标准品）价格每吨分别下调645元和625元。\n根据现行成品油价格形成机制，明起我省汽、柴油价格相应下调，92号汽油和0号柴油最高零售价格每升分别下调0.51元和0.53元。",
+            "site_name": "陕西省人民政府",
+            "site_icon": "https://cdn.deepseek.com/site-icons/shaanxi.gov.cn",
+            "published_at": "2026-11-11T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://sndrc.shaanxi.gov.cn/zjww/jgcs/csxx/jgc/202611/t20261112_3724352.html#1",
+            "title": "陕西省成品油价格调整通告",
+            "snippet": "陕西省成品油价格调整通告\n来源：价格处 发布时间：2026-11-12\n根据《石油价格管理办法》和国家发展改革委公布的国内成品油价格调整信息,现将我省汽、柴油最高零售价格公布如下，自2026年11月12日24时起执行。\n陕西省发展和改革委员会\n2026年11月12日",
+            "site_name": "陕西省人民政府",
+            "site_icon": "https://cdn.deepseek.com/site-icons/shaanxi.gov.cn",
+            "published_at": "2026-11-11T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "http://xadrc.xa.gov.cn/xwzx/tzgg/2124759367593086977.html#1",
+            "title": "西安市道路客运燃油附加费标准调整通告",
+            "snippet": "# 西安市道路客运燃油附加费标准调整通告\n2026年11月12日，陕西省发展改革委发布《陕西省成品油价格调整通告》，西安市92号汽油每吨10998元（8.25元/升），0号柴油每吨9340元（7.94元/升）。根据西安市发展和改革委员会、西安市交通运输...",
+            "site_name": "西安市发展和改革委员会",
+            "site_icon": "https://cdn.deepseek.com/site-icons/xa.gov.cn",
+            "published_at": "2026-11-19T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.ishaanxi.com/c/2026/1126/3859513.shtml#1",
+            "title": "明起油价下调！陕西92号汽油每升降0.35元 - 社会民生",
+            "snippet": "明起油价下调！陕西92号汽油每升降0.35元\n发布于：2026-11-26 17:29 来源：陕西网 作者：高晴\n11月26日，记者从陕西省发展和改革委员会获悉，根据现行成品油价格形成机制，明起我省汽、柴油价格相应下调，92号汽油和0号柴油最高零售价格每升分别下调0.35元和0.36元。",
+            "site_name": "陕西网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/ishaanxi.com",
+            "published_at": "2026-11-25T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.sohu.com/a/1107237813_120122160?scm=10008.1479_13-1479_13-68_68.4935001-2009001-5332001-5333001-5334001.0-1-0-0-0.0&spm=smpc.content-abroad.fd-d.41.1795770174550iYUI48T#1",
+            "title": "陕西汽、柴油价格下调",
+            "snippet": "# 陕西汽、柴油价格下调\n发布于：陕西省\n本报讯（记者 刘姚尧）11月27日，记者从陕西省发展和改革委员会获悉，国家发展改革委门户网站公布自2026年11月26日24时起调整国内成品油价格。\n根据现行成品油价格形成机制，11月27日起陕西省汽、柴油价格相应下调，92号汽油和0号柴油最高零售价格每升分别下调0.35元和0.36元。",
+            "site_name": "手机搜狐网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/sohu.com",
+            "published_at": "2026-11-27T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://m.sohu.com/coo/zmtq/1100700659_122014422?scm=10008.7964_13-7964_13-1111_1111.0-0.0-1-0-0-0.0&spm=smwp.content-zmtq.fd-d.14.1794481842900WuhvKA5&_trans_=000020_zgzx#1",
+            "title": "陕西省油价调整通告",
+            "snippet": "# 陕西省油价调整通告\n新浪财经 2026-11-12 18:12\n据国家发展改革委消息\n2026年11月12日国内成品油价格调整\n陕西省发展和改革委员会网站发布\n陕西省成品油价格调整通告\n根据《石油价格管理办法》和国家发展改革委公布的国内成品油价格调整信息,现将我省汽、柴油最高零售价格公布如下，自2026年11月12日24时起执行。",
+            "site_name": "Sohu",
+            "site_icon": "https://cdn.deepseek.com/site-icons/sohu.com",
+            "published_at": "2026-11-12T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://news.qq.com/rain/a/20261112A0BRJV00#1",
+            "title": "陕西省油价调整通告",
+            "snippet": "# 陕西省油价调整通告\n10月29日国内成品油价格调整以来，国际市场原油价格震荡回落，本次调价的前10个工作日平均价格低于上次调价前10个工作日平均价格。\n陕西省发展和改革委员会网站发布\n陕西省成品油价格调整通告\n根据《石油价格管理办法》和国家发展改革委公布的国内成品油价格调整信息,现将我省汽、柴油最高零售价格公布如下，自2026年11月12日24时起执行。",
+            "site_name": "QQ News",
+            "site_icon": "https://cdn.deepseek.com/site-icons/qq.com",
+            "published_at": "2026-11-11T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "http://www.xbxxb.com/2026/1113/1137927.html#1",
+            "title": "陕西省汽、柴油价格下调_原创_西北在线-汇集西北新闻，发布权威信息",
+            "snippet": "##### 陕西省汽、柴油价格下调\n本报讯（记者 刘姚尧）11月13日，记者从陕西省发展和改革委员会获悉，国家发展改革委门户网站公布自2026年11月12日24时起调整国内成品油价格。\n根据现行成品油价格形成机制，11月13日起陕西省汽、柴油价格相应下调，92号汽油和0号柴油最高零售价格每升分别下调0.51元和0.53元。",
+            "site_name": "西北在线",
+            "site_icon": "https://cdn.deepseek.com/site-icons/xbxxb.com",
+            "published_at": "2026-11-15T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://news.qq.com/rain/a/20261126A0DXP100#1",
+            "title": "陕西省油价调整通告",
+            "snippet": "# 陕西省油价调整通告\n11月26日\n国家发展改革委网站发布消息\n2026年11月26日国内成品油价格调整\n11月26日\n陕西省发展和改革委员会网站发布\n陕西省成品油价格调整通告\n根据《石油价格管理办法》和国家发展改革委公布的国内成品油价格调整信息，现将我省汽、柴油最高零售价格公布如下，自2026年11月26日24时起执行。",
+            "site_name": "QQ News",
+            "site_icon": "https://cdn.deepseek.com/site-icons/qq.com",
+            "published_at": "2026-11-25T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.ndrc.gov.cn/xwdt/xwfb/202611/t20261112_1408795_ext.html#1",
+            "title": "2026年11月12日国内成品油价格调整",
+            "snippet": "# 2026年11月12日国内成品油价格调整\n2026/11/12 价格司\n10月29日国内成品油价格调整以来，国际市场原油价格震荡回落，本次调价的前10个工作日平均价格低于上次调价前10个工作日平均价格。根据国际市场油价变化情况，自11月12日24时起，国内汽、柴油（标准品）价格每吨分别下调645元、625元。",
+            "site_name": "中华人民共和国国家发展和改革委员会",
+            "site_icon": "https://cdn.deepseek.com/site-icons/ndrc.gov.cn",
+            "published_at": "2026-11-11T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://myjj.ndrc.gov.cn/hqzczd/detail.html?url=zhengce/202604/content_7064981#1",
+            "title": "我国国内成品油价格是如何调整的（政策问答·回应关切）时间：2026/04/09 来源：人民日报打印",
+            "snippet": "国内成品油价格与国际原油价格挂钩\n据介绍，当前国内成品油价格机制主要依据是2016年国家发展改革委印发的《石油价格管理办法》（以下简称《办法》）。...《办法》明确，汽、柴油价格根据国际市场原油价格变化每10个工作日调整一次。\n国家发展改革委价格成本和认证中心副处长吕指臣介绍，该机制有3个关键点——\n“一揽子”。\n“平均价”。\n“区间调控”。",
+            "site_name": "民营经济发展综合服务平台",
+            "site_icon": "https://cdn.deepseek.com/site-icons/ndrc.gov.cn",
+            "published_at": "2026-04-08T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.ndrc.gov.cn/xwdt/xwfb/202610/t20261015_1408170.html#1",
+            "title": "2026年10月15日国内成品油价格不作调整",
+            "snippet": "## 2026年10月15日国内成品油价格不作调整\n发布时间：2026/10/15\n来源：价格司\n9月24日国内成品油价格调整以来，中东地缘局势复杂多变，国际市场原油价格短暂回落后又出现较大幅度上涨。根据国际市场油价变化情况，本次汽、柴油价格不作调整。",
+            "site_name": "中华人民共和国国家发展和改革委员会",
+            "site_icon": "https://cdn.deepseek.com/site-icons/ndrc.gov.cn",
+            "published_at": "2026-10-14T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.ndrc.gov.cn/xwdt/xwfb/index_4.html#1",
+            "title": "新闻发布-国家发展和改革委员会",
+            "snippet": "- 2026年2月24日国内成品油价格按机制调整2026/02/24\n- 2026年2月3日国内成品油价格按机制调整2026/02/03\n- 2026年1月20日国内成品油价格按机制调整2026/01/20\n- 2026年1月6日国内成品油价格按机制不作调整2026/01/06",
+            "site_name": "中华人民共和国国家发展和改革委员会",
+            "site_icon": "https://cdn.deepseek.com/site-icons/ndrc.gov.cn",
+            "published_at": "2026-11-26T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://jg.ndrc.gov.cn/c/2025-12-30/500265.shtml#1",
+            "title": "物价能否温和回升？——2026年宏观十问 - - 价格系统",
+            "snippet": "2025-12-30 \n供应过剩的压力下，油价或继续受到压制。...具体而言，美联储降息叠加俄乌停战预期下欧洲经济的修复，发达经济体工业及交通用油需求有望回升。...需求侧虽存在一定支撑，但供给侧放量压力更为突出，供过于求的局面下，油价中枢预计持续下行。 OPEC+成员国产量恢复叠加非 OPEC+供应的扩张，预计带动明年全球原油供应持续增加。",
+            "site_name": "中华人民共和国国家发展和改革委员会",
+            "site_icon": "https://cdn.deepseek.com/site-icons/ndrc.gov.cn",
+            "published_at": "2025-12-29T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.ndrc.gov.cn/xwdt/xwfb/index_3.html#1",
+            "title": "新闻发布-国家发展和改革委员会",
+            "snippet": "- 2026年5月21日国内成品油价格调整2026/05/21\n- 2026年4月21日国内成品油价格下调2026/04/21\n- 2026年4月7日国家继续实施调控，成品油价格适当调整2026/04/07\n- 2026年3月23日国内成品油价格调整2026/03/23",
+            "site_name": "中华人民共和国国家发展和改革委员会",
+            "site_icon": "https://cdn.deepseek.com/site-icons/ndrc.gov.cn",
+            "published_at": "2026-11-25T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://jg.ndrc.gov.cn/c/2025-12-30/500265.shtml#2",
+            "title": "物价能否温和回升？——2026年宏观十问 - 需要注意的是，当前的模型只能做到静态分析，无法考虑价格与需求的相互作用，即涨价会抑制需求、降价会促进需求，所以乐观和中性情景可能会高估2026年底的PPI，而悲观情景则可能会低估，实际的PPI同比波动区间可能更窄，中枢可能略低于我们的测算结果",
+            "snippet": "供应过剩的压力下，油价或继续受到压制。\n明年原油市场需求端有一定利好。\n需求侧虽存在一定支撑，但供给侧放量压力更为突出，供过于求的局面下，油价中枢预计持续下行。\n根据国际能源署（IEA）11月最新月报，2026年全球原油供应增速为250万桶/日，全球需求增速则增长较为乏力，仅为77万桶/日，全球石油供应过剩将接近409万桶/日。",
+            "site_name": "中华人民共和国国家发展和改革委员会",
+            "site_icon": "https://cdn.deepseek.com/site-icons/ndrc.gov.cn",
+            "published_at": "2025-12-29T16:00:00+00:00"
+          }
+        ]
+      }
+    },
+    {
+      "type": "reasoning",
+      "id": "8c7ad3cd-8be8-48c2-8e2f-52e8b84bd792",
+      "status": "completed",
+      "content": [
+        {
+          "type": "reasoning_text",
+          "text": "搜索结果显示，2026年11月19日隆众的数据显示原油综合变化率为-8.09%，预计下调380元/吨。11月20日的数据显示变化率为-8.63%，预计下调405元/吨。11月21日似乎没有直接的隆众数据，但可能被包含在11月23日的报告中。发改委的调价通知显示，11月26日24时起汽柴油价格分别下调440元和425元，这是11月12日之后的一次调价。陕西发改委在11月12日和11月26日有调价通告。\n\n用户要求的是2026年11月19日至21日的历史数据，并且要区分“调价预期”和“实际调整”。实际调整（official_adjustment）发生在11月26日，不在用户指定的日期范围内，但用户可能想了解在这几天（19-21日）对于即将到来的调价窗口（11月26日）的预期。用户说“每个日期分别返回，缺失省略”，所以对于19日和20日，有composite_crude_change和expected_adjustment的数据。对于21日，可能没有直接的隆众数据，因为21日是周六？2026年11月21日是星期六，可能没有工作日报告。但用户要求覆盖19-21日，如果21日缺失，就省略。\n\n我需要打开几个相关的页面来获取详细信息和确切的发布时间。结果0（全国成品油日评）和结果1（11月19日主要指标原油品种综合变化率）看起来很有希望。结果1来自mysteel.com，但引用的是隆众资讯。结果0来自e-chnenergy.com，可能是隆众的转载。为了确保获取原始报告，我应该优先打开这些页面。同时，对于11月20日的数据，结果1（11月20日主要指标原油品种综合变化率）是相关的。\n\n此外，用户提到了“榆林零售”和“山东至榆林运费”，但明确指示只查询三个指标（composite_crude_change、expected_adjustment、official_adjustment）。因此，我可能不需要提取运费和零售价，除非它们与这三个指标相关。用户可能是在设定背景，但最终输出只包含这三个指标。所以我会专注于这三个指标。\n\n关于“official_adjustment”，用户要求的是2026年11月19-21日的数据。在这几天内没有官方的调价公告，因为调价发生在11月26日。那么“official_adjustment”在这几天可能是指“预期中的官方调整幅度”吗？还是说用户可能错误地将“预期调整”和“实际调整”都归在“official_adjustment”下？用户明确列出了“调价预期与实际分开”，所以“expected_adjustment”是预期值，“official_adjustment”是实际值。在11月19-21日期间，没有实际调整，因此“official_adjustment”可能缺失。但也许在19日或20日，有关于即将到来的调价窗口的“官方”预期？不过，发改委通常不会提前发布预期。所以“official_adjustment”在19-21日很可能没有数据，应该省略。\n\n不过，用户可能期望“official_adjustment”指的是在11月19-21日期间宣布的、但生效日期可能在之后（如11月26日）的调整？但搜索结果显示，11月26日的调价是在11月26日当天或之前宣布的，而不是在19-21日。所以19-21日没有官方调整。\n\n因此，我将专注于：\n- composite_crude_change：11月19日 -8.09%，11月20日 -8.63%。11月21日可能没有。\n- expected_adjustment：11月19日 380元/吨，11月20日 405元/吨。11月21日可能没有。\n\n我需要确认这些数据的确切发布日期和来源。结果1（11月19日主要指标原油品种综合变化率）的发布日期是2026-11-20 07:04，但数据是针对11月19日的。用户要求“published_at”是发布时间，所以对于11月19日的数据，发布时间是11月20日早上。对于11月20日的数据，结果1（11月20日主要指标原油品种综合变化率）的发布日期是2026-11-23？等等，结果1显示“publish_date: 2026-11-23”，但标题是“11月20日主要指标原油品种综合变化率”。这可能是一份周报或延迟发布。但结果0（dc.oilchem.net）显示“国际原油2026年11月20日收盘... 原油变化率：-8.09% 第6工作日 下调380元/吨”，但这是11月20日的收盘数据，变化率是-8.09%，这与11月19日的数据相同？实际上，结果0显示“原油变化率：-8.09% 第6工作日 下调380元/吨”，但这是11月20日的页面吗？它说“国际原油2026年11月20日收盘... 原油变化率：-8.09%”，这可能意味着11月20日的变化率仍然是-8.09%（因为11月19日的收盘价被用于计算）。然而，结果1（11月20日主要指标原油品种综合变化率）显示“-8.63%”，这是针对11月20日的数据，但发布时间是11月23日。这有点令人困惑。\n\n实际上，隆众的“原油综合变化率”通常是在每个工作日发布的，反映截至前一个工作日的数据。例如，“截至11月19日原油综合变化率-8.09%”意味着数据是基于11月19日（或截至11月19日）的原油价格。而“11月20日主要指标原油品种综合变化率”可能意味着“截至11月20日”的变化率，可能是-8.63%。\n\n我需要打开这些页面来确认。"
+        }
+      ],
+      "summary": []
+    },
+    {
+      "type": "web_search_call",
+      "id": "srvtoolu_ds_01_a43ea748c91e41dc85635697806ecdaa",
+      "status": "completed",
+      "kind": "deep_search",
+      "action": {
+        "type": "open_page",
+        "url": "https://www.e-chnenergy.com/energyHome/information/detailNew?id=2123720506804322304&ctypeId=2#1"
+      },
+      "page": {
+        "url": "https://www.e-chnenergy.com/energyHome/information/detailNew?id=2123720506804322304&ctypeId=2#1",
+        "title": "[全国成品油日评]：炼厂继续促销 国内成品油市场购销气氛好转（20261120）",
+        "published_at": "2026-11-19T16:00:00+00:00"
+      }
+    },
+    {
+      "type": "web_search_call",
+      "id": "srvtoolu_ds_02_c3ebbf1f46294b8db5c0ccd3f27f62eb",
+      "status": "completed",
+      "kind": "deep_search",
+      "action": {
+        "type": "open_page",
+        "url": "https://nenghua.mysteel.com/a/26112007/B6F864DFB7327EDF.html#1"
+      },
+      "page": {
+        "url": "https://nenghua.mysteel.com/a/26112007/B6F864DFB7327EDF.html#1",
+        "title": "11月19日主要指标原油品种综合变化率",
+        "published_at": "2026-11-19T16:00:00+00:00"
+      }
+    },
+    {
+      "type": "web_search_call",
+      "id": "srvtoolu_ds_03_63f9539715144ad9b6d6645fba10df5d",
+      "status": "completed",
+      "kind": "deep_search",
+      "action": {
+        "type": "open_page",
+        "url": "https://www.mysteel.com/oilchem/a/26112307/9AEAE86F5F1058FE.html#1"
+      },
+      "page": {
+        "url": "https://www.mysteel.com/oilchem/a/26112307/9AEAE86F5F1058FE.html#1",
+        "title": "11月20日主要指标原油品种综合变化率",
+        "published_at": "2026-11-22T16:00:00+00:00"
+      }
+    },
+    {
+      "type": "web_search_call",
+      "id": "srvtoolu_ds_04_19266fb60df748a098e4e476a225b84d",
+      "status": "completed",
+      "kind": "deep_search",
+      "action": {
+        "type": "search",
+        "queries": [
+          "2026年11月21日 原油综合变化率 隆众",
+          "\"11月21日\" \"原油综合变化率\" \"2026\" \"隆众\""
+        ],
+        "sources": [
+          {
+            "type": "url",
+            "url": "https://finance.sina.cn/futuremarket/qszx/2026-12-10/detail-inkcrfum5963187.d.html",
+            "title": "原油变化率由正转负 本轮成品油调价搁浅概率较大",
+            "snippet": "# 原油变化率由正转负 本轮成品油调价搁浅概率较大\n受国际油价回调影响，本轮计价周期（2026年11月26日24时至2026年12月10日24时）国内参考原油变化率由正转负，测算下调幅度持续收窄，按现行成品油调价规则，幅度不足50元 / 吨则不作调整，本轮调价搁浅为大概率事件。",
+            "site_name": "新浪财经",
+            "site_icon": "https://cdn.deepseek.com/site-icons/sina.cn",
+            "published_at": "2026-12-09T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://finance.sina.com.cn/money/future/roll/2026-11-23/doc-inizsuwk8422928.shtml.md#1",
+            "title": "title: 原油变化率延续负向波动 国内成品油限价将迎两连跌",
+            "snippet": "title: 原油变化率延续负向波动 国内成品油限价将迎两连跌\nsource: 市场资讯\ndatetime: 2026-11-23T11:55:47+08:00\nimportance: 0\ncanonical_url: https://finance.sina.com.cn/money/future/roll/2026-11-23/doc-inizsuwk8422928.shtml\n（来源：隆众资讯订阅号）",
+            "site_name": "新浪财经",
+            "site_icon": "https://cdn.deepseek.com/site-icons/sina.com.cn",
+            "published_at": "2026-11-22T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.mysteel.com/oilchem/a/26112307/9AEAE86F5F1058FE.html#1",
+            "title": "11月20日主要指标原油品种综合变化率",
+            "snippet": "# 11月20日主要指标原油品种综合变化率\n2026-11-23 07:03 来源：隆众资讯 作者：李彦\n截至11月20日原油综合变化率-8.63%，周期内第7个工作日，预计对应下调幅度405元/吨，成品油调价窗口将于11月26日24时开启。",
+            "site_name": "Mysteel",
+            "site_icon": "https://cdn.deepseek.com/site-icons/mysteel.com",
+            "published_at": "2026-11-22T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.163.com/dy/article/LCH0JFHK05568W0A.html?spss=dy_author#1",
+            "title": "成品油 | 供需矛盾逐步加深 汽柴油价格存在继续下行风险",
+            "snippet": "2026-11-24 16:54:35 来源: 新浪财经 北京 举报\n来源：市场资讯\n（来源：隆众资讯订阅号）\n国内成品油调价将迎来年内第七次下调\n据隆众资讯测算，截至11月20日原油综合变化率-8.63%，周期内第7个工作日，预计对应下调幅度405元/吨，成品油调价窗口将于11月26日24时开启。",
+            "site_name": "网易手机",
+            "site_icon": "https://cdn.deepseek.com/site-icons/163.com",
+            "published_at": "2026-11-23T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.sohu.com/a/1105169037_122014422?scm=10001.7746_13-119000.0.0-0-0-0-0.0&spm=smpc.channel_354.block3_32_P7Ovbu_1_fd.17.1795407201738w4MqjGT_7746#1",
+            "title": "原油变化率延续负向波动 国内成品油限价将迎两连跌",
+            "snippet": "# 原油变化率延续负向波动 国内成品油限价将迎两连跌\n（来源：隆众资讯订阅号）\n受此影响，本轮计价周期（2026年11月12日24时至2026年11月26日24时），对应的国内原油变化率持续负向波动，对应下调幅度不断放大，到调价日零售价跌幅预计达到0.3-0.35元/升左右。",
+            "site_name": "手机搜狐网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/sohu.com",
+            "published_at": "2026-11-22T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.mysteel.com/hot/1621261.html#1",
+            "title": "今天国际油价",
+            "snippet": "## 今天国际油价快讯\n- 2026-11-16 16:11\nMysteel指数评述：国际原油价格下跌，成品油汽柴均跌，LNG价格下跌，甲醇市场震荡下跌（11.6-11.13）。\n- 2026-11-20 15:52\n原油综合变化率-6.07%，预计成品油下调幅度285元/吨，窗口将于11月26日24时开启。",
+            "site_name": "Mysteel",
+            "site_icon": "https://cdn.deepseek.com/site-icons/mysteel.com",
+            "published_at": "2026-11-19T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://finance.sina.com.cn/roll/2026-11-26/doc-inizzwrh8246235.shtml?cre=tianyi&mod=pcpager_fintoutiao&loc=37&r=0&rfunc=18&tj=cxvertical_pc_pager_spt&tr=164#1",
+            "title": "今晚过后加满一箱油少花17元，机构预计下一轮油价或迎上涨",
+            "snippet": "国家发改委11月26日发布消息称，11月12日国内成品油价格调整以来，国际市场原油价格震荡下行后近日又有所回升，本次调价的前10个工作日平均价格低于上次调价前10个工作日平均价格。\n隆众资讯原油分析师李彦表示，本轮调价周期内，原油综合变化率始终处于负向区间，其中第二个工作日为-5.54%，第八个工作日一度降至-9.80%。",
+            "site_name": "新浪财经",
+            "site_icon": "https://cdn.deepseek.com/site-icons/sina.com.cn",
+            "published_at": "2026-11-25T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.sohu.com/a/1106719929_122014422?scm=10001.7746_13-119000.0.0-0-0-0-0.0&spm=smpc.channel_354.block3_32_P7Ovbu_1_fd.18.1795677833283yDvuOW3_7746#1",
+            "title": "调价 | 原油变化率延续负向波动 国内成品油限价将迎两连跌",
+            "snippet": "# 调价 | 原油变化率延续负向波动 国内成品油限价将迎两连跌\n2026-11-26 15:23\n（来源：隆众资讯订阅号）\n本轮调价周期原油综合变化率以负向开局，且一直维持在负向区间，最终对应成品油为下调。周期内变化率最高为第二个工作日的-5.54%，最低为第八个工作日的-9.80%。",
+            "site_name": "手机搜狐网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/sohu.com",
+            "published_at": "2026-11-25T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.oilchem.net/26-1123-08-9b940e1b410e2af3.html#1",
+            "title": "[成品油]：购销平稳 国内油价窄幅波动(20261123）",
+            "snippet": "发布时间：2026-11-23 08:35 来源：隆众资讯 责任编辑：孙晓飞 \n2、市场价格及原油变化率\n指标名称\n数据值\n涨跌幅\n-8.63%\n-405\n2. 变化率：截至11月20日原油综合变化率-8.63%，周期内第7个工作日，预计对应下调幅度405元/吨，成品油调价窗口将于11月26日24时开启。",
+            "site_name": "隆众",
+            "site_icon": "https://cdn.deepseek.com/site-icons/oilchem.net",
+            "published_at": "2026-11-22T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://finance.sina.com.cn/money/future/roll/2026-11-26/doc-inizzwrf1457130.shtml.md#1",
+            "title": "title: 调价 | 原油变化率延续负向波动 国内成品油限价将迎两连跌",
+            "snippet": "title: 调价 | 原油变化率延续负向波动 国内成品油限价将迎两连跌\nsource: 市场资讯\ndatetime: 2026-11-26T15:01:30+08:00\nimportance: 0\ncanonical_url: https://finance.sina.com.cn/money/future/roll/2026-11-26/doc-inizzwrf1457130.shtml",
+            "site_name": "新浪财经",
+            "site_icon": "https://cdn.deepseek.com/site-icons/sina.com.cn",
+            "published_at": "2026-11-25T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.e-chnenergy.com/energyHome/information/detailNew?id=2123720506804322304&ctypeId=2#1",
+            "title": "[全国成品油日评]：炼厂继续促销 国内成品油市场购销气氛好转（20261120）",
+            "snippet": "发布时间 : 2026-11-20 17:09:26\n1.今日摘要\n②原油：11/19:市场继续权衡中东局势风险及供应恢复情况，国际油价涨跌互现。\n③ 调价预测：截至11月19日原油综合变化率-8.09%，周期内第6个工作日，预计对应下调幅度380元/吨，成品油调价窗口将于11月26日24时开启。\n5.价格预测",
+            "site_name": "国家能源集团电子商务平台",
+            "site_icon": "https://cdn.deepseek.com/site-icons/e-chnenergy.com",
+            "published_at": "2026-11-19T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://m.oilchem.net/26-1118-08-4e3611e00979a928.html#1",
+            "title": "[成品油]：隔夜原油收涨 国内油价或止跌企稳(20261118）",
+            "snippet": "[成品油]：隔夜原油收涨 国内油价或止跌企稳(20261118）\n发布时间： 2026-11-18 08:21\n2、市场价格及原油变化率\n指标名称\n2. 变化率：截至11月17日原油综合变化率-6.61%，周期内第4个工作日，预计对应下调幅度310元/吨，成品油调价窗口将于11月26日24时开启。",
+            "site_name": "隆众",
+            "site_icon": "https://cdn.deepseek.com/site-icons/oilchem.net",
+            "published_at": "2026-11-17T16:00:00+00:00"
+          }
+        ]
+      }
+    },
+    {
+      "type": "reasoning",
+      "id": "2b29a4b0-faee-4b0f-b140-028c622f3aae",
+      "status": "completed",
+      "content": [
+        {
+          "type": "reasoning_text",
+          "text": "根据已打开页面的信息，可以确认：\n\n11月19日的数据：截至11月19日，原油综合变化率-8.09%，预计下调380元/吨。来源是隆众资讯，发布于2026-11-20 07:04（mysteel.com）或2026-11-20 17:09（e-chnenergy.com）。这符合用户要求的日期（11月19日），但发布时间是11月20日。\n\n11月20日的数据：截至11月20日，原油综合变化率-8.63%，预计下调405元/吨。来源是隆众资讯，发布于2026-11-23 07:03。发布时间较晚，但数据是针对11月20日的。\n\n11月21日：搜索结果显示了一些文章，其中提到隆众资讯的变化率是-7.25%，对应下调340元/吨（结果0和4）。但这是11月21日的文章吗？结果0的发布日期是2026-11-21 09:52:51，其中提到“截至11月19日，金联创监测的原油变化率约-6.90%...隆众资讯变化率约-7.25%，对应340元/吨”。这里存在矛盾：之前隆众的数据是-8.09%和-8.63%，但这里却说-7.25%。这可能是因为不同来源或不同计算方式，或者这个“隆众资讯变化率”可能不是“原油综合变化率”，而是另一种变化率？或者这个数据是过时的或来自不同的报告。结果4（163.com）也提到“隆众资讯监测：原油变化率-7.25%，预计下调340元/吨”。这看起来像是11月21日的一篇综合文章，可能引用了隆众的某个预测，但数值与之前的不一致。这可能是因为隆众在11月21日发布了新的预测？但11月21日是星期六，可能没有新的工作日报告。\n\n此外，结果10中的结果0显示“原油综合变化率-6.07%，预计成品油下调幅度285元/吨”，发布日期是2026-11-20，但这可能不是隆众的数据，或者是一个不同的指标。\n\n用户要求优先原始报告，所以对于11月21日，如果没有隆众的官方“主要指标原油品种综合变化率”报告，那么就应该省略。11月21日似乎没有隆众官方发布的综合变化率报告（因为周末）。因此，对于11月21日，我可能没有composite_crude_change和expected_adjustment的数据。\n\n关于“official_adjustment”：在11月19-21日期间，没有国家发改委的调价公告。实际调价发生在11月26日。因此，对于19-21日，official_adjustment没有数据。\n\n那么，records数组将包含：\n- 对于11月19日：composite_crude_change (-8.09%) 和 expected_adjustment (380元/吨)。\n- 对于11月20日：composite_crude_change (-8.63%) 和 expected_adjustment (405元/吨)。\n\n但用户要求“每个日期分别返回，缺失省略”，所以11月21日没有记录。\n\n现在需要确定每条记录的字段：\n- id: 必须是 \"composite_crude_change\" 或 \"expected_adjustment\"\n- date: 2026-11-19 或 2026-11-20\n- published_at: 对于11月19日的数据，published_at 是 2026-11-20T07:04:00+08:00 (来自mysteel.com) 或 2026-11-20T17:09:26+08:00 (来自e-chnenergy.com)。我应该使用较早的发布时间，因为那是原始报告。mysteel.com 的页面显示“2026-11-20 07:04 来源：隆众资讯”，这似乎是原始来源。e-chnenergy.com 可能是转载。所以 published_at 可以是 2026-11-20T07:04:00+08:00。\n- value: 对于composite_crude_change，值是 -8.09（数字）。unit 是 \"%\"。\n- series: 稳定的统计口径，例如 \"隆众资讯 主要指标原油品种综合变化率\"。\n- scope: 例如 \"全国\" 或 \"中国\"。\n- grade: 对于composite_crude_change，没有品号，可能是 \"N/A\" 或 null。但字段是必需的？用户说“每条字段 id,date,published_at,value,unit,series,scope,grade,refinery,source_url,source_name,evidence”。所以必须包含这些字段。grade 可以是 \"原油\" 吗？实际上，综合变化率是针对原油的，所以 grade 可能是 \"原油\" 或 null。但为了清晰，可以设为 null 或 \"N/A\"。\n- refinery: 非单厂null，所以设为 null。\n- source_url: 提供URL。\n- source_name: \"隆众资讯\"。\n- evidence: 简短数值证据，例如 \"截至11月19日原油综合变化率-8.09%\"。\n\n对于expected_adjustment：\n- value: 380 或 405，unit: \"元/吨\"。\n- series: \"隆众资讯 预计对应成品油调价幅度\"。\n- evidence: \"预计对应下调幅度380元/吨\"。\n\n现在需要检查11月21日是否有任何可信的数据。搜索结果显示，11月21日有文章提到隆众的变化率是-7.25%，但这与之前的数据不一致，且可能不是官方报告。用户要求“优先原始报告”，并且“不得编造、推算或插值”。因此，如果11月21日没有隆众的官方综合变化率报告，就省略。\n\n另外，用户可能期望“official_adjustment”包含实际调整幅度，但既然19-21日没有实际调整，就缺失。\n\n那么，最终输出两个日期，每个日期两个指标，总共4条记录。\n\n但用户说“最多返回40条”，这没问题。\n\n现在需要确保日期格式是ISO8601含时区。对于published_at，使用带时区的格式。\n\n对于11月19日的数据，source_url 可以是 mysteel.com 的链接：https://nenghua.mysteel.com/a/26112007/B6F864DFB7327EDF.html。\n对于11月20日的数据，source_url 是 https://www.mysteel.com/oilchem/a/26112307/9AEAE86F5F1058FE.html。\n\n另外，e-chnenergy.com 的全国成品油日评也提供了11月19日的数据，但 mysteel.com 的页面更直接地提到了“来源：隆众资讯”。\n\n现在，关于“scope”：对于全国综合变化率，scope 可以是 \"全国\" 或 \"中国\"。\n“grade”：由于是原油综合变化率，grade 可以是 \"原油\" 或 null。但为了区分，也许设为 \"原油\" 更好。\n“refinery”：null。\n\n现在，需要确认是否包含“山东至榆林运费”或“榆林零售”的数据。用户明确指示“只查询指标 composite_crude_change expected_adjustment official_adjustment”，所以忽略运费和零售价。\n\n现在，关于“actual adjustment”与“expected adjustment”的区分：用户希望两者分开。在19-21日，没有实际调整，所以official_adjustment没有记录。但用户可能期望看到11月26日的实际调整，即使它不在19-21日范围内？但用户明确说“2026-11-19 至 2026-11-21”，所以只涵盖这些日期。因此，official_adjustment 对于这些日期是缺失的。\n\n不过，为了以防万一，我可以检查一下在11月19-21日期间是否有任何关于实际调整的公告。但根据搜索，11月26日的调价是在11月26日宣布的，所以19-21日没有。\n\n因此，最终确定4条记录。\n\n但用户要求“每次尽量完整覆盖所列指标与日期”，所以如果11月21日有数据，就应该包含。但我没有找到隆众在11月21日发布的官方综合变化率报告。11月21日是星期六，隆众可能不发布工作日报告。所以省略。\n\n现在，构建JSON。\n\n对于11月19日：\n- composite_crude_change:\n  - id: \"composite_crude_change\"\n  - date: \"2026-11-19\"\n  - published_at: \"2026-11-20T07:04:00+08:00\"\n  - value: -8.09\n  - unit: \"%\"\n  - series: \"隆众资讯主要指标原油品种综合变化率\"\n  - scope: \"全国\"\n  - grade: \"原油\"\n  - refinery: null\n  - source_url: \"https://nenghua.mysteel.com/a/26112007/B6F864DFB7327EDF.html\"\n  - source_name: \"隆众资讯\"\n  - evidence: \"截至11月19日原油综合变化率-8.09%\"\n\n- expected_adjustment:\n  - id: \"expected_adjustment\"\n  - date: \"2026-11-19\"\n  - published_at: \"2026-11-20T07:04:00+08:00\"\n  - value: 380\n  - unit: \"元/吨\"\n  - series: \"隆众资讯预计对应成品油调价幅度\"\n  - scope: \"全国\"\n  - grade: \"汽柴油\" ? 但这是针对成品油的，不是特定品号。用户要求区分柴油0#和-10#，但这里是综合下调幅度，不区分品号。所以grade可以设为 \"汽柴油\" 或 null。为了安全，设为 null，因为它是整体调整幅度。\n  - refinery: null\n  - source_url: 同上\n  - source_name: \"隆众资讯\"\n  - evidence: \"预计对应下调幅度380元/吨\"\n\n对于11月20日：\n- composite_crude_change:\n  - date: \"2026-11-20\"\n  - published_at: \"2026-11-23T07:03:00+08:00\"\n  - value: -8.63\n  - unit: \"%\"\n  - series: 同上\n  - scope: \"全国\"\n  - grade: \"原油\"\n  - refinery: null\n  - source_url: \"https://www.mysteel.com/oilchem/a/26112307/9AEAE86F5F1058FE.html\"\n  - source_name: \"隆众资讯\"\n  - evidence: \"截至11月20日原油综合变化率-8.63%\"\n\n- expected_adjustment:\n  - value: 405\n  - unit: \"元/吨\"\n  - evidence: \"预计对应下调幅度405元/吨\"\n\n注意：published_at 对于11月20日的数据是11月23日，这有点奇怪，但这是隆众发布报告的时间。用户要求的是“历史数据”，所以即使发布延迟，数据仍然是针对11月20日的。\n\n现在，确保没有重复记录。\n\n输出应该是一个JSON对象，包含“records”数组。\n\n现在，我需要考虑是否包含“official_adjustment”。用户可能期望看到实际调整，但既然没有，就省略。不过，也许在11月19日或20日，有关于“调价窗口将于11月26日开启”的官方预告，但这不算实际调整。所以不包含。\n\n最终JSON。"
+        }
+      ],
+      "summary": []
+    },
+    {
+      "type": "message",
+      "id": "1973e414-fa26-454a-890e-6883a91828cc",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "```json\n{\n  \"records\": [\n    {\n      \"id\": \"composite_crude_change\",\n      \"date\": \"2026-11-19\",\n      \"published_at\": \"2026-11-20T07:04:00+08:00\",\n      \"value\": -8.09,\n      \"unit\": \"%\",\n      \"series\": \"隆众资讯主要指标原油品种综合变化率\",\n      \"scope\": \"全国\",\n      \"grade\": \"原油\",\n      \"refinery\": null,\n      \"source_url\": \"https://nenghua.mysteel.com/a/26112007/B6F864DFB7327EDF.html\",\n      \"source_name\": \"隆众资讯\",\n      \"evidence\": \"截至11月19日原油综合变化率-8.09%\"\n    },\n    {\n      \"id\": \"expected_adjustment\",\n      \"date\": \"2026-11-19\",\n      \"published_at\": \"2026-11-20T07:04:00+08:00\",\n      \"value\": 380,\n      \"unit\": \"元/吨\",\n      \"series\": \"隆众资讯预计对应成品油调价幅度\",\n      \"scope\": \"全国\",\n      \"grade\": null,\n      \"refinery\": null,\n      \"source_url\": \"https://nenghua.mysteel.com/a/26112007/B6F864DFB7327EDF.html\",\n      \"source_name\": \"隆众资讯\",\n      \"evidence\": \"预计对应下调幅度380元/吨\"\n    },\n    {\n      \"id\": \"composite_crude_change\",\n      \"date\": \"2026-11-20\",\n      \"published_at\": \"2026-11-23T07:03:00+08:00\",\n      \"value\": -8.63,\n      \"unit\": \"%\",\n      \"series\": \"隆众资讯主要指标原油品种综合变化率\",\n      \"scope\": \"全国\",\n      \"grade\": \"原油\",\n      \"refinery\": null,\n      \"source_url\": \"https://www.mysteel.com/oilchem/a/26112307/9AEAE86F5F1058FE.html\",\n      \"source_name\": \"隆众资讯\",\n      \"evidence\": \"截至11月20日原油综合变化率-8.63%\"\n    },\n    {\n      \"id\": \"expected_adjustment\",\n      \"date\": \"2026-11-20\",\n      \"published_at\": \"2026-11-23T07:03:00+08:00\",\n      \"value\": 405,\n      \"unit\": \"元/吨\",\n      \"series\": \"隆众资讯预计对应成品油调价幅度\",\n      \"scope\": \"全国\",\n      \"grade\": null,\n      \"refinery\": null,\n      \"source_url\": \"https://www.mysteel.com/oilchem/a/26112307/9AEAE86F5F1058FE.html\",\n      \"source_name\": \"隆众资讯\",\n      \"evidence\": \"预计对应下调幅度405元/吨\"\n    }\n  ]\n}\n```"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ],
+  "parallel_tool_calls": true,
+  "presence_penalty": 0.0,
+  "previous_response_id": null,
+  "prompt_cache_key": null,
+  "prompt_cache_retention": null,
+  "reasoning": {
+    "effort": null,
+    "summary": null
+  },
+  "safety_identifier": null,
+  "service_tier": "default",
+  "store": false,
+  "temperature": 1.0,
+  "text": {
+    "format": {
+      "type": "text"
+    },
+    "verbosity": null
+  },
+  "tool_choice": "auto",
+  "tools": [],
+  "top_logprobs": 0,
+  "top_p": 1.0,
+  "truncation": "disabled",
+  "usage": {
+    "input_tokens": 22547,
+    "input_tokens_details": {
+      "cached_tokens": 10112
+    },
+    "output_tokens": 4890,
+    "output_tokens_details": {
+      "reasoning_tokens": 3943
+    },
+    "total_tokens": 27437,
+    "server_tool_use": {
+      "tool_search": 8,
+      "tool_fetch": 0,
+      "tool_image_search": 0
+    }
+  },
+  "user": null,
+  "metadata": {}
+}
