@@ -18,4 +18,26 @@ class Admission(unittest.TestCase):
                 self.assertEqual(len(m.as_of("2026-12-10T13:00:00+08:00")),1)
                 self.assertEqual(m.as_of("2026-12-09T13:00:00+08:00"),[])
             finally: m.ROOT=old
+class ParallelRepair(unittest.TestCase):
+    def test_retry_preserves_partial(self):
+        from unittest.mock import patch
+        import history_parallel as p
+        a={"id":"diesel_price","value":1}
+        b={"id":"gasoline92_price","value":2}
+        with patch.object(p,"collect",side_effect=[([a],{"response_status":"incomplete"}),([b],{"response_status":"completed"}),RuntimeError("network")]), patch.object(p.time,"sleep"):
+            result=p.execute(("price","2026-12-09","2026-12-09","diesel_price gasoline92_price"))
+        self.assertEqual(result["status"],"retry")
+        self.assertEqual(result["rows"],[a,b])
+    def test_six_workers(self):
+        from concurrent.futures import ThreadPoolExecutor
+        from threading import Barrier
+        from unittest.mock import patch
+        import history_parallel as p
+        barrier=Barrier(6,timeout=10)
+        def collect(*args):
+            barrier.wait()
+            return [{"id":"diesel_price","value":1}],{"response_status":"completed"}
+        with patch.object(p,"collect",side_effect=collect), ThreadPoolExecutor(max_workers=6) as pool:
+            results=list(pool.map(p.execute,[("price","2026-12-09","2026-12-09","diesel_price")]*6))
+        self.assertTrue(all(x["status"]=="complete" for x in results))
 if __name__=="__main__": unittest.main()
