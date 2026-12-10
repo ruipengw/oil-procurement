@@ -21,7 +21,7 @@ def validate(x):
         if not isinstance(x.get(k),str) or not x[k].strip(): raise ValueError("missing "+k)
     date.fromisoformat(x["date"])
     if timestamp(x["available_at"])<timestamp(x["published_at"]): raise ValueError("availability before publication")
-    timestamp(x["reviewed_at"])
+    if timestamp(x["reviewed_at"])<timestamp(x["published_at"]): raise ValueError("review before publication")
     if type(x.get("value")) not in (int,float) or not math.isfinite(x["value"]): raise ValueError("invalid value")
     if not x["source_url"].startswith("https://"): raise ValueError("invalid source")
     if x["id"] in ("diesel_price","gasoline92_price","gasoline95_price"):
@@ -35,12 +35,12 @@ def build():
     candidates=read("deepseek-candidate.json",{"records":[]})["records"]
     ledger=read("verification-ledger.json",{"tasks":{}})["tasks"]
     reviews=read("history-reviewed.json",{"records":[]})["records"]
-    evidence={fingerprint(e):e for t in ledger.values() for e in t.get("evidence",[]) if e.get("url_matched") is True}
+    evidence={(fingerprint(e),t.get("id"),t.get("date")):e for t in ledger.values() for e in t.get("evidence",[]) if e.get("url_matched") is True}
     accepted=defaultdict(list); rejected=[]
     for x in reviews:
         try:
             validate(x)
-            e=evidence.get(x.get("evidence_hash"))
+            e=evidence.get((x.get("evidence_hash"),x["id"],x["date"]))
             if not e or any(e.get(k)!=x.get(k) for k in ("value","unit","grade","scope","source_url","published_at","original_publisher","series","session","contract")): raise ValueError("evidence mismatch")
             accepted[(series_key(x),x["date"])].append(x)
         except (ValueError,TypeError,KeyError) as exc: rejected.append({"record":x,"reason":str(exc)})
@@ -54,5 +54,5 @@ def build():
     write("v15-quality.json",{"candidate_count":len(candidates),"verification_tasks":len(ledger),"evidence_count":len(evidence),"review_count":len(reviews),"admitted":len(rows),"rejected":rejected})
 def as_of(cutoff):
     t=timestamp(cutoff)
-    return [x for x in read("model-history.json",{"records":[]})["records"] if timestamp(x["available_at"])<=t and date.fromisoformat(x["date"])<=t.date()]
+    return [x for x in read("model-history.json",{"records":[]})["records"] if timestamp(x["available_at"])<=t and timestamp(x["reviewed_at"])<=t and date.fromisoformat(x["date"])<=t.date()]
 if __name__=="__main__": build()
