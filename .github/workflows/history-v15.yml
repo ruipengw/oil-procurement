@@ -1,0 +1,41 @@
+name: V1.5 Unified history
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: deepseek-history
+  cancel-in-progress: false
+jobs:
+  manage:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Repair gaps
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY || secrets.DEEPSEEK }}
+          REPAIR: '1'
+        run: python scripts/history_quality.py
+      - name: Verify evidence
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY || secrets.DEEPSEEK }}
+        run: python scripts/history_verify.py
+      - name: Admit reviewed records
+        if: always()
+        run: python scripts/history_v15.py
+      - name: Persist
+        if: always()
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add data
+          if ! git diff --cached --quiet; then
+            git commit -m "V1.5 history update"
+            git pull --rebase
+            git push
+          fi
