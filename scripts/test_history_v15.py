@@ -40,4 +40,33 @@ class ParallelRepair(unittest.TestCase):
         with patch.object(p,"collect",side_effect=collect), ThreadPoolExecutor(max_workers=6) as pool:
             results=list(pool.map(p.execute,[("price","2026-12-09","2026-12-09","diesel_price")]*6))
         self.assertTrue(all(x["status"]=="complete" for x in results))
+class CheckpointTests(unittest.TestCase):
+    def test_checkpoint_schedule(self):
+        from unittest.mock import patch, Mock
+        import history_checkpoint as c
+        with patch.dict(c.os.environ,{"V15_REMOTE_CHECKPOINT":"1"}), patch.object(c.subprocess,"run",return_value=Mock(returncode=1)) as run:
+            c.checkpoint(9)
+            self.assertEqual(run.call_count,0)
+            c.checkpoint(10)
+            self.assertEqual(run.call_count,4)
+            self.assertEqual(run.call_args_list[-1].args[0],["git","push"])
+    def test_resume_and_dedup(self):
+        import os,json
+        from unittest.mock import patch
+        import history_parallel as p
+        task=("price","2026-12-09","2026-12-09","diesel_price")
+        row={"id":"diesel_price","value":7800}
+        report={"gaps":[dict(group=task[0],start=task[1],end=task[2],id=task[3])]}
+        with tempfile.TemporaryDirectory() as d:
+            cwd=os.getcwd()
+            try:
+                os.chdir(d)
+                Path("data/v15-checkpoints").mkdir(parents=True)
+                p.atomic(Path("data/v15-checkpoints")/(p.token(task)+".json"),{"status":"complete","rows":[row]})
+                pending={"records":[row.copy()]}
+                with patch.object(p,"pending",pending),patch.object(p,"audit",return_value=report),patch.object(p,"execute") as execute,patch.object(p,"checkpoint"):
+                    p.main()
+                    execute.assert_not_called()
+                    self.assertEqual(json.loads(Path("data/deepseek-candidate.json").read_text())["records"],[row])
+            finally: os.chdir(cwd)
 if __name__=="__main__": unittest.main()
