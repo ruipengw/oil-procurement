@@ -12,4 +12,22 @@ class Offline(unittest.TestCase):
     def test_invalid(self):
         self.assertIsNone(canonical("https://example.com/…"))
         self.assertIsNone(canonical("file:///tmp/x"))
+from history_v16_budget import Budget
+from history_v16_plan import plan
+class BudgetTest(unittest.TestCase):
+    def test_reserve(self):
+        b=Budget(100,40)
+        self.assertTrue(b.acquire()); self.assertTrue(b.acquire()); self.assertFalse(b.acquire())
+        b.finish({"total_tokens":20}); self.assertTrue(b.acquire())
+        b.finish({"total_tokens":100}); self.assertFalse(b.acquire())
+        b.finish({"total_tokens":10})
+        self.assertEqual(b.snapshot()["inflight_reservation"],0)
+    def test_fatal(self):
+        b=Budget(100,40); b.acquire(); b.finish(None,402)
+        self.assertFalse(b.acquire())
+    def test_report_group(self):
+        r={"id":"diesel_price","date":"2026-12-09","source_url":"https://example.com/a","value":1}
+        p=plan([r,r,dict(r,id="gasoline92_price")],{})
+        self.assertEqual(len(p["report_queue"]),1)
+        self.assertEqual(len(p["report_queue"][0]["claims"]),2)
 if __name__=="__main__": unittest.main()
