@@ -48906,7 +48906,665 @@
       },
       "response_status": "completed",
       "status": "review_required"
+    },
+    "f9bcb9b544f1e99d0288eea3fd52d4dbb225aab15897026ff86cf22bacca99d9": {
+      "id": "usd_cny",
+      "date": "2026-11-23",
+      "channel": "微信公众号及独立行业机构",
+      "evidence": [
+        {
+          "value": 6.712,
+          "unit": "CNY per USD",
+          "grade": "verified",
+          "series": "PBOC central parity rate",
+          "scope": "USD/CNY onshore central parity (listed rate)",
+          "session": "09:15",
+          "contract": null,
+          "published_at": "2026-11-23T09:15:00+08:00",
+          "source_url": "https://www.chinamoney.org.cn/chinese/bkccpr/index.html",
+          "original_publisher": "中国外汇交易中心（CFETS）受权发布",
+          "access_status": "可访问",
+          "brief_evidence": "中国货币网显示2026-11-23 9:15美元/人民币中间价6.7120；微信公众号晨报亦报6.7120，较前升值11个基点。",
+          "conflict_reason": null,
+          "url_matched": true,
+          "status": "candidate_unverified"
+        },
+        {
+          "value": 6.6744,
+          "unit": "CNY per USD",
+          "grade": "verified_as_opening_quote",
+          "series": "spot interbank rate",
+          "scope": "USD/CNY onshore spot (opening price / intraday quote)",
+          "session": "早盘开市 / 盘中",
+          "contract": null,
+          "published_at": "2026-11-23T09:30:00+08:00",
+          "source_url": "https://longbridge.com/zh-HK/news/306417794",
+          "original_publisher": "经济通（ET Net）",
+          "access_status": "可访问",
+          "brief_evidence": "经济通报道人民币兑美元即期开市低开9点子，报6.6744；Investing.com同日亦报USD/CNY至6.6744。",
+          "conflict_reason": "候选记录将6.6744标注为“spot interbank rate (actual traded rate)”，但该数值实际对应早盘开市价或盘中报价；官方16:30收盘价为6.6643。不同交易时段口径不得强行合并。",
+          "url_matched": false,
+          "status": "candidate_unverified"
+        },
+        {
+          "value": 6.6643,
+          "unit": "CNY per USD",
+          "grade": "verified",
+          "series": "spot interbank rate",
+          "scope": "USD/CNY onshore spot (16:30 closing price)",
+          "session": "16:30 收盘",
+          "contract": null,
+          "published_at": "2026-11-23T16:30:00+08:00",
+          "source_url": "https://api3.cls.cn/share/subject/1282",
+          "original_publisher": "财联社",
+          "access_status": "可访问",
+          "brief_evidence": "财联社11月23日电，在岸人民币兑美元收盘报6.6643，较上一交易日上涨92点。",
+          "conflict_reason": null,
+          "url_matched": false,
+          "status": "candidate_unverified"
+        }
+      ],
+      "usage": {
+        "input_tokens": 22090,
+        "input_tokens_details": {
+          "cached_tokens": 9216
+        },
+        "output_tokens": 2578,
+        "output_tokens_details": {
+          "reasoning_tokens": 1639
+        },
+        "total_tokens": 24668,
+        "server_tool_use": {
+          "tool_search": 6,
+          "tool_fetch": 0,
+          "tool_image_search": 0
+        }
+      },
+      "response_status": "completed",
+      "status": "review_required"
+    },
+    "8d1e599a817ebf4aa68d068d8d46e94ed137abd081084f9deb968a1b362e1f89": {
+      "id": "gasoline_inventory",
+      "date": "2026-11-19",
+      "channel": "微信公众号及独立行业机构",
+      "evidence": [
+        {
+          "value": 24.34,
+          "unit": "%",
+          "grade": "汽油",
+          "series": "山东独立炼厂汽油生产库容率（隆众）",
+          "scope": "山东独立炼厂",
+          "session": "早间提示",
+          "contract": null,
+          "published_at": "2026-11-24T08:06:00+08:00",
+          "source_url": "https://m.oilchem.net/26-1124-08-b45f6b84d5dc355d.html",
+          "original_publisher": "隆众资讯",
+          "access_status": "可访问（公开移动端页面）",
+          "brief_evidence": "原文《山东地炼早间提示（20261124）》发布时间为2026-11-24 08:06；数据日历栏载明“山东汽油生产库容率 上周四17:00PM 24.34%”，文中上周指20261113-20261119。",
+          "conflict_reason": "与18.04%条口径不同：本条为隆众汽油生产库容率，另一条为卓创汽油库存占总库存比例，不可合并或直接比较。",
+          "url_matched": true,
+          "status": "candidate_unverified"
+        },
+        {
+          "value": 18.04,
+          "unit": "%",
+          "grade": "汽油",
+          "series": "山东独立炼厂汽油库存占总库存比例（卓创SCI）",
+          "scope": "山东独立炼厂",
+          "session": "行情分析",
+          "contract": null,
+          "published_at": "2026-11-20T11:32:45+08:00",
+          "source_url": "https://intl.sci99.com/n/4/2116617.html",
+          "original_publisher": "卓创资讯（SCI）",
+          "access_status": "可访问（SCI官网英文稿，页脚注明AI翻译）",
+          "brief_evidence": "SCI官网2026-11-20 11:32:45市场分析正文称：as of November 19, inventory accounted for 18.04% of total stock, up 0.32 percentage points from the previous Thursday。",
+          "conflict_reason": "与24.34%条口径不同：本条为卓创汽油库存占总库存比例，另一条为隆众汽油生产库容率，不可合并或直接比较。",
+          "url_matched": true,
+          "status": "candidate_unverified"
+        }
+      ],
+      "usage": {
+        "input_tokens": 239189,
+        "input_tokens_details": {
+          "cached_tokens": 207744
+        },
+        "output_tokens": 6723,
+        "output_tokens_details": {
+          "reasoning_tokens": 5339
+        },
+        "total_tokens": 245912,
+        "server_tool_use": {
+          "tool_search": 19,
+          "tool_fetch": 1,
+          "tool_image_search": 0
+        }
+      },
+      "response_status": "completed",
+      "status": "review_required"
+    },
+    "23714380450d4cd5b337325ac6a56eeaa01a307fb5fa519e4d227d021edb5312": {
+      "id": "gasoline_sales_tons",
+      "date": "2026-11-24",
+      "channel": "微信公众号及独立行业机构",
+      "evidence": [
+        {
+          "value": 70,
+          "unit": "%",
+          "grade": "汽油",
+          "series": "山东独立炼厂汽油日度产销率",
+          "scope": "山东独立炼厂",
+          "session": "日度数据",
+          "contract": null,
+          "published_at": "2026-11-24T17:03:00+08:00",
+          "source_url": "https://nenghua.mysteel.com/a/26112417/4FACA2C5040FE7B4.html#1",
+          "original_publisher": "隆众资讯",
+          "access_status": "可访问",
+          "brief_evidence": "页面统计表显示11月24日汽油产销率70%，环比-12%。样本为山东主流独立炼厂，产能覆盖率75%以上。",
+          "conflict_reason": null,
+          "url_matched": true,
+          "status": "candidate_unverified"
+        },
+        {
+          "value": 66,
+          "unit": "%",
+          "grade": "汽油",
+          "series": "山东地炼汽油产销比",
+          "scope": "山东地炼",
+          "session": "早间看点（回顾前一日）",
+          "contract": null,
+          "published_at": "2026-11-26T10:36:00+08:00",
+          "source_url": "https://www.sohu.com/a/1106695662_768516",
+          "original_publisher": "金联创能源（搜狐号转载）",
+          "access_status": "可访问",
+          "brief_evidence": "价格表‘市场因素回顾’栏显示：11月24日汽油产销比66%，11月25日回升至80%。",
+          "conflict_reason": "口径为‘产销比’，与候选1的‘日度产销率’属不同指标，数值差异源于统计口径和发布机构不同，不应直接合并或比较。",
+          "url_matched": false,
+          "status": "candidate_unverified"
+        }
+      ],
+      "usage": {
+        "input_tokens": 19432,
+        "input_tokens_details": {
+          "cached_tokens": 7168
+        },
+        "output_tokens": 2105,
+        "output_tokens_details": {
+          "reasoning_tokens": 1412
+        },
+        "total_tokens": 21537,
+        "server_tool_use": {
+          "tool_search": 7,
+          "tool_fetch": 0,
+          "tool_image_search": 0
+        }
+      },
+      "response_status": "completed",
+      "status": "review_required"
+    },
+    "40e6c435f1e8165210b7df2d21ef1f6617dd5604781685be0d48fd6a8e92ef4f": {
+      "id": "usd_cny",
+      "date": "2026-11-24",
+      "channel": "原始机构及官方报告",
+      "evidence": [
+        {
+          "value": 6.7111,
+          "unit": "CNY per USD",
+          "grade": null,
+          "series": "PBOC central parity rate",
+          "scope": "USD/CNY onshore central parity (listed rate)",
+          "session": "09:15 (CCT)",
+          "contract": "USD/CNY",
+          "published_at": "2026-11-24T09:15:00+08:00",
+          "source_url": "https://www.chinamoney.com.cn/chinese/ccprnoticecontent/index.html?searchDate=2026-11-24",
+          "original_publisher": "中国外汇交易中心 (CFETS) / 中国人民银行 (PBOC)",
+          "access_status": "accessible",
+          "brief_evidence": "2026年11月24日银行间外汇市场人民币汇率中间价为1美元对人民币6.7111元。",
+          "conflict_reason": null,
+          "url_matched": true,
+          "status": "candidate_unverified"
+        },
+        {
+          "value": 6.6648,
+          "unit": "CNY per USD",
+          "grade": null,
+          "series": "spot closing rate",
+          "scope": "USD/CNY onshore spot (actual traded rate)",
+          "session": "16:30 (CCT)",
+          "contract": "USD/CNY",
+          "published_at": "2026-11-24T16:30:00+08:00",
+          "source_url": "https://www.icbc.com.cn/page/1299342947870937088.html",
+          "original_publisher": "中国工商银行 (ICBC) 金融市场部",
+          "access_status": "accessible",
+          "brief_evidence": "16:30收于6.6648，较前一交易日贬值约0.01%。",
+          "conflict_reason": null,
+          "url_matched": true,
+          "status": "candidate_unverified"
+        }
+      ],
+      "usage": {
+        "input_tokens": 19238,
+        "input_tokens_details": {
+          "cached_tokens": 7808
+        },
+        "output_tokens": 1995,
+        "output_tokens_details": {
+          "reasoning_tokens": 1271
+        },
+        "total_tokens": 21233,
+        "server_tool_use": {
+          "tool_search": 8,
+          "tool_fetch": 0,
+          "tool_image_search": 0
+        }
+      },
+      "response_status": "completed",
+      "status": "review_required"
+    },
+    "f253a7a5014c00e875ee0881a23968962cf13cb72af9e52cc4f69875ca113771": {
+      "id": "gasoline_sales_tons",
+      "date": "2026-11-24",
+      "channel": "原始机构及官方报告",
+      "evidence": [
+        {
+          "value": 70,
+          "unit": "%",
+          "grade": "汽油",
+          "series": "山东独立炼厂汽油日度产销率",
+          "scope": "山东独立炼厂",
+          "session": "日度数据",
+          "contract": null,
+          "published_at": "2026-11-24T17:03:00+08:00",
+          "source_url": "https://nenghua.mysteel.com/a/26112417/4FACA2C5040FE7B4.html#1",
+          "original_publisher": "隆众资讯",
+          "access_status": "可访问",
+          "brief_evidence": "页面表格显示11月24日汽油产销率70%，11月23日为82%，环比-12%；样本说明为山东主流独立炼厂，产能覆盖率75%以上。",
+          "conflict_reason": "与另一条66%的记录口径不同：本条为隆众资讯“山东独立炼厂汽油日度产销率”，另一条为金联创能源“山东地炼汽油产销比”，样本与计算方法可能不同，不强行合并。",
+          "url_matched": true,
+          "status": "candidate_unverified"
+        },
+        {
+          "value": 66,
+          "unit": "%",
+          "grade": "汽油",
+          "series": "山东地炼汽油产销比",
+          "scope": "山东地炼",
+          "session": "早间看点（日度）",
+          "contract": null,
+          "published_at": "2026-11-26T10:36:00+08:00",
+          "source_url": "https://www.sohu.com/a/1106695662_768516",
+          "original_publisher": "金联创能源",
+          "access_status": "可访问",
+          "brief_evidence": "搜狐转载金联创能源早间看点表格显示：11月24日汽油产销比66%，11月25日为80%，涨跌14%。",
+          "conflict_reason": "与70%的记录口径不同：本条为金联创能源“山东地炼汽油产销比”，样本与计算方法可能不同；数值差异反映不同机构统计口径差异，不应直接比较或合并。",
+          "url_matched": true,
+          "status": "candidate_unverified"
+        }
+      ],
+      "usage": {
+        "input_tokens": 9773,
+        "input_tokens_details": {
+          "cached_tokens": 1408
+        },
+        "output_tokens": 2395,
+        "output_tokens_details": {
+          "reasoning_tokens": 1686
+        },
+        "total_tokens": 12168,
+        "server_tool_use": {
+          "tool_search": 5,
+          "tool_fetch": 2,
+          "tool_image_search": 0
+        }
+      },
+      "response_status": "completed",
+      "status": "review_required"
+    },
+    "a9068641b324a85543edf6ae30aa0fde69761100c57162873a66c6af551a3b66": {
+      "id": "yulin_diesel_price",
+      "date": "2026-11-24",
+      "channel": "原始机构及官方报告",
+      "evidence": [
+        {
+          "value": 8940,
+          "unit": "元/吨",
+          "grade": "0#",
+          "series": "炼厂公路出厂报价",
+          "scope": "延长石油榆林销售，公路对省内、省外",
+          "session": "上午",
+          "contract": null,
+          "published_at": "2026-11-24T09:26:00+08:00",
+          "source_url": "https://www.mysteel.com/oilchem/a/26112409/DF515C2E7CBC57AC.html",
+          "original_publisher": "隆众资讯",
+          "access_status": "可访问",
+          "brief_evidence": "隆众资讯11月24日报道：延长石油榆林销售成品油价格汽稳柴跌，公路对省内、外汽油92#报8850，95#报9050；柴油0#报8940。",
+          "conflict_reason": null,
+          "url_matched": true,
+          "status": "candidate_unverified"
+        },
+        {
+          "value": 9050,
+          "unit": "元/吨",
+          "grade": "0#",
+          "series": "主营单位批发报价",
+          "scope": "榆林中石油",
+          "session": "午前",
+          "contract": null,
+          "published_at": "2026-11-24T11:44:00+08:00",
+          "source_url": "https://www.mysteel.com/oilchem/a/26112411/9B7196190A23838F.html",
+          "original_publisher": "隆众资讯",
+          "access_status": "可访问",
+          "brief_evidence": "榆林中石油汽稳柴跌，汽油92#报9850,95#报10220；0#报9050；单位：元/吨。",
+          "conflict_reason": null,
+          "url_matched": true,
+          "status": "candidate_unverified"
+        }
+      ],
+      "usage": {
+        "input_tokens": 20372,
+        "input_tokens_details": {
+          "cached_tokens": 8448
+        },
+        "output_tokens": 1196,
+        "output_tokens_details": {
+          "reasoning_tokens": 488
+        },
+        "total_tokens": 21568,
+        "server_tool_use": {
+          "tool_search": 8,
+          "tool_fetch": 0,
+          "tool_image_search": 0
+        }
+      },
+      "response_status": "completed",
+      "status": "review_required"
+    },
+    "6f02c23b91611326dcbdf2c49986a491580d56e6b61d511e818fee4fe9e88378": {
+      "id": "eia_crude_change",
+      "date": "2026-11-24",
+      "channel": "原始机构及官方报告",
+      "evidence": [
+        {
+          "value": 0.9,
+          "unit": "million barrels",
+          "grade": null,
+          "series": "Reuters poll expected change",
+          "scope": "US commercial crude oil inventories, week ending 2026-11-20",
+          "session": null,
+          "contract": null,
+          "published_at": "2026-11-24T03:36:59+09:00",
+          "source_url": "https://trnews.fnguide.com/Home/OriginalArticle?id=20261123:nL3N4740TK",
+          "original_publisher": "Reuters",
+          "access_status": "accessible",
+          "brief_evidence": "Reuters poll: crude build expected +0.90 MLN barrels.",
+          "conflict_reason": null,
+          "url_matched": true,
+          "status": "candidate_unverified"
+        },
+        {
+          "value": 0.126,
+          "unit": "million barrels",
+          "grade": null,
+          "series": "API actual change",
+          "scope": "US crude oil inventories, week ending 2026-11-20 (API industry survey)",
+          "session": null,
+          "contract": null,
+          "published_at": "2026-11-24T16:45:00-05:00",
+          "source_url": "https://commoditieschart.net/api-us-crude-oil-inventory-report",
+          "original_publisher": "American Petroleum Institute (API)",
+          "access_status": "secondary source accessible; original API Weekly Statistical Bulletin paywalled",
+          "brief_evidence": "API actual: +0.126 MLN barrels; consensus +0.900 MLN.",
+          "conflict_reason": null,
+          "url_matched": true,
+          "status": "candidate_unverified"
+        }
+      ],
+      "usage": {
+        "input_tokens": 21747,
+        "input_tokens_details": {
+          "cached_tokens": 11264
+        },
+        "output_tokens": 3095,
+        "output_tokens_details": {
+          "reasoning_tokens": 2442
+        },
+        "total_tokens": 24842,
+        "server_tool_use": {
+          "tool_search": 6,
+          "tool_fetch": 2,
+          "tool_image_search": 0
+        }
+      },
+      "response_status": "completed",
+      "status": "review_required"
+    },
+    "9cc570043d6cf15bb88d912173b9ca7450e32fca219652c8c09773e7060b1386": {
+      "id": "usd_cny",
+      "date": "2026-11-24",
+      "channel": "微信公众号及独立行业机构",
+      "evidence": [
+        {
+          "value": 6.7111,
+          "unit": "CNY per USD",
+          "grade": null,
+          "series": "PBOC central parity rate",
+          "scope": "USD/CNY onshore central parity (listed rate)",
+          "session": "09:15",
+          "contract": "USD/CNY central parity",
+          "published_at": "2026-11-24T09:15:00+08:00",
+          "source_url": "https://www.chinamoney.com.cn/chinese/ccprnoticecontent/index.html?searchDate=2026-11-24",
+          "original_publisher": "中国外汇交易中心（CFETS）/ 中国人民银行授权",
+          "access_status": "可访问",
+          "brief_evidence": "2026年11月24日银行间外汇市场人民币汇率中间价为1美元对人民币6.7111元。",
+          "conflict_reason": "",
+          "url_matched": true,
+          "status": "candidate_unverified"
+        },
+        {
+          "value": 6.7111,
+          "unit": "CNY per USD",
+          "grade": null,
+          "series": "PBOC central parity rate",
+          "scope": "USD/CNY onshore central parity (listed rate)",
+          "session": "09:15",
+          "contract": "USD/CNY central parity",
+          "published_at": "2026-11-24T09:15:00+08:00",
+          "source_url": "https://www.icbc.com.cn/page/1299342947870937088.html",
+          "original_publisher": "中国工商银行金融市场部",
+          "access_status": "可访问",
+          "brief_evidence": "工行每日概览载明，周二（11月24日）人民币中间价报6.7111，较前一交易日升值约0.01%。",
+          "conflict_reason": "",
+          "url_matched": true,
+          "status": "candidate_unverified"
+        },
+        {
+          "value": 6.6648,
+          "unit": "CNY per USD",
+          "grade": null,
+          "series": "spot closing rate",
+          "scope": "USD/CNY onshore spot (actual traded rate)",
+          "session": "16:30",
+          "contract": "USD/CNY spot",
+          "published_at": "2026-11-24T16:30:00+08:00",
+          "source_url": "https://mp.weixin.qq.com/s?__biz=MzU5MDcyODgzMQ==&chksm=ffb53e18282d7ed12e72976a12802137b049e7fdccd9f076abef113e742bb03740ab969eb190&idx=2&mid=2247576808&sn=8fc88021d4156400d5bd740609ac224d",
+          "original_publisher": "市场速递（微信公众号），数据来源标注为中国外汇交易中心",
+          "access_status": "可访问",
+          "brief_evidence": "微信公众号日评表格列明，USD.CNY即期价格16:30收盘价为6.6648，较中间价↓463个点，数据来源标注为中国外汇交易中心。",
+          "conflict_reason": "",
+          "url_matched": false,
+          "status": "candidate_unverified"
+        },
+        {
+          "value": 6.6648,
+          "unit": "CNY per USD",
+          "grade": null,
+          "series": "spot closing rate",
+          "scope": "USD/CNY onshore spot (actual traded rate)",
+          "session": "16:30",
+          "contract": "USD/CNY spot",
+          "published_at": "2026-11-24T16:30:00+08:00",
+          "source_url": "https://www.icbc.com.cn/page/1299342947870937088.html",
+          "original_publisher": "中国工商银行金融市场部",
+          "access_status": "可访问",
+          "brief_evidence": "工行每日概览载明，银行间市场人民币汇率16:30收于6.6648，较前一交易日贬值约0.01%。",
+          "conflict_reason": "",
+          "url_matched": true,
+          "status": "candidate_unverified"
+        },
+        {
+          "value": 6.6648,
+          "unit": "CNY per USD",
+          "grade": null,
+          "series": "spot closing rate",
+          "scope": "USD/CNY onshore spot (actual traded rate)",
+          "session": "16:30",
+          "contract": "USD/CNY spot",
+          "published_at": "2026-11-24T16:30:00+08:00",
+          "source_url": "https://api3.cls.cn/share/subject/1282?sv=824",
+          "original_publisher": "财联社",
+          "access_status": "可访问",
+          "brief_evidence": "财联社11月24日16:30快讯：在岸人民币兑美元收盘报6.6648，较上一交易日下降5点。",
+          "conflict_reason": "",
+          "url_matched": true,
+          "status": "candidate_unverified"
+        }
+      ],
+      "usage": {
+        "input_tokens": 50664,
+        "input_tokens_details": {
+          "cached_tokens": 34944
+        },
+        "output_tokens": 3567,
+        "output_tokens_details": {
+          "reasoning_tokens": 2081
+        },
+        "total_tokens": 54231,
+        "server_tool_use": {
+          "tool_search": 5,
+          "tool_fetch": 0,
+          "tool_image_search": 0
+        }
+      },
+      "response_status": "completed",
+      "status": "review_required"
+    },
+    "804b81aefec965a2909469e28b5b231812c55adad0c0b75ceff2c9c456b95997": {
+      "id": "yulin_diesel_price",
+      "date": "2026-11-24",
+      "channel": "微信公众号及独立行业机构",
+      "evidence": [
+        {
+          "value": 8940,
+          "unit": "元/吨",
+          "grade": "0#",
+          "series": "炼厂公路出厂报价",
+          "scope": "延长石油榆林销售，公路对省内、省外",
+          "session": "早间",
+          "contract": null,
+          "published_at": "2026-11-24T09:26:00+08:00",
+          "source_url": "https://www.mysteel.com/oilchem/a/26112409/DF515C2E7CBC57AC.html",
+          "original_publisher": "隆众资讯",
+          "access_status": "可访问",
+          "brief_evidence": "隆众资讯11月24日报道：延长石油榆林销售成品油价格汽稳柴跌，公路对省内、外汽油92#报8850，95#报9050；柴油0#报8940。",
+          "conflict_reason": null,
+          "url_matched": true,
+          "status": "candidate_unverified"
+        },
+        {
+          "value": 9050,
+          "unit": "元/吨",
+          "grade": "0#",
+          "series": "主营单位批发报价",
+          "scope": "榆林中石油",
+          "session": "午评",
+          "contract": null,
+          "published_at": "2026-11-24T11:44:00+08:00",
+          "source_url": "https://www.mysteel.com/oilchem/a/26112411/9B7196190A23838F.html",
+          "original_publisher": "隆众资讯",
+          "access_status": "可访问",
+          "brief_evidence": "榆林中石油汽稳柴跌，汽油92#报9850,95#报10220；0#报9050；市场成交一般，库存中位运行，企业对后市预期谨慎。",
+          "conflict_reason": null,
+          "url_matched": true,
+          "status": "candidate_unverified"
+        }
+      ],
+      "usage": {
+        "input_tokens": 45048,
+        "input_tokens_details": {
+          "cached_tokens": 29312
+        },
+        "output_tokens": 2752,
+        "output_tokens_details": {
+          "reasoning_tokens": 1930
+        },
+        "total_tokens": 47800,
+        "server_tool_use": {
+          "tool_search": 11,
+          "tool_fetch": 0,
+          "tool_image_search": 0
+        }
+      },
+      "response_status": "completed",
+      "status": "review_required"
+    },
+    "14ec8a9b2dfe3349ee6aff1331cb5671d199a6b6cc4e817fb3a0825863f885f2": {
+      "id": "yulin_gasoline92_price",
+      "date": "2026-11-24",
+      "channel": "微信公众号及独立行业机构",
+      "evidence": [
+        {
+          "value": 8850,
+          "unit": "元/吨",
+          "grade": "国VI 92#",
+          "series": "refinery_road_quoted_price",
+          "scope": "陕西省内及省外公路",
+          "session": "日度价格快讯（原文未明确标注“午评”或“日评”，发布时间09:26）",
+          "contract": "N/A",
+          "published_at": "2026-11-24T09:26:00+08:00",
+          "source_url": "https://www.mysteel.com/oilchem/a/26112409/DF515C2E7CBC57AC.html",
+          "original_publisher": "隆众资讯",
+          "access_status": "公开可访问",
+          "brief_evidence": "原文载明：“延长石油榆林销售成品油价格汽稳柴跌，公路对省内、外汽油92#报8850”，并标注“国VI汽油92#”。",
+          "conflict_reason": "",
+          "url_matched": true,
+          "status": "candidate_unverified"
+        },
+        {
+          "value": 9850,
+          "unit": "元/吨",
+          "grade": "国VI 92#",
+          "series": "wholesale_quoted_price",
+          "scope": "榆林地区",
+          "session": "日度价格快讯（原文未明确标注“午评”或“日评”，发布时间11:44）",
+          "contract": "N/A",
+          "published_at": "2026-11-24T11:44:00+08:00",
+          "source_url": "https://www.mysteel.com/oilchem/a/26112411/9B7196190A23838F.html",
+          "original_publisher": "隆众资讯",
+          "access_status": "公开可访问",
+          "brief_evidence": "原文载明：“榆林中石油汽稳柴跌，汽油92#报9850”，单位为元/吨。",
+          "conflict_reason": "",
+          "url_matched": true,
+          "status": "candidate_unverified"
+        }
+      ],
+      "usage": {
+        "input_tokens": 20805,
+        "input_tokens_details": {
+          "cached_tokens": 8320
+        },
+        "output_tokens": 1943,
+        "output_tokens_details": {
+          "reasoning_tokens": 1155
+        },
+        "total_tokens": 22748,
+        "server_tool_use": {
+          "tool_search": 9,
+          "tool_fetch": 0,
+          "tool_image_search": 0
+        }
+      },
+      "response_status": "completed",
+      "status": "review_required"
     }
   },
-  "updated_at": "2026-12-10T08:59:51.775095+00:00"
+  "updated_at": "2026-12-10T09:00:29.243096+00:00"
 }
