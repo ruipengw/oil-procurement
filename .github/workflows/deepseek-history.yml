@@ -4,12 +4,16 @@ on:
     inputs:
       start_date:
         description: Start date (YYYY-MM-DD)
-        default: '2026-11-10'
+        default: '2026-12-09'
         required: true
       end_date:
         description: End date (YYYY-MM-DD)
         default: '2026-12-09'
         required: true
+      replay_only:
+        description: Reprocess saved responses without API calls
+        type: boolean
+        default: false
       group:
         description: Data group
         type: choice
@@ -35,7 +39,10 @@ jobs:
           START_DATE: ${{ inputs.start_date }}
           END_DATE: ${{ inputs.end_date }}
           GROUP: ${{ inputs.group }}
-        run: python scripts/deepseek_history.py
+          REPLAY_ONLY: ${{ inputs.replay_only && '1' || '0' }}
+        run: |
+          python -m py_compile scripts/deepseek_history.py
+          python scripts/deepseek_history.py
       - name: Persist partial or complete results
         if: always()
         run: |
@@ -43,6 +50,9 @@ jobs:
             git config user.name github-actions
             git config user.email github-actions@github.com
             git add data/deepseek-history.json
+            for p in data/deepseek-raw data/deepseek-candidate.json; do
+              if [ -e "$p" ]; then git add "$p"; fi
+            done
             if ! git diff --cached --quiet; then
               git commit -m "Update candidate historical observations"
               git pull --rebase
