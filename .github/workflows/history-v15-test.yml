@@ -19,3 +19,16 @@ jobs:
       - name: Import parallel workers without API calls
         run: |
           PYTHONPATH=scripts python -c "import history_parallel, history_verify_parallel, history_checkpoint"
+  live:
+    needs: smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Six concurrent real API searches
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY || secrets.DEEPSEEK }}
+        run: python scripts/test_history_live.py
