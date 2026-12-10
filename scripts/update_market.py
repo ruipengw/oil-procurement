@@ -1,6 +1,7 @@
 import csv, io, json, datetime, urllib.request, pathlib, time, math
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 OUT=ROOT/'market.json'
+HISTORY_OBSERVATIONS = 60
 now=datetime.datetime.now(datetime.timezone.utc)
 try: old=json.loads(OUT.read_text())
 except (OSError,ValueError): old={}
@@ -28,7 +29,7 @@ for key,series in [('brent','DCOILBRENTEU'),('wti','DCOILWTICO')]:
         rows.sort(key=lambda x:x['date'])
         if len(rows)<2: raise ValueError('insufficient observations')
         a,b=rows[-2:]
-        result['series'][key]={'status':'ok','source':'FRED / EIA','url':'https://fred.stlouisfed.org/series/'+series,'date':b['date'],'value':b['value'],'change_pct':round((b['value']/a['value']-1)*100,3),'previous_date':a['date'],'history':rows[-30:],'fetched_at':now.isoformat()}
+        result['series'][key]={'status':'ok','source':'FRED / EIA','url':'https://fred.stlouisfed.org/series/'+series,'date':b['date'],'value':b['value'],'change_pct':round((b['value']/a['value']-1)*100,3),'previous_date':a['date'],'history':rows[-HISTORY_OBSERVATIONS:],'fetched_at':now.isoformat()}
     except Exception as exc:
         try:
             # EIA public historical spot-price workbook, independent of FRED transport.
@@ -47,7 +48,7 @@ for key,series in [('brent','DCOILBRENTEU'),('wti','DCOILWTICO')]:
             rows.sort(key=lambda x:x['date'])
             if len(rows)<2: raise ValueError('insufficient observations')
             a,b=rows[-2:]
-            result['series'][key]={'status':'ok','source':'EIA direct backup','url':backup,'date':b['date'],'value':b['value'],'change_pct':round((b['value']/a['value']-1)*100,3),'previous_date':a['date'],'history':rows[-30:],'fetched_at':now.isoformat()}
+            result['series'][key]={'status':'ok','source':'EIA direct backup','url':backup,'date':b['date'],'value':b['value'],'change_pct':round((b['value']/a['value']-1)*100,3),'previous_date':a['date'],'history':rows[-HISTORY_OBSERVATIONS:],'fetched_at':now.isoformat()}
         except Exception as backup_exc:
             result['series'][key]={**old.get('series',{}).get(key,{}),'status':'error','error':type(exc).__name__,'backup_error':type(backup_exc).__name__}
 OUT.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
