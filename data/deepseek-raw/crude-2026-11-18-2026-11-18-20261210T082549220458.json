@@ -1,0 +1,1012 @@
+{
+  "id": "cd9e3558-75f7-488d-a78b-49772a37414a",
+  "object": "response",
+  "created_at": 1796891118,
+  "status": "completed",
+  "background": false,
+  "completed_at": 1796891148,
+  "content_filters": null,
+  "error": null,
+  "frequency_penalty": 0.0,
+  "incomplete_details": null,
+  "instructions": null,
+  "max_output_tokens": 16000,
+  "max_tool_calls": null,
+  "model": "deepseek-flash",
+  "moderation": null,
+  "output": [
+    {
+      "type": "reasoning",
+      "id": "d56d6500-a7fb-4694-bef0-6fc2bff9175d",
+      "status": "completed",
+      "content": [
+        {
+          "type": "reasoning_text",
+          "text": "用户要求搜索2026年11月18日（北京时间）的原油期货、库存、OPEC产量等数据。需要优先原始报告，只提取公开数值，不编造。数据源包括ICE、CME、INE、EIA API、Reuters、CFETS。指标是brent、wti、sc。还要区分柴油0#和-10#，但用户只要求brent wti sc，可能柴油是附加要求？用户说“只查询指标 brent wti sc”，所以柴油可能不需要？但后面又提到“柴油严格区分0#和-10#”，这可能是一个通用指令，但既然只要求brent wti sc，柴油数据可能不需要提取。不过为了保险，也许可以搜索一下山东独立炼厂柴油价格，但用户说“只查询指标 brent wti sc”，所以可能柴油不是必须的。但用户明确提到了柴油，可能是个矛盾。需要仔细理解：用户说“只查询指标 brent wti sc”，这似乎限定了指标范围。但后面又说“柴油严格区分0#和-10#”，这可能是在提醒如果涉及柴油的话要区分。但既然只要求brent wti sc，柴油可能不在输出范围内。为了安全，可以搜索一下柴油数据，但输出时只包括brent wti sc？或者用户可能期望包括柴油？再读一遍：“只查询指标 brent wti sc。优先原始报告... 每次尽量完整覆盖所列指标与日期... 柴油严格区分0#和-10#，不得用全国均价代替山东独立炼厂”。这里“所列指标”可能包括柴油？但前面说“只查询指标 brent wti sc”，所以柴油可能不是“所列指标”。这有点模糊。为了满足用户要求，我可以主要搜索brent、wti、sc，同时顺便搜索山东独立炼厂柴油价格，但输出时可能只包括brent wti sc？或者用户可能希望包括柴油作为额外信息？但用户说“只查询指标 brent wti sc”，所以还是以这三个为主。不过为了全面，可以搜索柴油数据但可能不输出。我们开始搜索。\n\n需要搜索2026年11月18日的数据。日期是2026年11月18日。现在需要搜索当天的期货结算价、库存数据、OPEC产量等。\n\n搜索策略：使用中文和英文关键词，优先原始报告。搜索日期2026-11-18。\n\n同时搜索多个查询。"
+        }
+      ],
+      "summary": []
+    },
+    {
+      "type": "web_search_call",
+      "id": "srvtoolu_ds_00_4df7e630dadf4b709a6c7539e6b0d0ec",
+      "status": "completed",
+      "kind": "deep_search",
+      "action": {
+        "type": "search",
+        "queries": [
+          "2026-11-18 Brent 期货 结算价 ICE",
+          "2026-11-18 WTI 原油 期货 结算价 CME",
+          "2026-11-18 SC 原油 期货 结算价 INE 上海国际能源交易中心",
+          "2026-11-18 EIA 原油库存 实际 预期",
+          "2026-11-18 OPEC 产量 月度报告",
+          "2026年11月18日 山东独立炼厂 柴油 0# -10# 价格"
+        ],
+        "sources": [
+          {
+            "type": "url",
+            "url": "https://www.icbc.com.cn/page/1296884248040566784.html#1",
+            "title": "中国工商银行中国网站-金融市场专区频道-原油栏目-工行金融市场：原油市场每日概览（20261119）",
+            "snippet": "工行金融市场：原油市场每日概览（20261119）\n周三（11月18日），WTI原油价格较前一交易日下跌2.96%，收于81.89美元/桶；布伦特原油价格较前一交易日下跌2.20%，收于91.43美元/桶。\n免责声明：本资讯由中国工商银行股份有限公司（...",
+            "site_name": "中国工商银行",
+            "site_icon": "https://cdn.deepseek.com/site-icons/icbc.com.cn",
+            "published_at": "2026-11-19T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "http://www2.xinhuanet.com/fortune/20261119/00e3ef58339346a99580ecd830aea359/c.html#1",
+            "title": "国际油价18日显著下跌",
+            "snippet": "# 国际油价18日显著下跌\n2026-11-19 04:32:09 来源：新华网\n新华社纽约11月18日电 国际油价18日显著下跌。\n1月交货的伦敦布伦特原油期货价格下跌1.19美元，收于每桶91.95美元，跌幅为1.28%。",
+            "site_name": "新华网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/xinhuanet.com",
+            "published_at": "2026-11-18T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "http://www.jingjiribao.cn/static/detail.jsp?id=699318#1",
+            "title": "国际油价18日显著下跌",
+            "snippet": "# 国际油价18日显著下跌\n新华社记者 2026-11-19 18:04:26\n截至当天收盘，纽约商品交易所12月交货的轻质原油期货价格下跌2.75美元，收于每桶83.26美元，跌幅为3.2%；1月交货的伦敦布伦特原油期货价格下跌1.19美元，收于每桶91.95美元，跌幅为1.28%。（据新华社）",
+            "site_name": "Jingjiribao",
+            "site_icon": "https://cdn.deepseek.com/site-icons/jingjiribao.cn",
+            "published_at": "2026-11-18T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.cnstock.com/commonDetail/830424#1",
+            "title": "国际油价18日显著下跌",
+            "snippet": "# 国际油价18日显著下跌\n来源：新华社\n2026-11-19 07:19\n新华社纽约11月18日电 国际油价18日显著下跌。\n1月交货的伦敦布伦特原油期货价格下跌1.19美元，收于每桶91.95美元，跌幅为1.28%。",
+            "site_name": "上海证券报",
+            "site_icon": "https://cdn.deepseek.com/site-icons/cnstock.com",
+            "published_at": "2026-11-18T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.cnpc.com.cn/ypxx/scyy/202611/95994bf8b63242e2859f24aa6ee2ad26.shtml#1",
+            "title": "国际油价18日显著下跌 纽约市场收于每桶83.26美元",
+            "snippet": "国际油价18日显著下跌 纽约市场收于每桶83.26美元\n打印 2026/11/19 08:44 字体: [大] [中] [小]\n新华社纽约11月18日电国际油价18日显著下跌。\n26美元，跌幅为3．2％；1月交货的伦敦布伦特原油期货价格下跌1．19美元，收于每桶91．95美元，跌幅为1．28％。",
+            "site_name": "中国石油新闻中心",
+            "site_icon": "https://cdn.deepseek.com/site-icons/cnpc.com.cn",
+            "published_at": "2026-11-22T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.stcn.com/article/detail/4343309.html#1",
+            "title": "国际油价18日显著下跌",
+            "snippet": "国际油价18日显著下跌\n来源：新华社2026-11-19 06:59\n人民财讯11月19日电，国际油价18日显著下跌。...1月交货的伦敦布伦特原油期货价格下跌1.19美元，收于每桶91.95美元，跌幅为1.28%。（新华社）",
+            "site_name": "证券时报",
+            "site_icon": "https://cdn.deepseek.com/site-icons/stcn.com",
+            "published_at": "2026-11-18T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://qna.org.qa/ar-QA/news/news-details?id=%D8%A7%D9%86%D8%AE%D9%81%D8%A7%D8%B6-%D8%A7%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D9%86%D9%81%D8%B7-%D8%A8%D8%A7%D9%83%D8%AB%D8%B1-%D9%85%D9%86-%D9%88%D8%A7%D8%AD%D8%AF-%D8%A8%D8%A7%D9%84%D9%85%D9%8A%D8%A9-%D8%B9%D9%86%D8%AF-%D8%A7%D9%84%D8%AA%D8%B3%D9%88%D9%8A%D8%A9&date=19/11/2026#1",
+            "title": "انخفاض أسعار النفط بأكثر من واحد بالمئة عند التسوية",
+            "snippet": "## انخفاض أسعار النفط بأكثر من واحد بالمئة عند التسوية\n19 نوفمبر 2026 12:54 ص \nوسجلت العقود الآجلة لخام برنت 91.95 دولار للبرميل، بانخفاض 1.19 دولار، أو 1.28 بالمئة.",
+            "site_name": "Qatar news agency",
+            "site_icon": "https://cdn.deepseek.com/site-icons/qna.org.qa",
+            "published_at": "2026-11-18T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.chnfund.com/article/97bd7d42-066b-6fe7-bba1-3a24fd385181#1",
+            "title": "WTI原油期货涨0.34%至86.01美元，布伦特原油涨0.76%至93.14美元",
+            "snippet": "# WTI原油期货涨0.34%至86.01美元，布伦特原油涨0.76%至93.14美元\n来源：中国基金报\n2026-11-18 03:45\n布伦特原油期货结算价达每桶93.14美元，涨幅为0.76%。两大原油基准价格同步走高，反映市场对供应趋紧预期有所增强。",
+            "site_name": "中国基金报",
+            "site_icon": "https://cdn.deepseek.com/site-icons/chnfund.com",
+            "published_at": "2026-11-17T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.9fzt.com/724info/7bae716e60454018c740882aae51e273.html#1",
+            "title": "快讯2026-11-18 03:31:29_九方智投",
+            "snippet": "全球...\n快讯2026-11-18 03:31:29\n来源：财联社 2026-11-18 03:31\n11月18日电，WTI原油期货结算价为每桶86.01美元，涨幅0.34%；布伦特原油期货结算价为每桶93.14美元，涨幅0.76%。",
+            "site_name": "九方智投",
+            "site_icon": "https://cdn.deepseek.com/site-icons/9fzt.com",
+            "published_at": "2026-11-17T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://app.dahecube.com/nweb/spider/20261118/894639nec41b2450ea.htm?artid=894639#1",
+            "title": "WTI原油期货结算价为每桶86.01美元",
+            "snippet": "WTI原油期货结算价为每桶86.01美元\n2026-11-18 03:33:05\nWTI原油期货结算价为每桶86.01美元，涨幅0.34%。\n11-20 01:04\nWTI原油期货结算价为83.21美元/桶，微跌0.06%\n11-20 ...",
+            "site_name": "大河财立方",
+            "site_icon": "https://cdn.deepseek.com/site-icons/dahecube.com",
+            "published_at": "2026-11-17T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.9fzt.com/common/7bae716e60454018c740882aae51e273.html#1",
+            "title": "11月18日电，WTI原油期货结算价为每桶86.01美元，涨幅0.34%。_九方智投",
+            "snippet": "全球指数\n11月18日电，WTI原油期货结算价为每桶86.01美元，涨幅0.34%。\n来源：财联社 2026-11-18 03:31\n11月18日电，WTI原油期货结算价为每桶86.01美元，涨幅0.34%。\n(来源：\n财联社)\n- 最新价",
+            "site_name": "九方智投",
+            "site_icon": "https://cdn.deepseek.com/site-icons/9fzt.com",
+            "published_at": "2026-11-17T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://4g.stockstar.com/detail/KX2026111800003141#1",
+            "title": "WTI原油期货结算价为每桶86.01美元-证券之星",
+            "snippet": "WTI原油期货结算价为每桶86.01美元\n来源：\n同花顺7x24快讯\n2026-11-18 03:36:25\nWTI原油期货结算价为每桶86.01美元，涨幅0.34%。\n相关个股\nLME金属期货收盘集体下跌\n国内金属期货夜盘多数收跌",
+            "site_name": "证券之星",
+            "site_icon": "https://cdn.deepseek.com/site-icons/stockstar.com",
+            "published_at": "2026-11-17T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.cls.cn/detail/2537240#1",
+            "title": "财联社11月18日电，WTI原油期货结算价为每桶86.01美元，涨幅0.34%。",
+            "snippet": "提醒\n2026年11月17日 11:31:29\n财联社11月18日电，WTI原油期货结算价为每桶86.01美元，涨幅0.34%。\n阅4370\n关联话题\n能源类期货\n海外大宗商品\n原油市场动态\n财联社\n©2018...\n上海界面财联社科技股份有限公司 版权所有",
+            "site_name": "财联社",
+            "site_icon": "https://cdn.deepseek.com/site-icons/cls.cn",
+            "published_at": "2026-11-16T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://app.dahecube.com/nweb/pc/spiderdetail.html?spidid=894639?recid=3#1",
+            "title": "WTI原油期货结算价为每桶86.01美元",
+            "snippet": "## WTI原油期货结算价为每桶86.01美元\n2026-11-18 03:33:05\nWTI原油期货结算价为每桶86.01美元，涨幅0.34%。\n热门文章\n2026-11-23 09:33:41\n2026-11-23 13:47:31",
+            "site_name": "大河财立方",
+            "site_icon": "https://cdn.deepseek.com/site-icons/dahecube.com",
+            "published_at": "2026-11-17T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.163.com/dy/article/LC1ES7K705198CJN.html?spss=dy_author#1",
+            "title": "WTI原油期货跌幅扩大至2% 失守83美元/桶",
+            "snippet": "# WTI原油期货跌幅扩大至2% 失守83美元/桶\n2026-11-18 15:56:07 来源: 财联社 上海 举报\n【WTI原油期货跌幅扩大至2% 失守83美元/桶】财联社11月18日电，WTI原油期货价格跌2.02%，报82.939美元/桶，创8月底以来新低；",
+            "site_name": "网易手机",
+            "site_icon": "https://cdn.deepseek.com/site-icons/163.com",
+            "published_at": "2026-11-17T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://gubapost.eastmoney.com/news,cjpl,1797503235,z.html#storeply1#1",
+            "title": "WTI原油期货结算价为每桶86.01美元_财经评论(cjpl)股吧_东方财富网股吧",
+            "snippet": "最近访问：\nWTI原油期货结算价为每桶86.01美元\n点赞 ...\n发表于 2026-11-18 03:34:19 股吧网页版\nWTI原油期货结算价为每桶86.01美元\n来源：财联社\nWTI原油期货结算价为每桶86.01美元，涨幅0.34%。\n修改",
+            "site_name": "股吧",
+            "site_icon": "https://cdn.deepseek.com/site-icons/eastmoney.com",
+            "published_at": "2026-11-17T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://qhweb.eastmoney.com/news/202611183933309618.html#1",
+            "title": "WTI原油期货结算价为每桶86.01美元",
+            "snippet": "# WTI原油期货结算价为每桶86.01美元\n2026年11月18日 03:31 来源：财联社\n摘要\nWTI原油期货结算价为每桶86.01美元，涨幅0.34%。\nWTI原油...\n原标题：WTI原油期货结算价为每桶86.01美元，涨幅0.34%。",
+            "site_name": "东方财富",
+            "site_icon": "https://cdn.deepseek.com/site-icons/eastmoney.com",
+            "published_at": "2026-11-17T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://m.21jingji.com/timeline/89f1e4eca7a2789bfbc08cae5c4440c3.html#1",
+            "title": "原油主力合约收跌3.01%",
+            "snippet": "# 原油主力合约收跌3.01%\n21财经雷达\n2026-11-18 15:43\n21财经11月18日电，盘后期货数据显示，上期能源的原油主力合约收跌3.01%，收盘报576.1元/桶，日内资金流入1.16亿元。其他相关指标见下表：",
+            "site_name": "21jingji",
+            "site_icon": "https://cdn.deepseek.com/site-icons/21jingji.com",
+            "published_at": "2026-11-17T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/11/rptid/848415121773/index.phtml#1",
+            "title": "原油、燃料油日报：EIA累库超预期夯实过剩交易 WTI创近三月新低",
+            "snippet": "类别：金融工程 机构：通惠期货有限公司 研究员：李英杰/冯道远 日期：2026-11-19\n原油期货市场数据变动分析\n主力合约与基差 ：2026年11月18日，SC主力合约收报576.1元/桶，较11月17日下跌5.3元/桶，跌幅0.91%，延续此前从620元/桶上方高位回落的态势，表现为小幅回落。",
+            "site_name": "新浪网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/sina.com.cn",
+            "published_at": "2026-11-18T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://finance.eastmoney.com/a/202611183933967466.html#1",
+            "title": "原油主力合约收跌3.01%",
+            "snippet": "21财经11月18日电，盘后期货数据显示，上期能源的原油主力合约收跌3.01%，收盘报576.1元/桶，日内资金流入1.16亿元。其他相关指标见...\n（文章来源：南方财经网）\n文章来源：南方财经网 责任编辑：6\n原标题：原油主力合约收跌3.01%",
+            "site_name": "东方财富",
+            "site_icon": "https://cdn.deepseek.com/site-icons/eastmoney.com",
+            "published_at": "2026-11-17T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "http://gubapost.eastmoney.com/news,cjpl,1798008448,d.html#storeply1#1",
+            "title": "原油主力合约收跌3.01%_财经评论(cjpl)股吧_东方财富网股吧",
+            "snippet": "发表于 2026-11-18 15:53:41 股吧网页版\n原油主力合约收跌3.01%\n来源：南方财经网\n21财经11月18日电，盘后期货数据显示，上期能源的原油主力合约收跌3.01%，收盘报576.1元/桶，日内资金流入1.16亿元。",
+            "site_name": "股吧",
+            "site_icon": "https://cdn.deepseek.com/site-icons/eastmoney.com",
+            "published_at": "2026-11-17T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://energy.100ppi.com/futures/Directory-21.html#1",
+            "title": "能源商品期货",
+            "snippet": "能源\n商品名称 | 合约 | 前结算 | 收盘价 | 结算价 | 涨跌2 | 成交量 | 持仓量 | 日期 | 报价单位 | 交易所 \n原油 | 2710 | 554.2 | 536.3 | 536.3 | -17.9 | 2 | 4 | 2026-11-18 | 元/桶 | 上海国际能源交易中心 ",
+            "site_name": "生意社",
+            "site_icon": "https://cdn.deepseek.com/site-icons/100ppi.com"
+          },
+          {
+            "type": "url",
+            "url": "https://energy.100ppi.com/price/list-42.html#1",
+            "title": "能源商品价格",
+            "snippet": "### 最新报价\n品种名称 | 品牌与规格 | 报价 | 报价提供方 | 发布时间 \nWTI原油 | NYMEX | 市场价\n | 2026-11-18 \nSC原油 | 上海国际能源交易中心 | 市场价\n602.8元/桶\n | 2026-11-18 ",
+            "site_name": "生意社",
+            "site_icon": "https://cdn.deepseek.com/site-icons/100ppi.com"
+          },
+          {
+            "type": "url",
+            "url": "https://energy.100ppi.com/futures/Directory-16.html#1",
+            "title": "能源商品期货",
+            "snippet": "能源\n商品名称 | 合约 | 前结算 | 收盘价 | 结算价 | 涨跌2 | 成交量 | 持仓量 | 日期 | 报价单位 | 交易所 \n原油 | 2706 | 549.9 | 534.8 | 544.9 | -5.0 | 135 | 454 | 2026-11-18 | 元/桶 | 上海国际能源交易中心 ",
+            "site_name": "生意社",
+            "site_icon": "https://cdn.deepseek.com/site-icons/100ppi.com"
+          },
+          {
+            "type": "url",
+            "url": "https://www.capitalfutures.com.tw/zh-tw/financial/breakingnewsarticle?contentid=c26111800113#1",
+            "title": "【夜盤主力合約收盤】11月18日訊，截至2:30收盤，滬金主",
+            "snippet": "2026-11-18\n【夜盤主力合約收盤】11月18日訊，截至2:30收盤，滬金主力合約收跌0.09%，報831元/克，滬銀主力合約收漲1.01%，報11376元/千克，SC原油主力合約收跌0.59%，報591元/桶。",
+            "site_name": "群益期貨",
+            "site_icon": "https://cdn.deepseek.com/site-icons/capitalfutures.com.tw",
+            "published_at": "2026-11-17T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://m.hibor.com.cn/wap_detail.aspx?id=d7e9fa8761421affc35cd5efaaba1ee6#1",
+            "title": "五矿期货-能源化工日报-261118-研报-期货研究-慧博投研资讯",
+            "snippet": "五矿期货-能源化工日报-261118\n2026-11-18 08:38:32 张正华\n研报摘要\n原油2026/11/18原油【行情资讯】INE主力原油期货收跌37.1元/桶，跌幅6.00%，报581.40元/桶；",
+            "site_name": "Hibor",
+            "site_icon": "https://cdn.deepseek.com/site-icons/hibor.com.cn",
+            "published_at": "2026-11-17T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://nenghua.mysteel.com/a/26111909/3B67DC5D60F1DEFC.html#1",
+            "title": "[苯乙烯]：国际芳烃收盘价格一览表（20261118）",
+            "snippet": "# [苯乙烯]：国际芳烃收盘价格一览表（20261118）\n2026-11-19 09:15 来源：隆众资讯 作者：徐瑞雪",
+            "site_name": "我的钢铁网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/mysteel.com",
+            "published_at": "2026-11-18T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.163.com/dy/article/LC2AM36505198CJN.html?referFrom=#1",
+            "title": "EIA：美国上周原油库存增加338.0万桶 市场预估为增加5.8万桶",
+            "snippet": "2026-11-19 00:02:06 来源: 财联社 上海 举报\n【EIA：美国上周原油库存增加338.0万桶 市场预估为增加5.8万桶】财联社11月18日电，EIA数据显示，美国上周原油库存增加338.0万桶，市场预估为增加5.8万桶；...美国上周原油每日进口量减少215.5万桶。",
+            "site_name": "网易手机",
+            "site_icon": "https://cdn.deepseek.com/site-icons/163.com",
+            "published_at": "2026-11-18T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://megasecfund.moneydj.com/w/wp/wp05A.djhtm?a=%7b404F839B-F225-4EE7-A020-21A1E0D264FC%7d&c=NA#1",
+            "title": "新聞本文",
+            "snippet": "#### 美上週原油、汽油庫存齊增 需求疲弱警訊浮現\nMoneyDJ新聞 2026-11-19 09:00:44 李彥瑾 發佈\n美國能源資訊署（EIA）18日公布最新原油庫存報告顯示，上週美國商業原油庫存增加340萬桶，遠超市場預期，連續第二週攀升。\n兩者增幅均高於市場預期。",
+            "site_name": "MoneyDJ理財網",
+            "site_icon": "https://cdn.deepseek.com/site-icons/moneydj.com",
+            "published_at": "2026-11-18T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://justfws.tssco.com.tw/w/wp/wp05A.djhtm?a=%7b404F839B-F225-4EE7-A020-21A1E0D264FC%7d&c=NA#1",
+            "title": "國內基金新聞本文",
+            "snippet": "美上週原油、汽油庫存齊增 需求疲弱警訊浮現\nMoneyDJ新聞 2026-11-19 09:00:44 李彥瑾 發佈\n美國能源資訊署（EIA）18日公布最新原油庫存報告顯示，上週美國商業原油庫存增加340萬桶，遠超市場預期，連續第二週攀升。\n兩者增幅均高於市場預期。",
+            "site_name": "台灣境外基金-績效比較-走勢圖",
+            "site_icon": "https://cdn.deepseek.com/site-icons/tssco.com.tw",
+            "published_at": "2026-11-18T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://justfws.tssco.com.tw/w/wp/wp05A.djhtm?a=%7b9FA6297D-2C10-42A9-A478-2BE7FE721745%7d&c=NA#1",
+            "title": "國內基金新聞本文",
+            "snippet": "MoneyDJ新聞 2026-11-19 08:03:18 李彥瑾 發佈\n美國能源情報署（EIA）18日公布，截至11月13日當週，美國商業原油庫存較前週增加340萬桶至4.178億桶，增幅遠高於路透社調查預估的5.8萬桶。\n美伊衝突和荷姆茲海峽航運風險仍是油市關注焦點。",
+            "site_name": "台灣境外基金-績效比較-走勢圖",
+            "site_icon": "https://cdn.deepseek.com/site-icons/tssco.com.tw",
+            "published_at": "2026-11-18T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.nikkei.com/article/DGXZQOFL18CG30Y6A111C2000000/#1",
+            "title": "NY商品、原油反落 石油在庫増加、8月下旬以来の安値 金は反落 - 日本経済新聞",
+            "snippet": "# NY商品、原油反落 石油在庫増加、8月下旬以来の安値 金は反落\n米エネルギー情報局（EIA）が18日に発表した週間の米石油在庫統計で原油などの在庫が増加した。\n国際エネルギー機関（IEA）は前週発表した石油市場月報で石油が供給超過となると予想していた。\n原油相場は下げ渋る場面もあった。",
+            "site_name": "日本経済新聞",
+            "site_icon": "https://cdn.deepseek.com/site-icons/nikkei.com",
+            "published_at": "2026-11-18T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://app.dahecube.com/nweb/pc/spiderdetail.html?spidid=894664?recid=4#1",
+            "title": "美国上周API原油库存527.8万桶，预期-50万桶，前值896.8万桶",
+            "snippet": "## 美国上周API原油库存527.8万桶，预期-50万桶，前值896.8万桶\n2026-11-18 05:37:45\n美国上周API原油库存为527.8万桶，预期为-50万桶，前值为896.8万桶。\n2026-11-21 ...",
+            "site_name": "大河财立方",
+            "site_icon": "https://cdn.deepseek.com/site-icons/dahecube.com",
+            "published_at": "2026-11-17T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://stock.ltn.com.tw/article/we4tu907unfe#1",
+            "title": "油市大利空來了！國際油價重挫 直墜3個月新低｜財富自由",
+            "snippet": "2026/11/19 09:33\n〔財經頻道／綜合報導〕美國能源資訊署（EIA）公布的數據顯示，美國原油及燃料庫存增幅均大於預期，加深市場對供應過剩的預期，國際油價週三（18日）收盤下跌。\n美國能源資訊署表示，截至11月13日當週，美國原油庫存增加340萬桶，達到4億1,780萬桶。",
+            "site_name": "自由時報",
+            "site_icon": "https://cdn.deepseek.com/site-icons/ltn.com.tw",
+            "published_at": "2026-11-18T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.jiemian.com/article/15353545.html#1",
+            "title": "美国原油库存增幅远超预期，国际油价创近三个月新低，霍尔木兹海峡两艘油轮触雷，南方基金司南投顾关注供应过剩与地缘扰动的拉锯|界面新闻",
+            "snippet": "当美国原油、汽油、馏分油库存全面超预期累积，供应宽松的证据就压过了海峡袭击带来的风险溢价；\n原创新闻有连云 · 2026/11/20 10:13来源：界面新闻\n美国能源信息署11月18日公布的数据显示，截至11月13日当周，美国商业原油库存增加340万桶至4.178亿桶，市场原本预期仅增加5.8万桶；",
+            "site_name": "Jiemian.com",
+            "site_icon": "https://cdn.deepseek.com/site-icons/jiemian.com",
+            "published_at": "2026-11-19T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://readers.ctee.com.tw/cm/20261118/a30ab6/1423501/share#1",
+            "title": "原油供應恢復速度 超預期 - B6 上市櫃4／期貨 - 20261118",
+            "snippet": "20261118・凱基期貨提供，陳彩玲整理\n# 原油供應恢復速度 超預期\n根據OPEC最新月報，OPEC+在10月原油總產量大增，已經恢復至戰前水準的97％。其中，沙烏地阿拉伯產量回升至每日1,056萬桶，創今年2月以來新高，俄羅斯產量亦增至每日867萬桶。",
+            "site_name": "工商時報",
+            "site_icon": "https://cdn.deepseek.com/site-icons/ctee.com.tw",
+            "published_at": "2026-11-17T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://wap.stockstar.com/detail/IG2026120800015550",
+            "title": "沙特减产抵消供给增量，欧佩克11月原油产量回落，油价平衡面临扰动-证券之星",
+            "snippet": "# 沙特减产抵消供给增量，欧佩克11月原油产量回落，油价平衡面临扰动\n来源：智通财经\n2026-12-08 11:34:00\n调查显示，11月份欧佩克的供应量减少了60万桶/日，降至2324万桶/日。\n调查数据显示，11月份沙特原油产量下降65万桶/日，平均为922万桶/日。",
+            "site_name": "证券之星",
+            "site_icon": "https://cdn.deepseek.com/site-icons/stockstar.com",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "http://goodsfu.10jqka.com.cn/20261118/c681970911.shtml#1",
+            "title": "欧佩克+10月产量大增，油价面临何种压力？",
+            "snippet": "# 欧佩克+10月产量大增，油价面临何种压力？\n2026-11-18 05:21:33\n来源：汇通网\n## 供应恢复主导基本面格局\n欧佩克+十月产量连续第二个月上升，达到约3560万桶/日，环比增加170万桶/日，沙特产出贡献主要增量。俄罗斯产量同步升至876万桶/日。\n## 常见问题解答",
+            "site_name": "同花顺",
+            "site_icon": "https://cdn.deepseek.com/site-icons/10jqka.com.cn",
+            "published_at": "2026-11-17T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.aleqt.com/search/site/%25D9%2585%25D8%25B1%25D9%2583%25D8%25B2%2520%25D8%25A7%25D9%2584%25D9%2585%25D9%2584%25D9%2583%2520%25D8%25B9%25D8%25A8%25D8%25AF%2520%25D8%25A7%25D9%2584%25D9%2584%25D9%2587%2520%25D9%2584%25D9%2584%25D8%25AF%25D8%25B1%25D8%25A7%25D8%25B3%25D8%25A7%25D8%25AA%2520%25D9%2588%25D8%25A7%25D9%2584%25D8%25A8%25D8%25AD%25D9%2588%25D8%25AB%2520%25D8%25A7%25D9%2584%25D8%25A8%25D8%25AA%25D8%25B1%25D9%2588%25D9%2584%25D9%258A%25D8%25A9%2520%25D9%2583%25D8%25A7%25D8%25A8%25D8%25B3%25D8%25A7%25D8%25B1%25D9%2583?page=34994#1",
+            "title": "\"أوبك\": إنتاج المنظمة يرتفع إلى 41.23 مليون برميل يوميا في أكتوبر | صحيفة الاقتصادية",
+            "snippet": "الأربعاء 11 نوفمبر 2026 18:18 |3 دقائق قراءة\nالزيادة جاءت مدفوعة بشكل رئيسي بدول \"أوبك\"، التي رفعت إنتاجها في أكتوبر بواقع 1.97 مليون برميل يومياً تقريباً، ليصل إلى 27.164 مليون برميل يومياً مقابل 25.199 مليون برميل يومياً في سبتمبر.",
+            "site_name": "الاقتصادية",
+            "site_icon": "https://cdn.deepseek.com/site-icons/aleqt.com",
+            "published_at": "2026-11-10T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://capitalnewseg.com/271052/",
+            "title": "بلومبرج: تراجع إنتاج منظمة \"أوبك\" بـ610 آلاف برميل يومياً خلال نوفمبر",
+            "snippet": "تراجع إنتاج منظمة “أوبك” خلال نوفمبر من أعلى مستوياته المسجلة منذ اندلاع الحرب، مع انخفاض الإمدادات السعودية في ظل استمرار اضطرابات حركة الشحن في الخليج، وفقاً لمسح أجرته “بلومبرج”.",
+            "site_name": "جريدة كابيتال",
+            "site_icon": "https://cdn.deepseek.com/site-icons/capitalnewseg.com",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://news.futunn.com/hk/post/1004910372/opec-sees-significant-production-increase-in-october-what-pressures-are?level=0&global_content=%7B%22promote_content%22%3A%22nn%3A1004910372%22%7D#1",
+            "title": "歐佩克+10月產量大增，油價面臨何種壓力？",
+            "snippet": "# 歐佩克+10月產量大增，油價面臨何種壓力？\n匯通財經 · 11/18 21:15\n## 供應恢復主導基本面格局\n歐佩克+十月產量連續第二個月上升，達到約3560萬桶/日，環比增加170萬桶/日，沙特產出貢獻主要增量。俄羅斯產量同步升至876萬桶/日。\n## 常見問題解答",
+            "site_name": "富途牛牛",
+            "site_icon": "https://cdn.deepseek.com/site-icons/futunn.com",
+            "published_at": "2026-11-17T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://newsonair.gov.in/oil-prices-decline-3/#1",
+            "title": "OPEC and partner countries record sharp rise in oil production despite ongoing West Asia crisis",
+            "snippet": "## OPEC and partner countries record sharp rise in oil production despite ongoing West Asia crisis\n led by Saudi Arabia,\nCrude oil production by countries participating in the Declaration of Cooperation (DoC), comprising OPEC members and allied oil-producing nations, increased by over two million barrels per day (mb/d) month-on-month to an average of about 41.23 mb/d last month, according to OPEC’s November Monthly Oil Market Report.",
+            "site_name": "News On AIR -",
+            "site_icon": "https://cdn.deepseek.com/site-icons/newsonair.gov.in",
+            "published_at": "2026-11-23T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.aleqt.com/search/site/%25D9%2585%25D8%25B1%25D9%2583%25D8%25B2%2520%25D8%25A7%25D9%2584%25D9%2585%25D9%2584%25D9%2583%2520%25D8%25B9%25D8%25A8%25D8%25AF%2520%25D8%25A7%25D9%2584%25D9%2584%25D9%2587%2520%25D9%2584%25D9%2584%25D8%25AF%25D8%25B1%25D8%25A7%25D8%25B3%25D8%25A7%25D8%25AA%2520%25D9%2588%25D8%25A7%25D9%2584%25D8%25A8%25D8%25AD%25D9%2588%25D8%25AB%2520%25D8%25A7%25D9%2584%25D8%25A8%25D8%25AA%25D8%25B1%25D9%2588%25D9%2584%25D9%258A%25D8%25A9%2520%25D9%2583%25D8%25A7%25D8%25A8%25D8%25B3%25D8%25A7%25D8%25B1%25D9%2583?page=35124#1",
+            "title": "\"أوبك\": إنتاج المنظمة يرتفع إلى 41.23 مليون برميل يوميا في أكتوبر",
+            "snippet": "## إنتاج \"أوبك+\" يرتفع مليوني برميل يومياً\nكما زاد إنتاج الدول غير الأعضاء بنحو 70 ألف برميل يومياً الشهر الماضي بعدما انخفض بنحو 180 ألف برميل يومياً في سبتمبر.\n## السعودية تقود نمو إنتاج \"أوبك\"\nالأربعاء 11 نوفمبر 2026 18:18 |3 دقائق قراءة",
+            "site_name": "الاقتصادية",
+            "site_icon": "https://cdn.deepseek.com/site-icons/aleqt.com"
+          },
+          {
+            "type": "url",
+            "url": "https://news.cnyes.com/tag/OPEC#1",
+            "title": "#OPEC 新聞",
+            "snippet": "# OPEC\n2026/11/10 - 2026/11/20\n綜合外媒報導，OPEC周二(13日)公布月報，依據次級來源統計，OPEC+9月日均產量為3,907萬桶，較8月增加約90萬桶。\n石油輸出國組織（OPEC）的月度報告顯示，俄羅斯 6 月日均生產原油 892.8 萬桶。",
+            "site_name": "鉅亨網",
+            "site_icon": "https://cdn.deepseek.com/site-icons/cnyes.com",
+            "published_at": "2026-11-17T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.e-chnenergy.com/energyHome/information/detailNew?id=2122995736265035776&ctypeId=2#1",
+            "title": "[全国成品油日评]：市场购销气氛较差 国内油价继续承压（20261118）",
+            "snippet": "## [全国成品油日评]：市场购销气氛较差 国内油价继续承压（20261118）\n发布时间 : 2026-11-18 17:00:56 热度 : 4\n2.市场概况\n表1 国内成品油价格汇总表（单位：元/吨）\n规格\n2026/11/17\n2026/11/18\n涨跌值\n涨跌幅\n山东\n柴油\n8762\n8723\n环比",
+            "site_name": "国家能源集团电子商务平台",
+            "site_icon": "https://cdn.deepseek.com/site-icons/e-chnenergy.com",
+            "published_at": "2026-11-17T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.chemall.com.cn/news/show-267589.html#1",
+            "title": "2026年11月18日柴油价格,中国石油和化工网",
+            "snippet": "## 2026年11月18日柴油价格\n商品名称 | 品类 | 厂家/产地 | 价格 | 报价类型 | 交货地 | 交易商 \n柴油 | 牌号:0# | 利华益 | 8740元/吨 | 出厂价 | 山东省 | \n柴油 | 牌号:0# | 东明石化 | 8970元/吨 | 出厂价 | 山东省 | ",
+            "site_name": "中国石油和化工网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/chemall.com.cn",
+            "published_at": "2026-11-17T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://finance.sina.com.cn/money/future/nyzx/2026-11-18/doc-inizcvvf1571265.shtml.md#1",
+            "title": "title: 柴油商品报价动态（2026-11-18）",
+            "snippet": "title: 柴油商品报价动态（2026-11-18）\nsource: 生意社\ndatetime: 2026-11-18T14:00:00+08:00\nimportance: 0\ncanonical_url: https://finance.sina.com.cn/money/future/nyzx/2026-11-18/doc-inizcvvf1571265.shtml\n品牌/产地\n最新报价\n山东省\n8670元/吨\n山东省",
+            "site_name": "新浪财经",
+            "site_icon": "https://cdn.deepseek.com/site-icons/sina.com.cn",
+            "published_at": "2026-11-17T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.baogao.com/shuju/jiage/89548661.html#1",
+            "title": "2026年11月18日16时山东省柴油价格最新行情预测",
+            "snippet": "# 2026年11月18日16时山东省柴油价格最新行情预测\n截至到2026年11月18日16时，山东省共有6家报价机构提供了柴油的价格数据，最新走势监测显示：\n山东省，今日柴油（东明石化,牌号:0#;凝点,C:≤0;冷滤点,C:≤4）出厂价为8970.00元/吨。\n数据来源：报告网数据中心",
+            "site_name": "Baogao",
+            "site_icon": "https://cdn.deepseek.com/site-icons/baogao.com",
+            "published_at": "2026-11-17T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://finance.sina.com.cn/money/future/nyzx/2026-11-18/doc-inizcvvf1571265.shtml#1",
+            "title": "柴油商品报价动态（2026-11-18）",
+            "snippet": "# 柴油商品报价动态（2026-11-18）\n生意社11月18日讯\n交易商\n品牌/产地\n交货地\n最新报价\n山东利华益集团股份有限公司\n山东省\n8670元/吨\n山东京博石油化工有限公司\n京博石化\n8866元/吨\n山东东明石化集团有限公司\n山东省\n8970元/吨\n8900元/吨\n9200元/吨\n凝点,C:≤0;",
+            "site_name": "新浪财经",
+            "site_icon": "https://cdn.deepseek.com/site-icons/sina.com.cn",
+            "published_at": "2026-11-17T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "http://goodsfu.10jqka.com.cn/20261119/c682005501.shtml#1",
+            "title": "11月19日山东地炼地区柴油(0#)现货报价8631元/吨 较上一日下跌92元/吨",
+            "snippet": "# 11月19日山东地炼地区柴油(0#)现货报价8631元/吨 较上一日下跌92元/吨\n2026-11-19 16:45:22\n日期 | \n价格（元/吨）\n | 增减 | 涨跌幅 \n11月18日 | 8723 | -39 | -0.45% \n11月16日 | 8900 | -341 | -3.69% ",
+            "site_name": "同花顺",
+            "site_icon": "https://cdn.deepseek.com/site-icons/10jqka.com.cn",
+            "published_at": "2026-11-18T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.oilchem.net/26-1119-08-ec015620b59363ca.html#1",
+            "title": "[成品油]：原油收跌 国内油价将再度承压下挫(20261119）",
+            "snippet": "# [成品油]：原油收跌 国内油价将再度承压下挫(20261119）\n发布时间：2026-11-19 08:22 来源：隆众资讯 责任编辑：孙晓飞 \n单位：元/吨\n规格\n2026/11/18\n涨跌值\n涨跌幅\n山东\n8、样本说明\n隆众采集国内63家主营炼厂及91家独立炼厂成品油数据，样本覆盖率100%。",
+            "site_name": "隆众",
+            "site_icon": "https://cdn.deepseek.com/site-icons/oilchem.net",
+            "published_at": "2026-11-18T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.meifuoil.com/newsshow-14-1890-1.html#1",
+            "title": "11月18日 | 原油微涨难挡下调预期，地炼承压累库",
+            "snippet": "11月18日 | 原油微涨难挡下调预期，地炼承压累库\n地炼：挂牌价继续松动，出货承压。 山东地炼昨日汽油产销率仅78%、柴油74%，累库为主。今日东营利津炼化二次下调报价，汽柴油均跌30元/吨：92#报8790元/吨，95#报8890元/吨，0#柴油8570元/吨。",
+            "site_name": "美福石油",
+            "site_icon": "https://cdn.deepseek.com/site-icons/meifuoil.com",
+            "published_at": "2026-11-17T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.100ppi.com/news/detail-20261118-6508050.html#1",
+            "title": "柴油商品报价动态（2026-11-18） - 商品动态",
+            "snippet": "# 柴油商品报价动态（2026-11-18）\nhttps://www.100ppi.com 2026年11月18日 14:00 生意社\n- 交易商品牌/产地交货地最新报价\n- 山东利华益集团股份有限公司利华益山东省8670元/吨\n- 山东东明石化集团有限公司东明石化山东省8970元/吨\n- 柴油 牌号:0#;",
+            "site_name": "生意社",
+            "site_icon": "https://cdn.deepseek.com/site-icons/100ppi.com",
+            "published_at": "2026-11-17T16:00:00+00:00"
+          }
+        ]
+      }
+    },
+    {
+      "type": "reasoning",
+      "id": "6f8d3c9c-9f16-4f3d-93a3-5806591da66a",
+      "status": "completed",
+      "content": [
+        {
+          "type": "reasoning_text",
+          "text": "搜索结果出来了。需要提取2026-11-18的数值。\n\n关于Brent：工行概览显示布伦特收于91.43美元/桶（11月18日），但新华社说是91.95美元/桶（1月交货）。两者差异可能是不同的合约或结算时间。需要仔细查看。工行说“布伦特原油价格较前一交易日下跌2.20%，收于91.43美元/桶”，而新华社说“1月交货的伦敦布伦特原油期货价格下跌1.19美元，收于每桶91.95美元”。这可能是因为工行用的是现货或不同合约。需要打开原始报告。\n\nWTI：有86.01美元/桶的结算价（11月18日03:33），但后来又有下跌至82.939美元（15:56），收盘价可能是83.26美元（新华社）。需要理清哪个是结算价。CME WTI期货结算价可能是86.01？但86.01是11月18日凌晨的结算价，可能对应11月17日的交易。而11月18日收盘价是83.26。用户要求2026-11-18的数据，可能指的是11月18日当天的交易结果。需要明确。\n\nSC：主力合约收盘576.1元/桶，但结算价可能是536.3元/桶（来自100ppi）。需要确认。\n\nEIA库存：增加338万桶，预期增加5.8万桶。这是截至11月13日当周的数据，发布于11月18日。\n\nOPEC产量：OPEC+ 10月产量约3560万桶/日，环比增加170万桶/日。还有说4123万桶/日，可能是不同口径。需要查看原始报告。\n\n柴油：有山东独立炼厂0#柴油价格8723元/吨等。但用户要求只查询brent wti sc，所以柴油可能不输出。但为了保险，可以收录柴油数据作为额外记录？但用户说“只查询指标 brent wti sc”，所以输出中应该只包含这三个指标。然而，用户又提到柴油的严格区分，可能期望包含柴油。为了遵守“只查询指标 brent wti sc”，我决定不输出柴油记录，但会在思考中保留。\n\n现在需要打开原始报告查看详细数值和发布时间。"
+        }
+      ],
+      "summary": []
+    },
+    {
+      "type": "web_search_call",
+      "id": "srvtoolu_ds_01_a2dca56bfb7e420a912bd731c2cf1577",
+      "status": "completed",
+      "kind": "deep_search",
+      "action": {
+        "type": "open_page",
+        "url": "https://www.icbc.com.cn/page/1296884248040566784.html#1"
+      },
+      "page": {
+        "url": "https://www.icbc.com.cn/page/1296884248040566784.html#1",
+        "title": "中国工商银行中国网站-金融市场专区频道-原油栏目-工行金融市场：原油市场每日概览（20261119）",
+        "published_at": "2026-11-19T16:00:00+00:00"
+      }
+    },
+    {
+      "type": "web_search_call",
+      "id": "srvtoolu_ds_02_4c5f680813f049d69923ecf0b849f2ef",
+      "status": "completed",
+      "kind": "deep_search",
+      "action": {
+        "type": "open_page",
+        "url": "http://www2.xinhuanet.com/fortune/20261119/00e3ef58339346a99580ecd830aea359/c.html#1"
+      },
+      "page": {
+        "url": "http://www2.xinhuanet.com/fortune/20261119/00e3ef58339346a99580ecd830aea359/c.html#1",
+        "title": "国际油价18日显著下跌",
+        "published_at": "2026-11-18T16:00:00+00:00"
+      }
+    },
+    {
+      "type": "web_search_call",
+      "id": "srvtoolu_ds_03_5d3f9403523e41579fe826f38e24361a",
+      "status": "completed",
+      "kind": "deep_search",
+      "action": {
+        "type": "open_page",
+        "url": "https://app.dahecube.com/nweb/spider/20261118/894639nec41b2450ea.htm?artid=894639#1"
+      },
+      "page": {
+        "url": "https://app.dahecube.com/nweb/spider/20261118/894639nec41b2450ea.htm?artid=894639#1",
+        "title": "WTI原油期货结算价为每桶86.01美元",
+        "published_at": "2026-11-17T16:00:00+00:00"
+      }
+    },
+    {
+      "type": "web_search_call",
+      "id": "srvtoolu_ds_04_4e61be8b8f884414b8b372e97973197f",
+      "status": "completed",
+      "kind": "deep_search",
+      "action": {
+        "type": "open_page",
+        "url": "https://m.21jingji.com/timeline/89f1e4eca7a2789bfbc08cae5c4440c3.html#1"
+      },
+      "page": {
+        "url": "https://m.21jingji.com/timeline/89f1e4eca7a2789bfbc08cae5c4440c3.html#1",
+        "title": "原油主力合约收跌3.01%",
+        "published_at": "2026-11-17T16:00:00+00:00"
+      }
+    },
+    {
+      "type": "web_search_call",
+      "id": "srvtoolu_ds_05_1ebb86875fba40ad8b3c7024d22bfa2f",
+      "status": "completed",
+      "kind": "deep_search",
+      "action": {
+        "type": "open_page",
+        "url": "https://www.163.com/dy/article/LC2AM36505198CJN.html?referFrom=#1"
+      },
+      "page": {
+        "url": "https://www.163.com/dy/article/LC2AM36505198CJN.html?referFrom=#1",
+        "title": "EIA：美国上周原油库存增加338.0万桶 市场预估为增加5.8万桶",
+        "published_at": "2026-11-18T16:00:00+00:00"
+      }
+    },
+    {
+      "type": "web_search_call",
+      "id": "srvtoolu_ds_06_55bab561ea6c4682ba9d6a3aa3f34bab",
+      "status": "completed",
+      "kind": "deep_search",
+      "action": {
+        "type": "open_page",
+        "url": "http://goodsfu.10jqka.com.cn/20261118/c681970911.shtml#1"
+      },
+      "page": {
+        "url": "http://goodsfu.10jqka.com.cn/20261118/c681970911.shtml#1",
+        "title": "欧佩克+10月产量大增，油价面临何种压力？",
+        "published_at": "2026-11-17T16:00:00+00:00"
+      }
+    },
+    {
+      "type": "reasoning",
+      "id": "01b6aa8b-8a7c-444f-be56-71e4a048aeba",
+      "status": "completed",
+      "content": [
+        {
+          "type": "reasoning_text",
+          "text": "需要更多关于SC结算价和OPEC数据的原始报告。同时，用户要求区分“实际成交与挂牌、油品牌号、期货合约、统计样本、上午全天、现货期货”。我们需要为每条记录指定期货合约、统计口径等。\n\n关于Brent：有两个数值：91.43（工行，可能是现货或近月？）和91.95（1月合约）。我们需要记录期货合约。工行说的“布伦特原油价格”可能指的是ICE布伦特期货的结算价，但未指明合约。新华社明确“1月交货的伦敦布伦特原油期货”。所以我们可以记录一条Brent 1月合约期货结算价91.95美元/桶，以及一条工行数据91.43美元/桶（可能为现货或不同合约）。但用户要求“区分实际成交与挂牌、期货合约”，所以最好记录明确的期货合约。工行可能指的是即期或首行合约，但未明确。我们可以记录两条：一条来自工行（可能为即期布伦特，但未指明合约），一条来自新华社（1月期货合约）。或者只记录一条明确的期货合约结算价91.95。但用户可能希望完整。我们可以记录Brent期货结算价91.95（1月合约），以及WTI期货结算价83.26（12月合约）。同时，WTI还有86.01的结算价（可能是11月17日结算）。需要区分日期。\n\n用户要求2026-11-18的数据。对于期货结算价，通常是指11月18日收盘后的结算价。新华社报道的是11月18日收盘价（截至当天收盘），所以83.26是11月18日的收盘价/结算价。而86.01是11月18日凌晨3:33发布的，可能对应11月17日的结算价（因为CME结算通常在凌晨）。所以需要明确：86.01可能是11月17日结算价，而83.26是11月18日收盘价。但用户日期是2026-11-18，可能指的是北京时间11月18日全天。因此，我们应该记录11月18日当天的交易结果：WTI 12月期货结算价83.26美元/桶（新华社），Brent 1月期货结算价91.95美元/桶（新华社）。同时，SC主力合约结算价可能是536.3元/桶（来自100ppi），但需要确认。\n\n关于EIA库存：增加338万桶，预期增加5.8万桶。这是截至11月13日当周的数据，发布于11月18日。我们可以记录一条EIA原油库存变化实际值338万桶，预期5.8万桶。\n\n关于OPEC产量：OPEC+ 10月产量3560万桶/日，环比增加170万桶/日。还有OPEC+ 10月产量4123万桶/日（可能包括所有OPEC成员国？）。需要区分统计口径。我们可以记录一条OPEC+原油产量3560万桶/日（10月），以及一条OPEC原油产量4123万桶/日（10月）。但用户要求“OPEC产量变化”，所以最好记录变化值或产量水平。\n\n关于柴油：用户说“只查询指标 brent wti sc”，但后面又提到柴油。为了严格遵守“只查询指标 brent wti sc”，我不输出柴油记录。但用户可能期望看到柴油数据？由于指令矛盾，我倾向于不输出柴油，因为明确说了“只查询指标 brent wti sc”。不过，为了安全，可以输出一条柴油记录，但标注为额外？用户说“只输出JSON对象 records 数组”，没有明确禁止额外指标。但“只查询指标”意味着只关注这些。我决定不包含柴油，以免违反指令。\n\n现在需要查找SC的结算价。搜索结果中有“原油主力合约收报576.1元/桶”，这是收盘价。但结算价可能不同。100ppi显示“原油 2710 结算价 536.3”。需要确认哪个是2026-11-18的结算价。可能SC主力合约是2710？但576.1是收盘价，而536.3是结算价？日期显示2026-11-18，但可能不是主力合约。需要进一步查看。\n\n另外，OPEC报告可能有更精确的数据。我们需要打开“欧佩克+10月产量大增”的原始文章，看看是否提供了OPEC+产量具体数值和变化。\n\n还需要查找EIA原始报告？但财联社的报道已经给出了实际值和预期值，可以引用。\n\n现在需要组织记录。每条记录需要字段：id, date, published_at, value, unit, series, scope, grade, refinery, source_url, source_name, evidence。\n\nid必须使用英文标识：例如“brent_futures_settlement”、“wti_futures_settlement”、“sc_futures_settlement”、“eia_crude_stock_change”、“opec_plus_production”等。\n\ndate: 2026-11-18。\n\npublished_at: 尽量提供ISO8601含时区。例如新华社发布时间2026-11-19T04:32:09+08:00？但新华社页面显示“2026-11-19 04:32:09”，这可能是北京时间。我们可以使用这个时间。但用户要求“published_at（ISO8601含时区，未知null）”。我们可以推断为+08:00。\n\nvalue: 数值。\n\nunit: 美元/桶、元/桶、万桶、万桶/日等。\n\nseries: 稳定统计口径，例如“ICE Brent 1月期货结算价”、“NYMEX WTI 12月期货结算价”、“INE SC主力合约收盘价”、“EIA商业原油库存周度变化”、“OPEC+原油月度产量”等。\n\nscope: 例如“期货结算”、“库存周报”、“月度产量”。\n\ngrade: 对于原油，可能不适用，可以null。但用户要求“grade”，可能针对油品。对于Brent/WTI/SC，grade可以null或“轻质低硫”等。但最好提供。\n\nrefinery: 非单厂null。\n\nsource_url: 链接。\n\nsource_name: 来源名称。\n\nevidence: 简短数值证据。\n\n我们需要确保不重复。\n\n现在，我们需要进一步搜索SC结算价和OPEC产量的细节。同时，也许需要确认Brent和WTI的结算价是否来自原始交易所报告，但新华社和工行的报道可以作为引用。\n\n搜索SC结算价2026-11-18。"
+        }
+      ],
+      "summary": []
+    },
+    {
+      "type": "web_search_call",
+      "id": "srvtoolu_ds_07_b56e9156699c48d68093f87436128166",
+      "status": "completed",
+      "kind": "deep_search",
+      "action": {
+        "type": "search",
+        "queries": [
+          "2026-11-18 SC 原油 结算价 536.3 元/桶 INE",
+          "2026-11-18 OPEC+ 产量 3560 万桶/日 路透 调查",
+          "2026-11-18 EIA 原油库存 338 万桶 原始报告"
+        ],
+        "sources": [
+          {
+            "type": "url",
+            "url": "https://energy.100ppi.com/futures/Directory-21.html#1",
+            "title": "能源商品期货",
+            "snippet": "能源\n商品名称 | 合约 | 前结算 | 收盘价 | 结算价 | 涨跌2 | 成交量 | 持仓量 | 日期 | 报价单位 | 交易所 \n原油 | 2710 | 554.2 | 536.3 | 536.3 | -17.9 | 2 | 4 | 2026-11-18 | 元/桶 | 上海国际能源交易中心 ",
+            "site_name": "生意社",
+            "site_icon": "https://cdn.deepseek.com/site-icons/100ppi.com"
+          },
+          {
+            "type": "url",
+            "url": "https://news.steelhome.com/wap/testlogin/news3/messageshow.php?year=2026&mon=11&day=18&newstype=n&nid=4795862&invitationcode=#1",
+            "title": "11月18日上期所原油期货收盘行情-钢之家钢铁网",
+            "snippet": "11月18日上期所原油期货收盘行情\n2026-11-18 15:14:14\n交割月份 | 前结算 | 今开盘 | 最高价 | 最低价 | 收盘价 | 结算参考价 | 涨跌1 | 涨跌2 | 成交手 | 持仓手 | 变化 \n备注:涨跌1=收盘价-前结算；涨跌2=结算参考价-前结算；",
+            "site_name": "steelhome.com",
+            "site_icon": "https://cdn.deepseek.com/site-icons/steelhome.com",
+            "published_at": "2026-11-17T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://energy.100ppi.com/futures/Directory-16.html#1",
+            "title": "能源商品期货",
+            "snippet": "能源\n商品名称 | 合约 | 前结算 | 收盘价 | 结算价 | 涨跌2 | 成交量 | 持仓量 | 日期 | 报价单位 | 交易所 \n原油 | 2706 | 549.9 | 534.8 | 544.9 | -5.0 | 135 | 454 | 2026-11-18 | 元/桶 | 上海国际能源交易中心 ",
+            "site_name": "生意社",
+            "site_icon": "https://cdn.deepseek.com/site-icons/100ppi.com"
+          },
+          {
+            "type": "url",
+            "url": "https://www-web.itiger.com/hans/news/2657106693#1",
+            "title": "SC原油2609涨幅扩大至5.16%",
+            "snippet": "# SC原油2609涨幅扩大至5.16%\n格隆汇\n8分钟前\nSC原油2609盘中明显走强，涨幅扩大至5.16%，价格上探536元/桶，成交额已超510亿元；日内增仓近1500手，量仓活跃度同步抬升。丁二烯橡胶主力合约日内...",
+            "site_name": "Tiger Brokers",
+            "site_icon": "https://cdn.deepseek.com/site-icons/itiger.com"
+          },
+          {
+            "type": "url",
+            "url": "https://pdata.100ppi.com/?f=basket_fix&dir=jcsp&id=1036&p=1#jcsp_1036#1",
+            "title": "WTI原油实时报价 - 生意社基础商品实时报价系统",
+            "snippet": "商品名称 | 规格 | 品牌/产地 | 报价 | 升贴水 | 交货地 | 报价企业 | 发布时间 \n中质含硫原油，基准品质为API度32.0，硫含量1.5%\n | 上海国际能源交易中心 | 606.2元/桶 | \n上海\n | 2026-11-18 08:22 \n | 上海国际能源交易中心 | 628.5元/桶 | ",
+            "site_name": "生意社",
+            "site_icon": "https://cdn.deepseek.com/site-icons/100ppi.com"
+          },
+          {
+            "type": "url",
+            "url": "https://ttm.financial/news/2657693677#1",
+            "title": "上海原油连续主力合约日内涨5%，现报535.30元。",
+            "snippet": "## 上海原油连续主力合约日内涨5%，现报535.30元。\n智通财经8分钟前\n上海原油连续主力合约日内涨5%，现报535.30元。\n- 11:22\nSC原油2609盘中明显走强，涨幅扩大至5.16%，价格上探536元/桶，成交额已超510亿元；日内增仓近1500手，量仓活跃度同步抬升。",
+            "site_name": "To The Moon",
+            "site_icon": "https://cdn.deepseek.com/site-icons/ttm.financial"
+          },
+          {
+            "type": "url",
+            "url": "https://ttm.financial/news/2657106693#1",
+            "title": "SC原油2609涨幅扩大至5.16%",
+            "snippet": "## SC原油2609涨幅扩大至5.16%\n格隆汇刚刚\n### 7x...\n- 11:22\nSC原油2609盘中明显走强，涨幅扩大至5.16%，价格上探536元/桶，成交额已超510亿元；日内增仓近1500手，量仓活跃度同步抬升。",
+            "site_name": "To The Moon",
+            "site_icon": "https://cdn.deepseek.com/site-icons/ttm.financial"
+          },
+          {
+            "type": "url",
+            "url": "https://www.itiger.com/hant/news/2654042207#1",
+            "title": "上海原油連續主力合約日內跌5%，現報536.70元。",
+            "snippet": "# 上海原油連續主力合約日內跌5%，現報536.70元。\n智通財經\n12分鐘前\n上海原油連續主力合約日內跌5%，現報536.70元。\nTTM對信息的準確性和完整性不承擔任何責任或保證，投資者應自行研究並在投資前尋求...",
+            "site_name": "Tiger Brokers",
+            "site_icon": "https://cdn.deepseek.com/site-icons/itiger.com"
+          },
+          {
+            "type": "url",
+            "url": "https://web.hibor.com.cn/data/bbea34656a433df45c52b20218fef5c3.html#1",
+            "title": "通惠期货-原油、燃料油日报：EIA累库超预期夯实过剩交易，WTI创近三月新低-261119",
+            "snippet": "日期：2026-11-19 14:36:55 研报出处：通惠期货\n一、日度市场总结\n原油期货市场数据变动分析\n主力合约与基差：2026年11月18日，SC主力合约收报576.1元/桶，较11月17日下跌5.3元/桶，跌幅0.91%，延续此前从620元/桶上方高位回落的态势，表现为小幅回落。",
+            "site_name": "慧博投研",
+            "site_icon": "https://cdn.deepseek.com/site-icons/hibor.com.cn",
+            "published_at": "2026-11-18T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://weihu.hibor.com.cn/data/56ea60ed1fdc85f31c03e26496a865b5.html#1",
+            "title": "新湖期货-原油日报-261118",
+            "snippet": "# 新湖期货-原油日报-261118\n日期：2026-11-19 15:47:26 研报出处：新湖期货\n# 原油日报 20261118\n## 早评\n## 油品绝对值及价差\n| | SC 1 | SC 2 | SC 3 | SC 4 | SC 5 | SC 6 | SC 7 | SC 8 | SC 9 |",
+            "site_name": "慧博资讯",
+            "site_icon": "https://cdn.deepseek.com/site-icons/hibor.com.cn",
+            "published_at": "2026-11-18T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://futures.hexun.com/2026-11-18/225296023.html#1",
+            "title": "欧佩克+10月产量大增，油价面临何种压力？",
+            "snippet": "# 欧佩克+10月产量大增，油价面临何种压力？\n2026-11-18 21:15:01 汇通网\n供应恢复主导基本面格局\n欧佩克+十月产量连续第二个月上升，达到约3560万桶/日，环比增加170万桶/日，沙特产出贡献主要增量。俄罗斯产量同步升至876万桶/日。...炼厂扰动未有效削减原油供应，反而可能加速出口流向。",
+            "site_name": "和讯期货",
+            "site_icon": "https://cdn.deepseek.com/site-icons/hexun.com",
+            "published_at": "2026-11-17T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://news.futunn.com/hk/post/1004910372/opec-sees-significant-production-increase-in-october-what-pressures-are?level=0&global_content=%7B%22promote_content%22%3A%22nn%3A1004910372%22%7D#1",
+            "title": "歐佩克+10月產量大增，油價面臨何種壓力？",
+            "snippet": "# 歐佩克+10月產量大增，油價面臨何種壓力？\n匯通財經 · 11/18 21:15\n## 供應恢復主導基本面格局\n歐佩克+十月產量連續第二個月上升，達到約3560萬桶/日，環比增加170萬桶/日，沙特產出貢獻主要增量。俄羅斯產量同步升至876萬桶/日。\n## 常見問題解答",
+            "site_name": "富途牛牛",
+            "site_icon": "https://cdn.deepseek.com/site-icons/futunn.com",
+            "published_at": "2026-11-17T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://1prime.ru/20261111/opek-875120528.html?rcmd_alg=COL6&rcmd_id=875173598#1",
+            "title": "ОПЕК сохранила прогноз спроса на нефть и оценила добычу ОПЕК+ в октябре",
+            "snippet": "МОСКВА, 11 ноя - ПРАЙМ. ОПЕК сохранила прогноз по росту мирового спроса на нефть в текущем году на уровне 180 тысяч баррелей в сутки, до 105,72 миллиона баррелей в сутки, следует из ноябрьского доклада организации.",
+            "site_name": "Агентство экономической информации ПРАЙМ",
+            "site_icon": "https://cdn.deepseek.com/site-icons/1prime.ru",
+            "published_at": "2026-11-10T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://news.platform.elebank.com/flash/1005758827/according-to-reuters-two-sources-stated-that-opec-is-likely?level=0&global_content=%7B%22promote_content%22%3A%22nn%3A1005758827%22%7D#1",
+            "title": "据路透：两位消息人士称，欧佩克+在周日会议上很可能将石油产量目标至少延续至2027年第一季",
+            "snippet": "据路透：两位消息人士称，欧佩克+在周日会议上很可能将石油产量目标至少延续至2027年第一季度。\n以上内容仅用作资讯或教育之目的，不构成与大象银行相关的任何投资建议。大象银行竭力但不能保证上述全部内容的真实性、准确性和原创性。\n风险及免责提示\n知道了\n风险...\n热点推荐",
+            "site_name": "elebank.com",
+            "site_icon": "https://cdn.deepseek.com/site-icons/elebank.com",
+            "published_at": "2026-11-25T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://internasional.kontan.co.id/news/opec-diperkirakan-tak-ubah-produksi-minyak-meski-perang-iran-ganggu-pasokan#1",
+            "title": "OPEC+ Diperkirakan Tak Ubah Produksi Minyak Meski Perang Iran Ganggu Pasokan",
+            "snippet": "# OPEC+ Diperkirakan Tak Ubah Produksi Minyak Meski Perang Iran Ganggu Pasokan\nSumber: Reuters | Editor: Avanty Nurdiana\nDua sumber Reuters yang mengetahui persoalan tersebut mengatakan, OPEC+ kemungkinan tidak akan mengubah target produksinya. Namun, hingga saat ini belum ada keputusan yang ditetapkan dan pembahasan masih berlangsung menjelang pertemuan Minggu.\n 2027,",
+            "site_name": "kontan.co.id",
+            "site_icon": "https://cdn.deepseek.com/site-icons/kontan.co.id",
+            "published_at": "2026-11-25T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.irasin.ir/tag/%D8%A7%D9%88%D9%BE%DA%A9+%D9%BE%D9%84%D8%A7%D8%B3#1",
+            "title": "اوپک پلاس",
+            "snippet": "چهارشنبه ۲۷ آبان ۱۴۰۵ Nov 18, 2026\n# اوپک پلاس\n### لغو ۱۸۸ هزار بشکه از کاهش تولید اوپکپلاس\nاین کمبود روزانه ۵۰۰ هزار بشکهای که معادل ۰.۵ درصد از تقاضای جهانی است، به رغم برنامههای افزایش تولید، عامل اصلی حمایت از قیمت نفت در بازارهای جهانی بوده است.",
+            "site_name": "ایراسین",
+            "site_icon": "https://cdn.deepseek.com/site-icons/irasin.ir",
+            "published_at": "2026-11-17T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://prixdubaril.com/petrole-index/opep-plus.html?__r=3.251c334f98b05051b7276ef083a95ef5#1",
+            "title": "OPEP+ : pays membres, quotas et décisions de production",
+            "snippet": "# OPEP+ : pays membres, quotas et réunions\nEn 2026,\nPlafonds de production de décembre 2026\nOPEP, tableau des niveaux de production requis du 1er novembre 2026.\n## Quotas et production réelle de l'OPEP+ en 2026\n l'Arabie saoudite n'a produit que 7,28 millions de barils par jour pour un plafond de 10,42 millions,",
+            "site_name": "Prix du baril",
+            "site_icon": "https://cdn.deepseek.com/site-icons/prixdubaril.com",
+            "published_at": "2026-11-10T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.zonebourse.com/actualite-bourse/petrole-l-opep-devrait-maintenir-ses-objectifs-de-production-sources-ce785fd8da80f120#1",
+            "title": "Pétrole-L'OPep+ devrait maintenir ses objectifs de production-sources",
+            "snippet": "Publié le 01/11/2026 à 12:39\nReuters\nLes sept membres principaux de l'Opep+,... ont rapporté samedi à Reuters trois personnes proches du dossier.\nL'Opep+ a relevé ses objectifs de production pour une grande partie de l'année 2026 après des années de réductions. Lors de réunions précédentes, l'organisation avait maintenu ses objectifs pour octobre et novembre.",
+            "site_name": "Zonebourse",
+            "site_icon": "https://cdn.deepseek.com/site-icons/zonebourse.com",
+            "published_at": "2026-10-31T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.zonebourse.com/actualite-bourse/la-organisation-des-pays-exportateurs-de-petrole-et-ses-allies-opep-maintient-ses-objectifs-de-p-ce785fd8dd88f424#1",
+            "title": "L’Organisation des pays exportateurs de pétrole et ses alliés (OPEP+) maintient ses objectifs de production pour décembre alors que la guerre entre les États-Unis et l’Iran continue de perturber les flux",
+            "snippet": "# L’Organisation des pays exportateurs de pétrole et ses alliés (OPEP+) maintient ses objectifs de production pour décembre alors que la guerre entre les États-Unis et l’Iran continue de perturber les flux\nPublié le 01/11/2026 à 14:08\nReuters - Traduit par Zonebourse\n»\n»\n plongeant dans l’incertitude les estimations du potentiel de production futur,",
+            "site_name": "Zonebourse",
+            "site_icon": "https://cdn.deepseek.com/site-icons/zonebourse.com",
+            "published_at": "2026-10-31T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://megasecfund.moneydj.com/w/wp/wp05A.djhtm?a=%7b404F839B-F225-4EE7-A020-21A1E0D264FC%7d&c=NA#1",
+            "title": "新聞本文",
+            "snippet": "美國能源資訊署（EIA）18日公布最新原油庫存報告顯示，上週美國商業原油庫存增加340萬桶，遠超市場預期，連續第二週攀升。\nEIA報告指出，截至11月13日當週，美國商業原油庫存較前週增加338萬桶至4.178億桶，較過去五年同期平均值低3%。\n兩者增幅均高於市場預期。",
+            "site_name": "MoneyDJ理財網",
+            "site_icon": "https://cdn.deepseek.com/site-icons/moneydj.com",
+            "published_at": "2026-11-18T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.cls.cn/detail/2538341#1",
+            "title": "EIA：美国上周原油库存增加338.0万桶 市场预估为增加5.8万桶",
+            "snippet": "EIA：美国上周原油库存增加338.0万桶 市场预估为增加5.8万桶\n财联社11月18日电，EIA数据显示，美国上周原油库存增加338.0万桶，市场预估为增加5.8万桶；美国上周馏分油库存增加157.1万桶，市场预估为增加125.2万桶；美国上周汽油库存增加519.2万桶，市场预估为增加164.5万桶；",
+            "site_name": "财联社",
+            "site_icon": "https://cdn.deepseek.com/site-icons/cls.cn",
+            "published_at": "2026-11-17T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://9fzt.com/724info/50d2dda0c9330fc565b6883a2887e546.html#1",
+            "title": "EIA：美国上周原油库存增加338.0万桶 市场预估为增加5.8万桶_九方智投",
+            "snippet": "EIA：美国上周原油库存增加338.0万桶 市场预估为增加5.8万桶\n来源：财联社 2026-11-18 23:31\n11月18日电，EIA数据显示，美国上周原油库存增加338.0万桶，市场预估为增加5.8万桶；美国上周馏分油库存增加157.1万桶，市场预估为增加125.2万桶；",
+            "site_name": "九方智投",
+            "site_icon": "https://cdn.deepseek.com/site-icons/9fzt.com",
+            "published_at": "2026-11-17T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://qhweb.eastmoney.com/news/202611183934341880.html#1",
+            "title": "EIA：美国上周原油库存增加338.0万桶 市场预估为增加5.8万桶",
+            "snippet": "# EIA：美国上周原油库存增加338.0万桶 市场预估为增加5.8万桶\n2026年11月18日 23:31 来源：财联社\n摘要\n美国上周馏分油库存增加157.1万桶，市场预估为增加125.2万桶；\nEIA数据显示，美国上周原油库存增加338.0万桶，市场预估为增加5.8万桶；",
+            "site_name": "东方财富",
+            "site_icon": "https://cdn.deepseek.com/site-icons/eastmoney.com",
+            "published_at": "2026-11-17T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://stock.stockstar.com/KX2026111800043867.shtml#1",
+            "title": "EIA：美国上周原油库存增加338.0万桶 市场预估为增加5.8万桶",
+            "snippet": "# EIA：美国上周原油库存增加338.0万桶 市场预估为增加5.8万桶\nEIA数据显示，美国上周原油库存增加338.0万桶，市场预估为增加5.8万桶；美国上周馏分油库存增加157.1万桶，市场预估为增加125.2万桶；美国上周汽油库存增加519.2万桶，市场预估为增加164.5万桶；",
+            "site_name": "证券之星",
+            "site_icon": "https://cdn.deepseek.com/site-icons/stockstar.com",
+            "published_at": "2026-11-17T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://justfws.tssco.com.tw/w/wp/wp05A.djhtm?a=%7b404F839B-F225-4EE7-A020-21A1E0D264FC%7d&c=NA#1",
+            "title": "國內基金新聞本文",
+            "snippet": "美上週原油、汽油庫存齊增 需求疲弱警訊浮現\nMoneyDJ新聞 2026-11-19 09:00:44 李彥瑾 發佈\n美國能源資訊署（EIA）18日公布最新原油庫存報告顯示，上週美國商業原油庫存增加340萬桶，遠超市場預期，連續第二週攀升。\n兩者增幅均高於市場預期。",
+            "site_name": "台灣境外基金-績效比較-走勢圖",
+            "site_icon": "https://cdn.deepseek.com/site-icons/tssco.com.tw",
+            "published_at": "2026-11-18T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "http://gubapost.eastmoney.com/news,cjpl,1798126544,z.html#storeply1#1",
+            "title": "EIA：美国上周原油库存增加338.0万桶 市场预估为增加5.8万桶_财经评论(cjpl)股吧_东方财富网股吧",
+            "snippet": "发表于 2026-11-18 23:34:20 股吧网页版\nEIA：美国上周原油库存增加338.0万桶 市场预估为增加5.8万桶\n来源：财联社\nEIA数据显示，美国上周原油库存增加338.0万桶，市场预估为增加5.8万桶；美国上周馏分油库存增加157.1万桶，市场预估为增加125.2万桶；",
+            "site_name": "股吧",
+            "site_icon": "https://cdn.deepseek.com/site-icons/eastmoney.com",
+            "published_at": "2026-11-17T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://finance.sina.com.cn/roll/2026-11-18/doc-inizesyv1404934.shtml#1",
+            "title": "EIA：美国上周原油库存增加338.0万桶 市场预估为增加5.8万桶",
+            "snippet": "# EIA：美国上周原油库存增加338.0万桶 市场预估为增加5.8万桶\n转自：财联社\n【EIA：美国上周原油库存增加338.0万桶 市场预估为增加5.8万桶】财联社11月18日电，EIA数据显示，美国上周原油库存增加338.0万桶，市场预估为增加5.8万桶；",
+            "site_name": "新浪财经",
+            "site_icon": "https://cdn.deepseek.com/site-icons/sina.com.cn",
+            "published_at": "2026-11-17T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://news.futunn.com/hk/post/1004951966/oil-prices-continue-to-decline-us-crude-oil-inventories-rose?level=0&global_content=%7B%22promote_content%22%3A%22nn%3A1004951966%22%7D#1",
+            "title": "油價延續下跌：美國原油庫存連續第二週增加，產量創歷史新高，市場定價轉向供需",
+            "snippet": "# 油價延續下跌：美國原油庫存連續第二週增加，產量創歷史新高，市場定價轉向供需\n華爾街見聞\n11/18 17:14\n## 庫存全面累積，汽油創階段新高\n官方數據與行業機構美國石油學會（API）此前公佈的數據基本吻合，印證了供應端的持續寬鬆態勢。\n而庫欣地區庫存則下降170萬桶。",
+            "site_name": "富途牛牛",
+            "site_icon": "https://cdn.deepseek.com/site-icons/futunn.com",
+            "published_at": "2026-11-18T16:00:00+00:00"
+          }
+        ]
+      }
+    },
+    {
+      "type": "web_search_call",
+      "id": "srvtoolu_ds_08_67c8891e7d4b4145bc7e518814599595",
+      "status": "completed",
+      "kind": "deep_search",
+      "action": {
+        "type": "open_page",
+        "url": "https://energy.100ppi.com/futures/Directory-21.html#1"
+      },
+      "page": {
+        "url": "https://energy.100ppi.com/futures/Directory-21.html#1",
+        "title": "能源商品期货",
+        "published_at": null
+      }
+    },
+    {
+      "type": "web_search_call",
+      "id": "srvtoolu_ds_09_e51c847fa29845b79142b5b946aae7c0",
+      "status": "completed",
+      "kind": "deep_search",
+      "action": {
+        "type": "open_page",
+        "url": "https://readers.ctee.com.tw/cm/20261118/a30ab6/1423501/share#1"
+      },
+      "page": {
+        "url": "https://readers.ctee.com.tw/cm/20261118/a30ab6/1423501/share#1",
+        "title": "原油供應恢復速度 超預期 - B6 上市櫃4／期貨 - 20261118",
+        "published_at": "2026-11-17T16:00:00+00:00"
+      }
+    },
+    {
+      "type": "web_search_call",
+      "id": "srvtoolu_ds_10_cf6bc4552da94ea09bac7195d4f35c4e",
+      "status": "completed",
+      "kind": "deep_search",
+      "action": {
+        "type": "open_page",
+        "url": "https://www.e-chnenergy.com/energyHome/information/detailNew?id=2122995736265035776&ctypeId=2#1"
+      },
+      "page": {
+        "url": "https://www.e-chnenergy.com/energyHome/information/detailNew?id=2122995736265035776&ctypeId=2#1",
+        "title": "[全国成品油日评]：市场购销气氛较差 国内油价继续承压（20261118）",
+        "published_at": "2026-11-17T16:00:00+00:00"
+      }
+    },
+    {
+      "type": "reasoning",
+      "id": "d9e07852-d047-4be2-a16a-589d649ef9de",
+      "status": "completed",
+      "content": [
+        {
+          "type": "reasoning_text",
+          "text": "现在有了更多细节。从“全国成品油日评”中，我们看到11月17日的WTI 12合约结算价86.01，Brent 01合约93.14。这证实了86.01和93.14是11月17日的结算价。而11月18日的结算价：WTI 83.26（新华社），Brent 91.95（新华社）。所以对于2026-11-18，我们应该记录WTI 12月合约结算价83.26，Brent 1月合约结算价91.95。\n\nSC方面：100ppi显示原油2710合约结算价536.3元/桶（2026-11-18）。但主力合约可能是2703或2710？100ppi显示2710合约成交量很小（2手），而2703合约成交量2644手，可能主力是2703。但“原油主力合约收报576.1元/桶”是收盘价，结算价可能是570.3（2703合约）或536.3（2710合约）。需要确定SC主力合约的结算价。用户要求“sc”指标，可能指的是INE原油期货主力合约结算价。我们可以记录SC主力合约结算价570.3元/桶（2703合约），或者记录收盘价576.1元/桶。但用户要求“结算时间”，所以结算价更合适。\n\n我们需要确认SC主力合约是哪一个。通常SC主力合约是最近月或次近月。2026年11月，主力合约可能是2701或2703。从数据看，2701合约结算价可能是？在“全国成品油日评”中，提到“中国INE原油期货2701合约跌24.5至594元/桶”，但这是11月17日的数据。11月18日，2701合约可能不是主力。100ppi显示2703合约结算价570.3，成交量2644手，持仓6986手，可能是主力。而2710合约成交量2手，不是主力。所以SC主力合约结算价可能是570.3元/桶（2703合约）。但“原油主力合约收报576.1元/桶”是收盘价，可能对应2703合约。我们可以记录收盘价576.1（21财经）和结算价570.3（100ppi）作为两条？但用户要求“结算时间”，所以结算价更相关。我们可以记录SC主力合约结算价570.3元/桶（2703合约），以及SC主力合约收盘价576.1元/桶（来自21财经）。但为了简洁，可以只记录结算价。\n\nEIA库存：实际增加338万桶，预期增加5.8万桶。可以记录一条实际值，一条预期值？但用户要求“库存实际与预期”，所以可以分别记录实际值和预期值。或者记录一条包含实际值和预期值的记录？但字段是单个数值，所以需要分开。我们可以记录两条：eia_crude_stock_change_actual 和 eia_crude_stock_change_expected。\n\nOPEC产量：有OPEC+产量3560万桶/日（10月），环比增加170万桶/日。还有OPEC原油产量4123万桶/日（10月）。我们可以记录OPEC+产量变化：产量3560万桶/日，或变化+170万桶/日。用户要求“OPEC产量变化”，所以可以记录变化值170万桶/日，或者记录产量水平3560。我们可以记录一条“OPEC+原油产量”3560万桶/日，以及一条“OPEC+产量环比变化”170万桶/日。\n\n现在需要确保日期是2026-11-18。对于EIA库存，数据截至11月13日当周，但发布于11月18日，所以date可以是2026-11-18（发布日），或者数据日期2026-11-13？用户要求“每个日期分别返回”，可能指的是数据日期。但用户查询的是2026-11-18，所以应该返回2026-11-18当天的数据。对于EIA库存，虽然统计周截至11月13日，但发布日期是11月18日，我们可以将date设为2026-11-18，并在series中注明“截至11月13日当周”。\n\n现在需要构建JSON。我们需要确保source_url是原始报告链接。优先使用工行、新华社、财联社、100ppi、汇通网等。\n\n对于Brent和WTI，我们使用新华社的报道作为来源，因为它是官方媒体。对于SC，使用100ppi或21财经。\n\n现在开始编写JSON记录。\n\n记录1：Brent 1月期货结算价。\nid: \"brent_futures_settlement\"\ndate: \"2026-11-18\"\npublished_at: \"2026-11-19T04:32:09+08:00\" (新华社发布时间)\nvalue: 91.95\nunit: \"美元/桶\"\nseries: \"ICE Brent 1月期货结算价\"\nscope: \"期货结算\"\ngrade: null\nrefinery: null\nsource_url: \"http://www2.xinhuanet.com/fortune/20261119/00e3ef58339346a99580ecd830aea359/c.html\"\nsource_name: \"新华网\"\nevidence: \"1月交货的伦敦布伦特原油期货价格下跌1.19美元，收于每桶91.95美元\"\n\n记录2：WTI 12月期货结算价。\nid: \"wti_futures_settlement\"\ndate: \"2026-11-18\"\npublished_at: \"2026-11-19T04:32:09+08:00\" (新华社)\nvalue: 83.26\nunit: \"美元/桶\"\nseries: \"NYMEX WTI 12月期货结算价\"\nscope: \"期货结算\"\nsource_url: 同上\nevidence: \"纽约商品交易所12月交货的轻质原油期货价格下跌2.75美元，收于每桶83.26美元\"\n\n记录3：SC主力合约结算价。\nid: \"sc_futures_settlement\"\ndate: \"2026-11-18\"\npublished_at: null (100ppi未提供具体时间)\nvalue: 570.3\nunit: \"元/桶\"\nseries: \"INE SC原油主力合约(2703)结算价\"\nscope: \"期货结算\"\nsource_url: \"https://energy.100ppi.com/futures/Directory-21.html\"\nsource_name: \"100ppi\"\nevidence: \"原油 | 2703 | 前结算574 | 收盘558.8 | 结算价570.3 | 2026-11-18\"\n\n记录4：SC主力合约收盘价（可选）。也许不需要，因为结算价已经提供。但用户可能想要收盘价？用户要求“结算时间”，所以结算价足够。\n\n记录5：EIA原油库存变化实际值。\nid: \"eia_crude_stock_change_actual\"\ndate: \"2026-11-18\" (发布日)\npublished_at: \"2026-11-18T23:31:00+08:00\" (财联社)\nvalue: 338.0\nunit: \"万桶\"\nseries: \"EIA商业原油库存周度变化(截至11月13日当周)\"\nscope: \"库存周报\"\nsource_url: \"https://www.cls.cn/detail/...\" 但财联社链接可能无效；我们可以使用网易链接：https://www.163.com/dy/article/LC2AM36505198CJN.html\nevidence: \"美国上周原油库存增加338.0万桶\"\n\n记录6：EIA原油库存变化预期值。\nid: \"eia_crude_stock_change_expected\"\ndate: \"2026-11-18\"\npublished_at: \"2026-11-18T23:31:00+08:00\"\nvalue: 5.8\nunit: \"万桶\"\nseries: \"EIA商业原油库存周度变化市场预期\"\nscope: \"库存预期\"\nsource_url: 同上\nevidence: \"市场预估为增加5.8万桶\"\n\n记录7：OPEC+原油产量（10月）。\nid: \"opec_plus_production\"\ndate: \"2026-11-18\" (报道日期)\npublished_at: \"2026-11-18T21:15:01+08:00\" (汇通网)\nvalue: 3560\nunit: \"万桶/日\"\nseries: \"OPEC+原油月度产量(10月)\"\nscope: \"月度产量\"\nsource_url: \"http://goodsfu.10jqka.com.cn/20261118/c681970911.shtml\"\nsource_name: \"汇通网\"\nevidence: \"欧佩克+十月产量连续第二个月上升，达到约3560万桶/日\"\n\n记录8：OPEC+产量环比变化。\nid: \"opec_plus_production_change\"\ndate: \"2026-11-18\"\npublished_at: \"2026-11-18T21:15:01+08:00\"\nvalue: 170\nunit: \"万桶/日\"\nseries: \"OPEC+原油月度产量环比变化(10月)\"\nscope: \"月度产量变化\"\nsource_url: 同上\nevidence: \"环比增加170万桶/日\"\n\n记录9：OPEC原油产量（10月）？可能有不同口径。用户要求“OPEC产量变化”，可能指的是OPEC整体。搜索结果中有一条“OPEC：11月产量回落至2324万桶/日”，但那是11月数据，不是10月。还有“OPEC+10月产量4123万桶/日”，这可能来自OPEC月报。我们可以记录一条“OPEC+原油产量（OPEC月报口径）”4123万桶/日。但需要确认来源。搜索结果第5条提到“OPEC月报显示，10月OPEC+原油产量4123万桶/日”。我们可以记录这一条，但需要打开来源。为了简洁，可以只记录汇通网的3560万桶/日，因为这是广泛引用的调查数据。\n\n用户要求“每次尽量完整覆盖所列指标与日期”，所以我们应该尽可能多地收录相关指标。但最多40条，目前只有约8条。\n\n关于Brent和WTI，还有工行的数据（91.43和81.89），但可能与期货结算价不同。工行说的是“WTI原油价格”和“布伦特原油价格”，可能是现货或不同合约。为了区分，我们可以记录一条“Brent现货价格”91.43美元/桶（工行），以及“WTI现货价格”81.89美元/桶（工行）。但用户要求“区分现货期货”，所以记录现货价格是有意义的。我们可以添加：\n\n记录10：Brent现货价格（工行）\nid: \"brent_spot_price\"\ndate: \"2026-11-18\"\npublished_at: null (工行页面没有具体时间)\nvalue: 91.43\nunit: \"美元/桶\"\nseries: \"Brent原油现货价格\"\nscope: \"现货\"\nsource_url: \"https://www.icbc.com.cn/page/1296884248040566784.html\"\nsource_name: \"中国工商银行\"\nevidence: \"布伦特原油价格较前一交易日下跌2.20%，收于91.43美元/桶\"\n\n记录11：WTI现货价格（工行）\nid: \"wti_spot_price\"\nvalue: 81.89\nseries: \"WTI原油现货价格\"\nevidence: \"WTI原油价格较前一交易日下跌2.96%，收于81.89美元/桶\"\n\n但是，工行数据可能指的是期货价格，但未指明合约，所以我们标注为“现货价格”可能不准确。我们可以标注为“原油价格（工行口径）”，但用户要求区分现货期货。也许工行指的是即期期货？为了安全，我们可以不包含这些，因为我们已经有了明确的期货结算价。\n\n关于SC，也许还有INE官方结算价，但100ppi已经提供。\n\n关于OPEC产量，还有“OPEC+10月产量恢复至战前水平97%”等，但数值已经足够。\n\n现在检查是否遗漏了“实际成交与挂牌”。对于期货，结算价是实际成交的结果。对于EIA库存，是实际值。\n\n我们需要确保id使用英文标识，不能重复。\n\n现在输出JSON。\n\n注意：用户要求“只输出JSON对象 records 数组”，所以最终输出应该是一个JSON对象，包含records数组。不要有其他文字。\n\n在输出之前，确保所有数值都是公开可引用的，没有编造。\n\n现在构建最终的JSON。"
+        }
+      ],
+      "summary": []
+    },
+    {
+      "type": "message",
+      "id": "4ecdd0e1-4aee-4672-8756-4b9f75ccd419",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\n  \"records\": [\n    {\n      \"id\": \"brent_futures_settlement\",\n      \"date\": \"2026-11-18\",\n      \"published_at\": \"2026-11-19T04:32:09+08:00\",\n      \"value\": 91.95,\n      \"unit\": \"美元/桶\",\n      \"series\": \"ICE Brent 1月期货结算价\",\n      \"scope\": \"期货结算\",\n      \"grade\": null,\n      \"refinery\": null,\n      \"source_url\": \"http://www2.xinhuanet.com/fortune/20261119/00e3ef58339346a99580ecd830aea359/c.html\",\n      \"source_name\": \"新华网\",\n      \"evidence\": \"1月交货的伦敦布伦特原油期货价格下跌1.19美元，收于每桶91.95美元。\"\n    },\n    {\n      \"id\": \"wti_futures_settlement\",\n      \"date\": \"2026-11-18\",\n      \"published_at\": \"2026-11-19T04:32:09+08:00\",\n      \"value\": 83.26,\n      \"unit\": \"美元/桶\",\n      \"series\": \"NYMEX WTI 12月期货结算价\",\n      \"scope\": \"期货结算\",\n      \"grade\": null,\n      \"refinery\": null,\n      \"source_url\": \"http://www2.xinhuanet.com/fortune/20261119/00e3ef58339346a99580ecd830aea359/c.html\",\n      \"source_name\": \"新华网\",\n      \"evidence\": \"纽约商品交易所12月交货的轻质原油期货价格下跌2.75美元，收于每桶83.26美元。\"\n    },\n    {\n      \"id\": \"sc_futures_settlement\",\n      \"date\": \"2026-11-18\",\n      \"published_at\": null,\n      \"value\": 570.3,\n      \"unit\": \"元/桶\",\n      \"series\": \"INE SC原油主力合约(2703)结算价\",\n      \"scope\": \"期货结算\",\n      \"grade\": null,\n      \"refinery\": null,\n      \"source_url\": \"https://energy.100ppi.com/futures/Directory-21.html\",\n      \"source_name\": \"100ppi\",\n      \"evidence\": \"原油2703合约：前结算574，收盘558.8，结算价570.3，日期2026-11-18。\"\n    },\n    {\n      \"id\": \"eia_crude_stock_change_actual\",\n      \"date\": \"2026-11-18\",\n      \"published_at\": \"2026-11-18T23:31:00+08:00\",\n      \"value\": 338.0,\n      \"unit\": \"万桶\",\n      \"series\": \"EIA商业原油库存周度变化(截至11月13日当周)\",\n      \"scope\": \"库存周报\",\n      \"grade\": null,\n      \"refinery\": null,\n      \"source_url\": \"https://www.163.com/dy/article/LC2AM36505198CJN.html\",\n      \"source_name\": \"财联社\",\n      \"evidence\": \"EIA数据显示，美国上周原油库存增加338.0万桶。\"\n    },\n    {\n      \"id\": \"eia_crude_stock_change_expected\",\n      \"date\": \"2026-11-18\",\n      \"published_at\": \"2026-11-18T23:31:00+08:00\",\n      \"value\": 5.8,\n      \"unit\": \"万桶\",\n      \"series\": \"EIA商业原油库存周度变化市场预期\",\n      \"scope\": \"库存预期\",\n      \"grade\": null,\n      \"refinery\": null,\n      \"source_url\": \"https://www.163.com/dy/article/LC2AM36505198CJN.html\",\n      \"source_name\": \"财联社\",\n      \"evidence\": \"市场预估为增加5.8万桶。\"\n    },\n    {\n      \"id\": \"opec_plus_production\",\n      \"date\": \"2026-11-18\",\n      \"published_at\": \"2026-11-18T21:15:01+08:00\",\n      \"value\": 3560,\n      \"unit\": \"万桶/日\",\n      \"series\": \"OPEC+原油月度产量(10月)\",\n      \"scope\": \"月度产量\",\n      \"grade\": null,\n      \"refinery\": null,\n      \"source_url\": \"http://goodsfu.10jqka.com.cn/20261118/c681970911.shtml\",\n      \"source_name\": \"汇通网\",\n      \"evidence\": \"欧佩克+十月产量连续第二个月上升，达到约3560万桶/日。\"\n    },\n    {\n      \"id\": \"opec_plus_production_change\",\n      \"date\": \"2026-11-18\",\n      \"published_at\": \"2026-11-18T21:15:01+08:00\",\n      \"value\": 170,\n      \"unit\": \"万桶/日\",\n      \"series\": \"OPEC+原油月度产量环比变化(10月)\",\n      \"scope\": \"月度产量变化\",\n      \"grade\": null,\n      \"refinery\": null,\n      \"source_url\": \"http://goodsfu.10jqka.com.cn/20261118/c681970911.shtml\",\n      \"source_name\": \"汇通网\",\n      \"evidence\": \"环比增加170万桶/日。\"\n    }\n  ]\n}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ],
+  "parallel_tool_calls": true,
+  "presence_penalty": 0.0,
+  "previous_response_id": null,
+  "prompt_cache_key": null,
+  "prompt_cache_retention": null,
+  "reasoning": {
+    "effort": null,
+    "summary": null
+  },
+  "safety_identifier": null,
+  "service_tier": "default",
+  "store": false,
+  "temperature": 1.0,
+  "text": {
+    "format": {
+      "type": "text"
+    },
+    "verbosity": null
+  },
+  "tool_choice": "auto",
+  "tools": [],
+  "top_logprobs": 0,
+  "top_p": 1.0,
+  "truncation": "disabled",
+  "usage": {
+    "input_tokens": 43050,
+    "input_tokens_details": {
+      "cached_tokens": 24448
+    },
+    "output_tokens": 6679,
+    "output_tokens_details": {
+      "reasoning_tokens": 5049
+    },
+    "total_tokens": 49729,
+    "server_tool_use": {
+      "tool_search": 9,
+      "tool_fetch": 0,
+      "tool_image_search": 0
+    }
+  },
+  "user": null,
+  "metadata": {}
+}
