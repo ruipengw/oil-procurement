@@ -1,0 +1,1599 @@
+{
+  "id": "6a52184f-66c6-4724-9151-b056cf693483",
+  "object": "response",
+  "created_at": 1796891332,
+  "status": "completed",
+  "background": false,
+  "completed_at": 1796891360,
+  "content_filters": null,
+  "error": null,
+  "frequency_penalty": 0.0,
+  "incomplete_details": null,
+  "instructions": null,
+  "max_output_tokens": 16000,
+  "max_tool_calls": null,
+  "model": "deepseek-flash",
+  "moderation": null,
+  "output": [
+    {
+      "type": "reasoning",
+      "id": "9ae25636-c734-4fbe-b80a-27f21b15acd6",
+      "status": "completed",
+      "content": [
+        {
+          "type": "reasoning_text",
+          "text": "用户要求搜索2026年11月10日至12月9日的历史数据，指标是“restart_capacity”，涉及山东独立炼厂。我需要优先使用隆众和金联创的原始报告。用户要求只返回JSON对象，每个日期分别返回，缺失省略。最多40条，不重复。我需要严格区分0#和-10#柴油，但不能用全国均价代替山东独立炼厂。id必须用“restart_capacity”。每条记录需要包含id、date、published_at、value、unit、series、scope、grade、refinery、source_url、source_name、evidence等字段。我需要搜索“隆众 山东独立炼厂 开工 重启 产能 2026年11月 12月”和“金联创 山东独立炼厂 开工 重启 产能 2026年11月 12月”等关键词。为了全面覆盖，我将同时进行多项搜索。"
+        }
+      ],
+      "summary": []
+    },
+    {
+      "type": "web_search_call",
+      "id": "srvtoolu_ds_00_3caa0473a72f4a528e3718a2d087ef32",
+      "status": "completed",
+      "kind": "deep_search",
+      "action": {
+        "type": "search",
+        "queries": [
+          "隆众 山东独立炼厂 重启 产能 restart_capacity 2026年11月",
+          "金联创 山东独立炼厂 重启 产能 restart_capacity 2026年11月",
+          "山东独立炼厂 开工 重启 产能 2026年12月 隆众",
+          "山东独立炼厂 检修复产 重启 产能 2026年11月 金联创"
+        ],
+        "sources": [
+          {
+            "type": "url",
+            "url": "https://nenghua.mysteel.com/a/26121012/36F8BD8D137E3582.html",
+            "title": "[产能利用率]：国内PX装置周度产能利用率（20261204-1210）",
+            "snippet": "# [产能利用率]：国内PX装置周度产能利用率（20261204-1210）\n2026-12-10 12:00 来源：隆众资讯 作者：张雪松",
+            "site_name": "我的钢铁网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/mysteel.com",
+            "published_at": "2026-12-09T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.mysteel.com/oilchem/a/26111919/749DD86937D32A94.html#1",
+            "title": "[产能利用率]：山东地炼催化裂化装置开工率（261113-1119）",
+            "snippet": "# [产能利用率]：山东地炼催化裂化装置开工率（261113-1119）\n本周山东地区有炼厂检修催化装置复产，地区内催化装置产能利用率继续上涨。图1 山东地区催化装置产能利用率走势图数据来源：隆众资讯样本说明：采集山东地区25家独立炼厂全样本数据，覆盖率为95%。名词解释：指山东地区企业催化装置产能的利用…",
+            "site_name": "Mysteel",
+            "site_icon": "https://cdn.deepseek.com/site-icons/mysteel.com",
+            "published_at": "2026-11-18T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://qhweb.eastmoney.com/news/202611163931577484.html#1",
+            "title": "能化 | 短期看甲醇跟随能化氛围止跌企稳 后期需进一步看供需再平衡情况",
+            "snippet": "2026年11月16日 09:03 来源：一德期货\n摘要\n中煤榆林二期一体化投产，后期国内开工仍有回升空间，海外装置开工稳定，11月进口小幅增加，联泓格润重启，青海盐湖检修，多数外采型烯烃装置仍停车，传统开工多有下降，本周隆众沿海累库，内地去库；",
+            "site_name": "东方财富",
+            "site_icon": "https://cdn.deepseek.com/site-icons/eastmoney.com",
+            "published_at": "2026-11-15T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.163.com/dy/article/LB05GHPB0519D3CQ.html#1",
+            "title": "进口重质高硫原油增长 山东地炼石油焦品质结构调整",
+            "snippet": "2026-11-05 17:37:36 来源: 隆众石化网 山东 举报\n三 11月山东地炼进口原料及石油焦供应结构变化展望\n原料方面：近期山东地炼进口原油供应整体稳定，多数炼厂现有库存可维持生产至11月底。\n数据来源：隆众资讯\n表2 国内炼厂延迟焦化装置11月份检修计划（单位：万吨/年）",
+            "site_name": "网易手机",
+            "site_icon": "https://cdn.deepseek.com/site-icons/163.com",
+            "published_at": "2026-11-04T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://reportify.cn/reports/1309314280054722560#1#12#1",
+            "title": "国泰君安期货·能源化工C3产业链周度报告",
+            "snippet": "# 国泰君安期货·能源化工C3产业链周度报告  \n国泰君安期货研究所  陈鑫超  赵书岑（联系人）  日期：2026年10月18日  \n## 本周丙烯观点：下游负反馈进行时，关注供应装置恢复  ",
+            "site_name": "Reportify",
+            "site_icon": "https://cdn.deepseek.com/site-icons/reportify.cn"
+          },
+          {
+            "type": "url",
+            "url": "https://news.chemnet.com/news-11377.html#1",
+            "title": "Yulong Petrochemical's 200,000-ton LDPE produces qualified film-grade materials",
+            "snippet": "This LDPE unit is the implementation carrier of Shandong's refinery reduction and replacement\nShandong replaced 26.96 million tons/year of independent refinery capacity with a replacement ratio of 1:1.25 to 1:1.3, in exchange for the implementation of Yulong Island's first-phase 20 million tons/year refinery, 3 million tons of ethylene, and 3 million tons of PX projects.",
+            "site_name": "ChemNet",
+            "site_icon": "https://cdn.deepseek.com/site-icons/chemnet.com",
+            "published_at": "2026-11-02T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.163.com/dy/article/LCEEVM2U05568W0A.html#1",
+            "title": "成品油 | 伊拉克原油进口放量 对成品油市场的影响",
+            "snippet": "2026-11-23 17:08:09 来源: 新浪财经 河北 举报\n预计未来地炼开工率小幅提升 产出结构延续分化\n图3 山东地炼常减压产能利用率走势图\n结合检修情况来看，前期山东地炼检修已基本收尾，后期装置逐步复产，预计未来三个月山东地炼开工率维持在54%-56%区间，原油加工量有提升空间，但难以突破年内高点。",
+            "site_name": "网易手机",
+            "site_icon": "https://cdn.deepseek.com/site-icons/163.com",
+            "published_at": "2026-11-22T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://reportify.cn/reports/1296547133041807360#5#7#5",
+            "title": "日期 总产能-检修损失量 (吨/天) 环比变动 纯苯装置变动原因备注 2026-9-6 75647 90</td...",
+            "snippet": " 日期 | 总产能-检修损失量 (吨/天) | 环比变动 | 纯苯装置变动原因备注 |\n纯苯供应解析一苯加氢装置检修动态  \n| 企业名称 | 产能 | 装置动态 |\n| 山东汇能新材料科技股份有限公司 | 25 | 9月9日起停一釜，开车时间未定。 |\n数据来源：隆众资讯，中泰期货整理",
+            "site_name": "Reportify",
+            "site_icon": "https://cdn.deepseek.com/site-icons/reportify.cn"
+          },
+          {
+            "type": "url",
+            "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/11/rptid/850051688850/index.phtml",
+            "title": "短期供需结构好转支撑裂解偏强 本月存在供应增加压力",
+            "snippet": "# 短期供需结构好转支撑裂解偏强 本月存在供应增加压力\n类别：金融工程 机构：迈科期货股份有限公司 研究员：董婕 日期：2026-12-08\n核心观点\n隆众12月份地方炼厂排产92.8万吨，环比增加12.6%，总排产170.8万吨，环比上月增加4.3万吨，增幅2.6%，沥青供应有增加预期。",
+            "site_name": "新浪网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/sina.com.cn",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.hydrocarbonprocessing.com/news/2026/10/petrochina-to-restart-part-of-shuttered-dalian-refinery-in-november/?_gl=1*xe8710*_up*MQ..*_ga*NzUxODczODk0LjE3OTIxNDIxNTQ.*_ga_VDBSQ7PNMQ*czE3OTIyNzAyMDMkbzIkZzEkdDE3OTIyNzA3MTMkajYwJGwwJGgw#1",
+            "title": "PetroChina to restart part of shuttered Dalian refinery in November",
+            "snippet": "# PetroChina to restart part of shuttered Dalian refinery in November\n10/16/2026 8:00:00 AM\n- Main crude unit of 200,000-bpd planned for restart in November\nPetroChina previously planned to restart a 200,000 bpd crude distillation unit (CDU) at Dalian in mid-2026,\n and translates to an operating rate of roughly 61% to 73% of total processing capacity for the unit.",
+            "site_name": "Hydrocarbon Processing",
+            "site_icon": "https://cdn.deepseek.com/site-icons/hydrocarbonprocessing.com",
+            "published_at": "2026-10-15T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://reportify.cn/reports/1309314280054722560#7#12#7",
+            "title": "Date 丙烯山东地区平衡表（月度） 山东地区丙烯需求 丙烯总...",
+            "snippet": "备注：计算开工率 \\(=\\) （钢联纠正）产量／统计产能，仅作参考  \n## 丙烯上游－炼厂/主营开工73.3%（+0.3），地炼开工51.0%（-0.2）  \n## 主要装置变化：\n东华茂名（60）、巨正源1#（60）、宁夏润丰（30）依次重启，PDH开工率 \\(71\\%\\) 。",
+            "site_name": "Reportify",
+            "site_icon": "https://cdn.deepseek.com/site-icons/reportify.cn"
+          },
+          {
+            "type": "url",
+            "url": "https://finance.eastmoney.com/a/202611163931600970.html#1",
+            "title": "甲醇期货主要受地缘因素影响 整体延续区间震荡",
+            "snippet": "甲醇期货主要受地缘因素影响 整体延续区间震荡\n2026年11月16日 09:56\n来源： 上海中期期货\n下游方面，根据金联创资讯，上周山东一套MTO装置已重启，不过下游行业开工率整体偏弱。...反之，若地缘因素持续紧张以及MTO装置部分重启，甲醇期货可能继续反弹，整体延续区间震荡。",
+            "site_name": "东方财富",
+            "site_icon": "https://cdn.deepseek.com/site-icons/eastmoney.com",
+            "published_at": "2026-11-15T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://m.hibor.com.cn/wap_detail.aspx?id=01bdf66a03d238a8c7d6c3b2adb14c65#1",
+            "title": "华泰期货-丙烯日报：主力PDH装置重启放量，山东现货供应增加-261111-研报-期货研究-慧博投研资讯",
+            "snippet": "华泰期货-丙烯日报：主力PDH装置重启放量，山东现货供应增加-261111\n研报摘要\n供需格局看，供应端山东振华75万吨PDH装置投料重启放量，万华蓬莱、宁波金发一期装置重启恢复，东华宁波、利华益维持检修，巨正源存检修计划，山东丙烯供应偏紧格局有所边际缓解，后期关注PDH装置开工动态；",
+            "site_name": "Hibor",
+            "site_icon": "https://cdn.deepseek.com/site-icons/hibor.com.cn",
+            "published_at": "2026-11-10T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://news.chemnet.com/news-11859.html#1",
+            "title": "Polypropylene: After 1.16 million tons of maintenance losses, the restart wave \"only came halfway.\"",
+            "snippet": " while capacity such as Ningbo Kingfa's Line 2 and Jinneng Chemical's Line 1,... postponed restarts not yet arriving.\"\nII. The true \"postponed restarts\" have not yet materialized\nJinneng Chemical's Line 1 with 450,000 t/yr has been pending since shutting down on November 3; Donghua Energy (Maoming)'s 400,000 t/yr has been pending since an unplanned maintenance shutdown on October 7;",
+            "site_name": "ChemNet",
+            "site_icon": "https://cdn.deepseek.com/site-icons/chemnet.com",
+            "published_at": "2026-11-16T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://notice.10jqka.com.cn/api/original/99f9a6574a7322d3.pdf#2#3#2",
+            "title": "聚酯月报 - 2026年1-9月国内PX进口来源（%）",
+            "snippet": "PX 亚洲PX装置检修计划 \n| 国家及地区 | 公司名称 | 产能 (万吨) | 检修计划 |\n## 乙二醇|10月随着乙烯制利润下降，部分转产，11月随着检修装置重启负荷预期上升  \n国内外乙二醇装置检修计划（万吨）  \n| 地区 | 装置 | 产能 | 检修情况 |\n| 中国 | 盛虹 | 100 | 计划12月初前后重启 |",
+            "site_name": "10jqka",
+            "site_icon": "https://cdn.deepseek.com/site-icons/10jqka.com.cn"
+          },
+          {
+            "type": "url",
+            "url": "https://www.itiger.com/hant/news/2590197503#2",
+            "title": "【PX-PTA-MEG年報】投產尾聲，曙光已現 - 2026年PX投產集中於下半年",
+            "snippet": "2026年PX投產集中於下半年\n從投產時間來看，福佳大化將於今年年底或2026年年初出料，華錦在2026年三季度落地，九江石化要到四季度才能投產，因此全年來看，PX供應壓力主要體現在四季度。山東裕龍石化300萬噸只能生產MX，尚未拿到PX的生產批文，預計將推遲至2027年。\n供應端-MEG",
+            "site_name": "Tiger Brokers",
+            "site_icon": "https://cdn.deepseek.com/site-icons/itiger.com",
+            "published_at": "2025-12-08T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://flash.jin10.com/detail/20261112114254921800#1",
+            "title": "【金联创：国际原油风险溢价宽幅回吐，华北成品油报价连续下调】金十期货11月12日讯，美伊均示意对谈判持开放态度，随着第三方调解人的不断斡旋，以及美国民主党在中期选举中大获全胜，市场预期美伊局势将进一步降温。地缘溢价回落，但中东海上风险仍在，国际油价震荡中宽幅下跌。美原油回落至86美元附近、布伦特运行于91–92美元，期间短暂下破90美元。1. 国际油价宽幅回落，本轮计价周期原油变化率负向区间不断拉宽，成品油零售限价11月12日24时大概率下调，消息面利空压制加码。10 月底以来山东地炼、华北区内主营炼厂开工率有所反弹，同时成品油出口计划存下调预期，更多汽柴油转为内贸供应；叠加华北地区前期迎来大范围雨雪及降温天气，成品油需求端承压转弱，区内成品油供需紧平衡状态现缓和迹象。2. 受此影响，华北区内成品油报价承压下调，其中山东地炼批发价提前连续下调，近一周汽柴跌幅700-1000元/吨左右，华北区内主营同步跟跌，汽油报价连续下调，柴油负号有部分资源价格松动回落，0#资源维持稳价限量为主。3. 后市来看，由于近期原油宽幅回落，零售下调兑现后，次轮调价周期中，零售仍呈现强劲下调预期，消息面方向指引偏空运行。美伊斡旋缓和预期延续，但霍尔木兹、阿曼湾油轮袭击事件持续，运输风险犹存，油价波动风险较高。 - 金十数据",
+            "snippet": "2026-11-12周四11:42:54\n10 月底以来山东地炼、华北区内主营炼厂开工率有所反弹，同时成品油出口计划存下调预期，更多汽柴油转为内贸供应；叠加华北地区前期迎来大范围雨雪及降温天气，成品油需求端承压转弱，区内成品油供需紧平衡状态现缓和迹象。",
+            "site_name": "金十数据",
+            "site_icon": "https://cdn.deepseek.com/site-icons/jin10.com",
+            "published_at": "2026-11-11T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://newtalk.tw/news/view/2026-11-19/1072097#main#1",
+            "title": "伊朗廉價油斷供與高價替代油品夾擊 中國「茶壺」煉油廠利潤遭腰斬 | 國際 | Newtalk新聞",
+            "snippet": "數據顯示，山東省茶壺煉油廠聚落截至 11 月 12 日當週的產能利用率為 54.7% ，雖高於第二季伊朗戰爭最嚴重時期不到 50% ，但仍遠低於 2020 年至 2021 年間 65% 至 75% 的水準。",
+            "site_name": "Newtalk新聞",
+            "site_icon": "https://cdn.deepseek.com/site-icons/newtalk.tw",
+            "published_at": "2026-11-18T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.chempricehub.com/news/detail-intensified-bullbear-tugofwar-in-propylene-market-outlook-points-to-highlevel-consolidation-and-down-ed9v4.html#1",
+            "title": "Intensified Bull-Bear Tug-of-War in Propylene Market; Outlook Points to High-Level Consolidation and Downward Correction | ChemPriceHub",
+            "snippet": "Table 1: Operational Status of Domestic PDH Units (Unit: 10,000 tons)\nProvince | Enterprise Abbreviation | Unit | Capacity | Operational Status \nIn November, domestic propylene supply presents a tug-of-war scenario where reductions offset increases. On the reduction side, Jinneng Chemical and Ningbo Jinfa's Phase II PDH units entered scheduled maintenance from late October to early November.\nEntering December, domestic propylene supply is expected to see obvious recovery.",
+            "site_name": "Chempricehub Alert: Butyl Acetate Prices in East China Experience a Slight Increase | butyl acetate 123-86-4 Price Impact",
+            "site_icon": "https://cdn.deepseek.com/site-icons/chempricehub.com",
+            "published_at": "2026-11-08T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.mysteel.com/oilchem/a/26121009/0B143EDB64A5AAED.html",
+            "title": "[产能利用率]：山东地炼周度产能利用率数据（20261204-20261210）",
+            "snippet": "# [产能利用率]：山东地炼周度产能利用率数据（20261204-20261210）\n2026-12-10 09:42 来源：隆众资讯 作者：徐雯雯\n本周部分炼厂提高加工负荷，山东地炼开工率上涨。（不含大炼化利用率为50.12%，环比上涨0.31%，同比下跌1.85%）。",
+            "site_name": "我的钢铁网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/mysteel.com",
+            "published_at": "2026-12-09T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "http://goodsfu.10jqka.com.cn/20261210/c682728663.shtml",
+            "title": "【观点】南华期货：沥青夜盘反弹近1%，期现基差大幅收敛",
+            "snippet": "2026-12-10 09:38:52\n来源：同花顺期货通\n装置方面云南石化12月8日复产沥青、已出成品并正常出货、本次计划生产3万至4万吨，山东胜星石化12月8日同步复产、日产3500至4500吨，叠加部分炼厂间歇复产，下周开工率预计小幅回升，而终端淡季需求继续回落，厂库累积压力渐显。",
+            "site_name": "同花顺",
+            "site_icon": "https://cdn.deepseek.com/site-icons/10jqka.com.cn",
+            "published_at": "2026-12-09T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.oilchem.net/26-1209-16-6f9b6b87013e27ae.html",
+            "title": "[热点聚焦]：供需边际改善支撑甲苯行情",
+            "snippet": "# [热点聚焦]：供需边际改善支撑甲苯行情\n发布时间：2026-12-09 16:38 来源：隆众资讯 责任编辑：相淼佳 \n目前，山东地区鲁.清石化、鑫泰石化HDA装置复产，对甲苯消耗增量。\n4、后市展望\n供应端，鑫岳化工装置重整装置预计本周末重启，其他炼厂装置运行负荷稳定。",
+            "site_name": "隆众",
+            "site_icon": "https://cdn.deepseek.com/site-icons/oilchem.net",
+            "published_at": "2026-12-08T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.oilchem.net/26-1209-08-870d5ece190bbd50.html",
+            "title": "[成品油]：山东地炼早间提示（20261209）",
+            "snippet": "# [成品油]：山东地炼早间提示（20261209）\n发布时间：2026-12-09 08:16 来源：隆众资讯 责任编辑：徐雯雯 \n2、上周（20261127-20261203），山东地炼常减压周均产能利用率为54.82%，环比上涨1.96%，同比下跌1.29%。\n四、数据日历\n发布日期\n山东独立炼厂产能利用率\n上周四17:00PM",
+            "site_name": "隆众",
+            "site_icon": "https://cdn.deepseek.com/site-icons/oilchem.net",
+            "published_at": "2026-12-08T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://nenghua.mysteel.com/a/26120817/097F0E87D28C6645.html",
+            "title": "[产销率]:山东地炼成品油日度产销率数据（20261208）",
+            "snippet": "# [产销率]:山东地炼成品油日度产销率数据（20261208）\n2026-12-08 17:02 来源：隆众资讯 作者：王栋\n数据来源：隆众资讯山东独立炼厂汽柴油产销率走势图数据来源：隆众资讯样本说明：采集山东主流独立炼厂成品油产销数据计算所得，产能覆盖率为75%以上。名词解释：成品油产销率指成品油生产企…",
+            "site_name": "我的钢铁网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/mysteel.com",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.sohu.com/a/1106783401_122014422?scm=10001.7746_13-119000.0.0-0-0-0-0.0&spm=smpc.channel_354.block3_32_P7Ovbu_1_fd.27.1795685886651qxOCTDl_7746#1",
+            "title": "沥青 | 伊拉克原油进口放量 对沥青市场的影响",
+            "snippet": "2026-11-26 17:37 来源: 新浪财经\n（来源：隆众资讯订阅号）\n原料结构切换 沥青产量有增加预期\n供应增量落地 需求决定价格上限\n从供应端来看，12月地炼沥青排产计划环比抬升，11月25日山东东明石化计划复产沥青，岚桥石化、无棣鑫岳预计出成品，供应增量将逐步落地，终端需求则决定价格的上限。",
+            "site_name": "手机搜狐网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/sohu.com",
+            "published_at": "2026-11-26T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://wap.315i.com/wapInfo/jsdDetail?infoId=22288408",
+            "title": "淡季沥青产量逆势回升 11月价格下跌真相徐徐展开",
+            "snippet": "# 淡季沥青产量逆势回升 11月价格下跌真相徐徐展开\n2026-12-09 16:11:03\n数据来源：金联创\n虽然地炼和部分主营因利润压缩减少了排产，但由于前期停产的产能（如部分山东地炼、华北炼厂）在11月复产，对冲了减量。\n这主要得益于华北地区及华南地区的部分企业复产沥青。",
+            "site_name": "金联创",
+            "site_icon": "https://cdn.deepseek.com/site-icons/315i.com",
+            "published_at": "2026-12-08T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://notice.10jqka.com.cn/api/original/d8c8d2691136b3f9.pdf#2#5#2",
+            "title": "聚酯弱复苏，PTA或延续累库 - 资料来源：钢联、创元研究",
+            "snippet": "## 3.7PX装置动态  \n表1:PX主流装置动态（国内）\n| 国内PX 装置动态 | 国内PX 装置动态 | 国内PX 装置动态 | 国内PX 装置动态 | 国内PX 装置动态 | 国内PX 装置动态 | 国内PX 装置动态 |\n| 企业名称 | 产 量（万吨） | 地区分布 | 近期负荷 | 备注 |  | 价格 |",
+            "site_name": "10jqka",
+            "site_icon": "https://cdn.deepseek.com/site-icons/10jqka.com.cn"
+          },
+          {
+            "type": "url",
+            "url": "https://www.mysteel.net/analysis/5148428-chinas-refined-oil-product-exports-set-to-rise-towards-year-end-led-by-gasoline-and-jet-fuel#1",
+            "title": "China's refined oil product exports...",
+            "snippet": " with a further increase expected in December 2026.\n| Refinery Throughput to Recover, with Diverging Trends Across Operators\nFor independent refiners, the arrival of previously purchased crude cargoes is easing feedstock constraints. Elevated crude costs, however, are likely to limit operating rate increases in November.\n- Refinery operating rates. Changes in utilization rates at independent refineries, Sinopec's maintenance schedule and PetroChina's planned shutdowns will determine the scale of additional production.",
+            "site_name": "Mysteel",
+            "site_icon": "https://cdn.deepseek.com/site-icons/mysteel.net",
+            "published_at": "2026-11-10T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://wap.315i.com/wapInfo/jsdDetail?infoId=22171982#1",
+            "title": "中国主要港口原油商业库存指数（20261112）",
+            "snippet": "2026-11-12 17:13:51\n山东\n大区\n2026/11/4\n2026/11/11\n环比\n山东地炼开工率\n57.20%\n56.40%\n-0.80%\n+1.01%\n短期来看，荆门石化计划检修，且检修炼厂继续低负运行，虽有部分炼厂复产提负，但检修减量影响更大，预计主营炼厂开工率小幅下行。",
+            "site_name": "金联创",
+            "site_icon": "https://cdn.deepseek.com/site-icons/315i.com",
+            "published_at": "2026-11-11T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://intl.sci99.com/n/4/2107630.html#1",
+            "title": "Shandong Teapots Run Rates Remain Low: Margin Collapse, Low Sales/Output Ratio",
+            "snippet": "SCI\nNov 19, 2026 09:59:46\nl Teapot refineries have been squeezed simultaneously by collapsing margins, stalled offtake and regional maintenance\nMeanwhile,...Some teapot refineries in Shandong are planning to raise runs on rising crude arrivals. A strong increase in teapots’ crude runs is not expected unless crude discounts improve and more competitively priced feedstock becomes available. This is also important for China’s crude imports.",
+            "site_name": "Sci99",
+            "site_icon": "https://cdn.deepseek.com/site-icons/sci99.com",
+            "published_at": "2026-11-18T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.sohu.com/a/1093964680_122014422?scm=10001.7746_13-119000.0.0-0-0-0-0.0&spm=smpc.channel_354.block3_32_P7Ovbu_1_fd.14.1793182078456ALngnVv_7746#1",
+            "title": "沥青：库存低，需求弱",
+            "snippet": "2026-10-28 18:07\n一、观点小结\n供给端11月炼厂复产，排产环比抬升；\n本周新海，岚桥复产，东明11月复产。\n产量：11月排产环比增加\n检修：部分装置后续回归\n后续沥青炼厂有复产：新海26日沥青复产,计划量1.5万吨。\n数据来源：百川盈孚、隆众、紫金天风期货",
+            "site_name": "手机搜狐网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/sohu.com",
+            "published_at": "2026-10-28T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.mysteel.net/analysis/5149406-chinas-refinery-throughput-set-for-modest-year-end-recovery-as-margins-remain-under-pressure#1",
+            "title": "China's refinery throughput set for...",
+            "snippet": "| Refinery Utilization Faces Pressure from Elevated Costs\nIn October 2026, average utilization rates at major refineries and independent refineries in Shandong declined to 73.6% and 51.9%, respectively, extending the downward trend recorded in September.\nHowever, operating decisions differ considerably between the two refinery groups.\nIndependent refiners are generally more sensitive to feedstock availability and refining economics, making their operating rates more responsive to changes in procurement costs and product margins.\n refinery restarts,",
+            "site_name": "Mysteel",
+            "site_icon": "https://cdn.deepseek.com/site-icons/mysteel.net",
+            "published_at": "2026-11-17T16:00:00+00:00"
+          }
+        ]
+      }
+    },
+    {
+      "type": "reasoning",
+      "id": "6f14afed-b9fe-4f2d-95bc-e2955f29740b",
+      "status": "completed",
+      "content": [
+        {
+          "type": "reasoning_text",
+          "text": "搜索结果显示了一些相关条目。结果1是“山东地炼催化裂化装置开工率（261113-1119）”，来自隆众资讯，可能包含重启产能的信息。结果0是“山东地炼周度产能利用率数据（20261204-20261210）”，也可能相关。结果3提到了“山东地炼开工率 57.20% 56.40% -0.80%”，但这是开工率，不是重启产能。结果4是SCI（标普全球普氏）的，不是隆众或金联创。结果0（来自搜索1）是关于沥青的，提到山东地炼复产，但可能不具体。结果1（来自搜索2）是隆众的周度产能利用率数据。结果4（来自搜索2）是山东成品油日评，可能包含产能利用率。用户要求的是“restart_capacity”指标，这很可能指的是重启的产能（单位可能是万吨/年）。我需要寻找明确提到“重启产能”的数值。也许隆众的周度报告会包含“重启产能”这一项。我注意到结果1（搜索0）标题是“[产能利用率]：山东地炼催化裂化装置开工率（261113-1119）”，其中提到“本周山东地区有炼厂检修催化装置复产”。这可能涉及重启产能，但可能需要查看原文。结果0（搜索2）是“山东地炼周度产能利用率数据（20261204-20261210）”，也可能包含重启产能的数据。然而，用户明确要求的是“restart_capacity”这个指标。也许在隆众或金联创的报告中，会有一个专门的字段列出“重启产能”。我需要打开这些页面来查看。为了全面获取信息，我将同时打开结果1（搜索0）、结果0（搜索2）和结果4（搜索2）。"
+        }
+      ],
+      "summary": []
+    },
+    {
+      "type": "web_search_call",
+      "id": "srvtoolu_ds_01_4ad614bec1bd43ca82edfa8afcde8cbc",
+      "status": "completed",
+      "kind": "deep_search",
+      "action": {
+        "type": "open_page",
+        "url": "https://www.mysteel.com/oilchem/a/26111919/749DD86937D32A94.html#1"
+      },
+      "page": {
+        "url": "https://www.mysteel.com/oilchem/a/26111919/749DD86937D32A94.html#1",
+        "title": "[产能利用率]：山东地炼催化裂化装置开工率（261113-1119）",
+        "published_at": "2026-11-18T16:00:00+00:00"
+      }
+    },
+    {
+      "type": "reasoning",
+      "id": "30ec64ac-e2a3-494b-885e-5e8a34b91bf0",
+      "status": "completed",
+      "content": [
+        {
+          "type": "reasoning_text",
+          "text": "打开的页面没有直接显示“restart_capacity”数值。用户可能期望的是“重启产能”的具体数据，但隆众和金联创的报告中可能不会明确列出“重启产能”这个指标，而是会隐含在文本描述中。用户要求“只查询指标 restart_capacity”。这可能意味着需要从文本中提取“重启产能”的数值。也许在周度报告中，会有一项“重启产能”的数据。用户可能希望得到像“XX万吨/年”这样的数值。我需要搜索更具体的“重启产能”数据。也许可以搜索“山东独立炼厂 重启产能 万吨”或“山东地炼 重启 产能 万吨”。同时，为了全面覆盖，我也需要搜索金联创的相关数据。"
+        }
+      ],
+      "summary": []
+    },
+    {
+      "type": "web_search_call",
+      "id": "srvtoolu_ds_02_3d9b534adf3a453fb555982fc385fb38",
+      "status": "completed",
+      "kind": "deep_search",
+      "action": {
+        "type": "search",
+        "queries": [
+          "\"重启产能\" 山东 独立炼厂 2026年11月",
+          "\"重启\" \"产能\" \"山东地炼\" 2026年12月 万吨",
+          "金联创 山东地炼 开工率 重启 产能 2026年12月",
+          "\"restart capacity\" Shandong independent refinery 2026"
+        ],
+        "sources": [
+          {
+            "type": "url",
+            "url": "https://www.hydrocarbonprocessing.com/news/2026/10/petrochina-to-restart-part-of-shuttered-dalian-refinery-in-november/?_gl=1*xe8710*_up*MQ..*_ga*NzUxODczODk0LjE3OTIxNDIxNTQ.*_ga_VDBSQ7PNMQ*czE3OTIyNzAyMDMkbzIkZzEkdDE3OTIyNzA3MTMkajYwJGwwJGgw#1",
+            "title": "PetroChina to restart part of shuttered Dalian refinery in November",
+            "snippet": "# PetroChina to restart part of shuttered Dalian refinery in November\n10/16/2026 8:00:00 AM\n shuttered the entire 410,000-barrel-per-day Dalian Petrochemical refinery,\nPetroChina previously planned to restart a 200,000 bpd crude distillation unit (CDU) at Dalian in mid-2026,\n and translates to an operating rate of roughly 61% to 73% of total processing capacity for the unit.",
+            "site_name": "Hydrocarbon Processing",
+            "site_icon": "https://cdn.deepseek.com/site-icons/hydrocarbonprocessing.com",
+            "published_at": "2026-10-15T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://webnewslt1.pobo.net.cn/Data/NENG/6810843.HTML#1",
+            "title": "相关资讯 :",
+            "snippet": "发布时间：2026年11月05日07:51\n供给端，岚桥、胜星等地方炼厂的复产计划陆续落地，11月排产较上月回升，此前支撑价格单边上行的“原料断供—供给收缩”逻辑正逐步松动。\n据相关装置动态，山东岚桥石化350万吨装置、胜星石化380万吨装置均于10月25日复产，日产量分别为2500吨和3500~4000吨；",
+            "site_name": "上海澎博财经资讯有限公司",
+            "site_icon": "https://cdn.deepseek.com/site-icons/pobo.net.cn",
+            "published_at": "2026-11-04T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://d.drcnet.com.cn/?docid=8392336&leafid=18866#1",
+            "title": "沥青 冬储逻辑面临重构",
+            "snippet": "供给端，岚桥、胜星等地方炼厂的复产计划陆续落地，11月排产较上月回升，此前支撑价格单边上行的“原料断供—供给收缩”逻辑正逐步松动。\n复产已从计划落地转为实际行动，但呈现轮动推进的特征。据相关装置动态，山东岚桥石化350万吨装置、胜星石化380万吨装置均于10月25日复产，日产量分别为2500吨和3500～4000吨；",
+            "site_name": "国研网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/drcnet.com.cn",
+            "published_at": "2026-11-04T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://intl.sci99.com/n/4/2107630.html#1",
+            "title": "Shandong Teapots Run Rates Remain Low: Margin Collapse, Low Sales/Output Ratio",
+            "snippet": "Shandong Teapots Run Rates Remain Low: Margin Collapse, Low Sales/Output Ratio\nSCI\nNov 19, 2026 09:59:46\n margins and product clearance.\nMeanwhile,...Some teapot refineries in Shandong are planning to raise runs on rising crude arrivals. A strong increase in teapots’ crude runs is not expected unless crude discounts improve and more competitively priced feedstock becomes available. This is also important for China’s crude imports.",
+            "site_name": "Sci99",
+            "site_icon": "https://cdn.deepseek.com/site-icons/sci99.com",
+            "published_at": "2026-11-18T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://chempricehub.com/news/detail-bearish-and-bullish-factors-are-in-a-tugofwar-with-propylene-outlook-pressured-and-trending-weaker-3iadwmyi.html#1",
+            "title": "Bearish and bullish factors are in a tug-of-war, with propylene outlook pressured and trending weaker. | ChemPriceHub",
+            "snippet": "Table 2: Status of Selected Units in Shandong (10,000 tons/year, 10,000 tons)\nEnterprise | Process | Capacity | Status | Production Change (Nov 13-19) | Production Change (Nov 20-26) \nWeiyuan Chemical | PDH | 60 | Shut down on Nov 7, 2026; restart expected late in the month | -1.26 | 0.62 \n suggesting that regional supply may further increase,",
+            "site_name": "Chempricehub Alert: Butyl Acetate Prices in East China Experience a Slight Increase | butyl acetate 123-86-4 Price Impact",
+            "site_icon": "https://cdn.deepseek.com/site-icons/chempricehub.com",
+            "published_at": "2026-11-19T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.mysteel.net/analysis/5149406-chinas-refinery-throughput-set-for-modest-year-end-recovery-as-margins-remain-under-pressure#1",
+            "title": "China's refinery throughput set for...",
+            "snippet": "| Refinery Utilization Faces Pressure from Elevated Costs\nIn October 2026, average utilization rates at major refineries and independent refineries in Shandong declined to 73.6% and 51.9%, respectively, extending the downward trend recorded in September.\nHowever, operating decisions differ considerably between the two refinery groups.\nIndependent refiners are generally more sensitive to feedstock availability and refining economics, making their operating rates more responsive to changes in procurement costs and product margins.\n refinery restarts,",
+            "site_name": "Mysteel",
+            "site_icon": "https://cdn.deepseek.com/site-icons/mysteel.net",
+            "published_at": "2026-11-17T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.oilchem.net/26-1109-16-9fa54a8a79d2fa73.html#1",
+            "title": "[隆众聚焦]：丙烯多空博弈加剧 后市高位震荡回落为主",
+            "snippet": "发布时间：2026-11-09 16:56 来源：隆众资讯 责任编辑：齐娟 \n一、供应端：丙烯装置波动频繁 供给预期先紧后松\n表1 国内PDH装置运行状态一览（单位：万吨）\n省份\n企业简称\n装置\n产能\n装置状态\n山东\n烟台万华\n万华蓬莱\n2026年11月6日停车，预计3-5天\n青岛金能\n滨华新材料",
+            "site_name": "隆众",
+            "site_icon": "https://cdn.deepseek.com/site-icons/oilchem.net",
+            "published_at": "2026-11-08T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://intl.sci99.com/n/4/2034771.html#1",
+            "title": "[Operating Rate] Shandong Independent Refineries' CDU & VDU Operating Load Edges Lower (20261104)",
+            "snippet": "[Operating Rate] Shandong Independent Refineries' CDU & VDU Operating Load Edges Lower (20261104)\nSpecifically, no new refineries entered maintenance this week; most operated steadily, with a few slightly reducing output.\nFor the coming week, no refineries are scheduled for maintenance or startup adjustments. However, due to geopolitical factors, feedstock supplies to Shandong independent refineries may remain tight, potentially keeping most of them running at low loads. Based on comprehensive analysis,... diesel,",
+            "site_name": "Sci99",
+            "site_icon": "https://cdn.deepseek.com/site-icons/sci99.com",
+            "published_at": "2026-11-03T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.chempricehub.com/news/detail-intensified-bullbear-tugofwar-in-propylene-market-outlook-points-to-highlevel-consolidation-and-down-ed9v4.html#1",
+            "title": "Intensified Bull-Bear Tug-of-War in Propylene Market; Outlook Points to High-Level Consolidation and Downward Correction | ChemPriceHub",
+            "snippet": "Table 1: Operational Status of Domestic PDH Units (Unit: 10,000 tons)\nProvince | Enterprise Abbreviation | Unit | Capacity | Operational Status \nShandong | Wanhua Penglai | PDH | 90 | Stopped on Nov 6, 2026; estimated duration 3-5 days \nShandong | Zhenhua Petroleum | PDH | 75 | Stopped on Sep 16, 2026; expected restart in early November ",
+            "site_name": "Chempricehub Alert: Butyl Acetate Prices in East China Experience a Slight Increase | butyl acetate 123-86-4 Price Impact",
+            "site_icon": "https://cdn.deepseek.com/site-icons/chempricehub.com",
+            "published_at": "2026-11-08T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.xinhu.cn/attachments/2609/14/f15ae8a7c2b50ee.pdf#1#1#1",
+            "title": "新湖化工（丙烯）周报",
+            "snippet": "# 新湖化工（丙烯）周报  \n化工 / 2026.09.12  \n近期部分检修装置重启，丙烯整体负荷环比回升，但山东部分厂家外放量减少，叠加后续部分装置存在检修计划，丙烯现货流通量减少。\n## 新产能多配有下游配套装置，实际外放增量有限  \n2026年计划新投装置大多集中于四季度，年内丙烯投产速度放缓，有效产能增速下滑明显。\n丙烯综合开工率",
+            "site_name": "新湖期货",
+            "site_icon": "https://cdn.deepseek.com/site-icons/xinhu.cn"
+          },
+          {
+            "type": "url",
+            "url": "https://www.yhqh.com.cn/upload/cn/file/2026-10/col18/1792372220904.pdf#1#1#1",
+            "title": "LPG液化气周报：地缘强成本与弱需求博弈",
+            "snippet": "本周有个别炼厂因原料紧张降低加工负荷，山东地炼开工率小幅下跌。\n国内炼厂装置检修情况  \n| 归属 | 炼厂名称 | 所在地 | 加工能力 | 检修装置 | 检修产能(万吨) | 起始时间 | 结束时间 | 区域 | 省市 | 炼厂名称 | 检修装置 | 检修产能 | 起始时间 | 结束时间 |\n数据来源：隆众资讯",
+            "site_name": "银河期货",
+            "site_icon": "https://cdn.deepseek.com/site-icons/yhqh.com.cn"
+          },
+          {
+            "type": "url",
+            "url": "https://www.yhqh.com.cn/col18/73286.html?_x_output_type_b6db407c4_=embedded_pdf#1#1#1",
+            "title": "LPG液化气周报：地缘重燃驱动短期走势",
+            "snippet": "主营炼厂产能利用率\n国内主营炼厂装置检修情况  \n| 归属 | 炼厂名称 | 所在地 | 加工能力 | 检修装置 | 检修产能(万吨) | 起始时间 | 结束时间 |\n| 中石化 | 齐鲁石化 | 山东 | 1000 | 3#常减压 | 400 | 2026/4/20 | 2026/5/10 |\n数据来源：隆众资讯",
+            "site_name": "银河期货",
+            "site_icon": "https://cdn.deepseek.com/site-icons/yhqh.com.cn"
+          },
+          {
+            "type": "url",
+            "url": "https://www.sgpjbg.com/labelsyh/lianhuaxingyejingqidu/1/6728564.html#1",
+            "title": "炼化行业景气度：主营开工率降至74.74%，毛利收窄反映双弱格局｜国金证券",
+            "snippet": "# 炼化行业景气度：主营开工率降至74.74%，毛利收窄反映双弱格局｜国金证券\n2026-08-06\n## 主营炼厂开工率连续下滑，地炼开工小幅回升\n山东地炼常减压装置平均开工负荷为54.99%，较上周上涨0.73个百分点。地炼开工率的小幅回升主要受部分装置重启带动，但整体仍处于历史偏低水平。",
+            "site_name": "三个皮匠报告",
+            "site_icon": "https://cdn.deepseek.com/site-icons/sgpjbg.com",
+            "published_at": "2026-08-05T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://news.chemnet.com/toutiao/detail-93563.html#1",
+            "title": "裕龙石化 20 万吨 LDPE 产出合格膜料",
+            "snippet": "# 裕龙石化 20 万吨 LDPE 产出合格膜料\n这套LDPE装置，是山东地炼减量置换的落地载体\n山东通过关停2696万吨/年独立地炼产能，以1:1.25~1:1.3的置换比例，换来裕龙岛一期2000万吨/年炼油、300万吨乙烯、300万吨PX项目落地。",
+            "site_name": "ChemNet",
+            "site_icon": "https://cdn.deepseek.com/site-icons/chemnet.com",
+            "published_at": "2026-11-02T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://oil.hzinsights.com/api/dashboard/data.json#1",
+            "title": "{\"code\":200,\"msg\":\"success\",\"data\":{\"fetched_at\":\"2026-10-22 17:15:00\",\"corpora\":{\"T26070912574781\":{\"schedule_unique_code\":\"T26...",
+            "snippet": "\\u003c/strong\\u003e C2303156977 的 \\u003ccode\\u003eNewDataUpdateToday\\u003c/code\\u003e 仍是 2026-10-15 19:39，序列末端仍是 2026-10-16 的 1299.53 万吨/周。...两者净差 -0.5。...12个月路径、同比、区间全部维持上期。...可直接逐月相减。",
+            "site_name": "hzinsights.com",
+            "site_icon": "https://cdn.deepseek.com/site-icons/hzinsights.com"
+          },
+          {
+            "type": "url",
+            "url": "https://www.stockdatasource.com/api/wp/download/pdf-6d55c3f5e51a2b79#2#5#2",
+            "title": "液氯、丁二烯等涨幅居前，建议关注PI膜材料、MLCC粉体、农化等方向 - 原油方面，下周市场行情仍由地缘局势主导，若局势升级，油价向上试探区间上沿，若出现缓和，油价将快速回调，百川盈孚预计下周国际原油价格或将高位宽幅震荡运行",
+            "snippet": "地炼供应方面，当前利津石化处于全厂检修周期内，下周昌邑石化、联合石化检修计划临近尾声，存在复产预期，但部分炼厂维持低负荷运行，综合来看，预计下周山东地炼开工率存在回升空间，但仍受在执行检修炼厂牵制，整体以窄幅震荡为主。\n供应方面，国内炼厂方面，下周个别炼厂或将检修结束，炼厂产量存一定增量预期，；",
+            "site_name": "09月08日股票提及指数统计表（24小时） | 先知股票数据源",
+            "site_icon": "https://cdn.deepseek.com/site-icons/stockdatasource.com"
+          },
+          {
+            "type": "url",
+            "url": "https://finance.eastmoney.com/a/202610133893325849.html#1",
+            "title": "能化 | 原油：美伊冲突僵持 国内原油及油品跟随国际原油震荡 - 能化 | 原油：美伊冲突僵持 国内原油及油品跟随国际原油震荡",
+            "snippet": "2026年10月13日 08:41\n原油\n国内，截至2026年10月11日，山东独立炼厂原油到港量135.4万吨，较上周涨31.5万吨，环比涨30.32%。\n山东地炼\n丙烯\n沥青\n近期中油高富、中化泉州、大连西太、中海湛江停产沥青，克拉玛依、京博海南降产，产能利用率有所下滑。",
+            "site_name": "东方财富",
+            "site_icon": "https://cdn.deepseek.com/site-icons/eastmoney.com",
+            "published_at": "2026-10-12T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.jiemian.com/article/14609820.html#1",
+            "title": "6月化工检修全景，和往年有何不同？",
+            "snippet": "2026年06月18日 10:51浏览 6.9w\n但2026年的6月和往年不同，平头哥注意到，受炼油利润持续亏损冲击，山东地炼率先掀起主动降负停车潮，且后续检修计划密集排至8月，供应收缩周期进一步拉长。\n从具体企业来看，检修计划呈现“分批落地、向后延伸”的特点，已明确的检修安排覆盖6-8月：",
+            "site_name": "Jiemian.com",
+            "site_icon": "https://cdn.deepseek.com/site-icons/jiemian.com",
+            "published_at": "2026-06-17T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://bbs.hcbbs.com/forum.php?mod=viewthread&tid=5730942#lastpost#1",
+            "title": "[讨论帖] 石化大区 09.04（周五）单线动态",
+            "snippet": "- 山东地炼 9.3 收盘：\n- 常减压开工率：61.13%（周环比 +2.64pt），万通 8.25 复产、石家庄炼化结束 5 个月检修复产，供应不紧但主营外采订单持续释放（出口柴油利润 >1500 元/吨、9 月汽柴航煤出口略超 400 万吨）。",
+            "site_name": "海川化工论坛",
+            "site_icon": "https://cdn.deepseek.com/site-icons/hcbbs.com"
+          },
+          {
+            "type": "url",
+            "url": "https://wap.315i.com/wapInfo/jsdDetail?infoId=22294462",
+            "title": "零售价调价搁浅 国内汽柴油行情下行为主",
+            "snippet": "# 零售价调价搁浅 国内汽柴油行情下行为主\n2026-12-10 16:17:43\n国内供应方面，本月地炼暂无炼厂有检修计划，加之进口船货抵港量较多，原料相对充沛下，预计短期内山东地炼开工率或保持坚挺走势，而主营炼厂开工率或小幅小跌，国内资源供应波动有限。",
+            "site_name": "金联创",
+            "site_icon": "https://cdn.deepseek.com/site-icons/315i.com",
+            "published_at": "2026-12-09T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://jyz.315i.com/news/6143.html",
+            "title": "加油站市场早间看点（20261208）",
+            "snippet": "# 加油站市场早间看点（20261208）\n信息来源：金联创加油站服务中心 2026-12-08 09:46:03\n### 市场因素回顾：\n**地炼开工率：** 60.01%\n### 今日行情预测：\n但昨日市场集中补货，地方炼厂出货明显好转，汽柴油均超产销平衡，且近期汽油单成交增多，有望支撑今日山东地炼汽油价格稳定为主；",
+            "site_name": "金联创",
+            "site_icon": "https://cdn.deepseek.com/site-icons/315i.com",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://jyz.315i.com/news/6050.html#1",
+            "title": "2026年山东成品油市场回顾及2027年形势研判",
+            "snippet": "# 2026年山东成品油市场回顾及2027年形势研判\n信息来源：金联创加油站服务中心 2026-11-02 09:28:42\n1、供应端：产能总量充足，开工率被动下调后修复。\n2026年前三季度，山东主营及地炼开工率均呈现“年中触底、三季度末修复”的走势，受国家政策调控，开工率整体维持相对稳固状态，产量随之小增。",
+            "site_name": "金联创",
+            "site_icon": "https://cdn.deepseek.com/site-icons/315i.com",
+            "published_at": "2026-11-01T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.315i.com.cn/rptCenter/list?pageIndex=1&pageIndex=14&productId=001&type=006#1",
+            "title": "报告中心",
+            "snippet": "### 2026年金联创溶剂油市场年度报告V1\n供应端年初，部分企业复工延迟，生产节奏明显放缓；2月底，因担忧中东原油供应减量引发原料危机，生产企业普遍进行防御性减产；山东地区部分企业则长期停产溶剂油装置，改做精细化工类产品，行业整体开工率维持低位运行。部分中小型装置被迫关停，落后产能加速退出市场，供给格局重塑。",
+            "site_name": "315i.com.cn",
+            "site_icon": "https://cdn.deepseek.com/site-icons/315i.com.cn"
+          },
+          {
+            "type": "url",
+            "url": "https://flash.jin10.com/detail/20261112114254921800#1",
+            "title": "【金联创：国际原油风险溢价宽幅回吐，华北成品油报价连续下调】金十期货11月12日讯，美伊均示意对谈判持开放态度，随着第三方调解人的不断斡旋，以及美国民主党在中期选举中大获全胜，市场预期美伊局势将进一步降温。地缘溢价回落，但中东海上风险仍在，国际油价震荡中宽幅下跌。美原油回落至86美元附近、布伦特运行于91–92美元，期间短暂下破90美元。1. 国际油价宽幅回落，本轮计价周期原油变化率负向区间不断拉宽，成品油零售限价11月12日24时大概率下调，消息面利空压制加码。10 月底以来山东地炼、华北区内主营炼厂开工率有所反弹，同时成品油出口计划存下调预期，更多汽柴油转为内贸供应；叠加华北地区前期迎来大范围雨雪及降温天气，成品油需求端承压转弱，区内成品油供需紧平衡状态现缓和迹象。2. 受此影响，华北区内成品油报价承压下调，其中山东地炼批发价提前连续下调，近一周汽柴跌幅700-1000元/吨左右，华北区内主营同步跟跌，汽油报价连续下调，柴油负号有部分资源价格松动回落，0#资源维持稳价限量为主。3. 后市来看，由于近期原油宽幅回落，零售下调兑现后，次轮调价周期中，零售仍呈现强劲下调预期，消息面方向指引偏空运行。美伊斡旋缓和预期延续，但霍尔木兹、阿曼湾油轮袭击事件持续，运输风险犹存，油价波动风险较高。 - 金十数据",
+            "snippet": "2026-11-12周四11:42:54\n10 月底以来山东地炼、华北区内主营炼厂开工率有所反弹，同时成品油出口计划存下调预期，更多汽柴油转为内贸供应；叠加华北地区前期迎来大范围雨雪及降温天气，成品油需求端承压转弱，区内成品油供需紧平衡状态现缓和迹象。",
+            "site_name": "金十数据",
+            "site_icon": "https://cdn.deepseek.com/site-icons/jin10.com",
+            "published_at": "2026-11-11T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.toutiao.com/article/7706546622939677211/?wid=1795264822885#1",
+            "title": "油价跌破90美元，地炼的春天来了吗 - 今日头条",
+            "snippet": "所以开工率的曲线才那么难看：2025年山东地炼平均开工率52.02%，主营炼厂是71.84%；2026年6月18日当周，常减压产能利用率跌到45.74%，7月有七家以上企业集中检修，涉及产能超过5000万吨；\n3. 金联创/中国工业新闻网《原料紧张缓解 山东地炼39家炼厂开工超六成》，2026年2月28日",
+            "site_name": "今日头条",
+            "site_icon": "https://cdn.deepseek.com/site-icons/toutiao.com",
+            "published_at": "2026-11-09T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://notice.10jqka.com.cn/api/original/787071c31781a6f0.pdf#1",
+            "title": "光大期货",
+            "snippet": "光大期货能化商品日报（2026年12月10日）\n一、研究观点\n提\n负为主，中国地炼开工率继续走高。据金联创开工率计算公式显\n示，截至12月9日，中国地炼常减压开工率为67.15%，较上周\n升1.73个百分点。\n百川盈孚统计，12月7日当周，国内沥青厂装置开工率为26.76%，\n环比上升0.06%；",
+            "site_name": "10jqka",
+            "site_icon": "https://cdn.deepseek.com/site-icons/10jqka.com.cn"
+          },
+          {
+            "type": "url",
+            "url": "https://www.315i.com.cn/rptCenter/list?pageIndex=1&productId=001&pageIndex=8&type=006#1",
+            "title": "报告中心",
+            "snippet": "### 2026年金联创中国炼厂运营监测年度报告目录\n### 2026年金联创溶剂油市场年度报告目录\n供应端年初，部分企业复工延迟，生产节奏明显放缓；...山东地区部分企业则长期停产溶剂油装置，改做精细化工类产品，行业整体开工率维持低位运行。部分中小型装置被迫关停，落后产能加速退出市场，供给格局重塑。",
+            "site_name": "315i.com.cn",
+            "site_icon": "https://cdn.deepseek.com/site-icons/315i.com.cn"
+          },
+          {
+            "type": "url",
+            "url": "http://webnewslt1.pobo.net.cn/Data/NENG/6824526.HTML#1",
+            "title": "相关资讯 :",
+            "snippet": "发布时间：2026年11月20日07:29\n外媒11月19日消息：美国自7月起对伊朗石油运输实施海上封锁，逐步切断中国独立炼油厂长期依赖的低价伊朗原油供应，令地方炼厂采购成本上升、利润空间收窄，并被迫降低开工率。\n分析师预计，山东地方炼厂开工率年末可能在50%左右获得支撑，非伊朗原油到港及相对充足的进口配额将帮助企业维持运营。",
+            "site_name": "上海澎博财经资讯有限公司",
+            "site_icon": "https://cdn.deepseek.com/site-icons/pobo.net.cn",
+            "published_at": "2026-11-19T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://intl.sci99.com/n/4/1437106.html#1",
+            "title": "CDU Run Rates at Shandong Independent Refineries Decreased WoW due to Large Capacity Under Maintenance",
+            "snippet": "CDU Run Rates at Shandong Independent Refineries Decreased WoW due to Large Capacity Under Maintenance\nJul 01, 2026 16:47:41\nIn the coming week, Rizhao Landbridge (70.19kbd), Dongying Aoxing (44.12kbd), and Shandong Shangneng (52.14kbd) plan to restart. Furthermore, some refineries may raise the run rate as the refining margins continue to improve.",
+            "site_name": "Sci99",
+            "site_icon": "https://cdn.deepseek.com/site-icons/sci99.com",
+            "published_at": "2026-06-30T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://goodsfu.10jqka.com.cn/20260911/c679835218.shtml#1",
+            "title": "【石油焦】三季度末开期，石油焦供应量或逐步收紧",
+            "snippet": "2026-09-11 17:44:37\n## 本文首发日期丨2026/9/7\n前期炼厂集中检修导致延迟焦化开工率处于低位，但自8月起，随着检修季结束，前期停产的炼厂陆续复产，当月已知有十余家炼厂有开工计划，万通、华龙、东盛、金泰、华祥新焦化、石家庄石化等相继复工，市场供应增量预期逐步兑现。",
+            "site_name": "同花顺",
+            "site_icon": "https://cdn.deepseek.com/site-icons/10jqka.com.cn",
+            "published_at": "2026-09-10T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://intl.sci99.com/n/4/1476390.html#1",
+            "title": "CDU Run Rates at Shandong Independent Refineries Increased WoW, Some Units Restarted due to Improved Refining Margins.",
+            "snippet": "CDU Run Rates at Shandong Independent Refineries Increased WoW, Some Units Restarted due to Improved Refining Margins.\nSCI\nJul 09, 2026 13:41:24\nHowever, as the refining margins improved, Rizhao Landbridge (70.19kbd), Dongying Aoxing (44.12kbd), and Shandong Shangneng (52.14kbd) restarted.\nBy: Charlie Sun",
+            "site_name": "Sci99",
+            "site_icon": "https://cdn.deepseek.com/site-icons/sci99.com",
+            "published_at": "2026-07-08T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://intl.sci99.com/n/4/1577586.html#1",
+            "title": "CDU Run Rates at Shandong Independent Refineries Increased WoW due to Some Refineries Raised the Run Rates",
+            "snippet": "Jul 30, 2026 08:53:16\nShandong Wantong (130.36kbd) plans to restart at the end of July, and Dongying Lianhe (84.23kbd) plan to restart in August, and Lihuayi Lijin (70.19kbd) plans to enter turnarounds in early August. Overall, the CDU run rate at Shandong independents is expected to edge up.\nBy: Charlie Sun",
+            "site_name": "Sci99",
+            "site_icon": "https://cdn.deepseek.com/site-icons/sci99.com",
+            "published_at": "2026-07-29T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "http://field.10jqka.com.cn/20260831/c679446522.shtml#1",
+            "title": "未来短期山东独立炼厂开工负荷或存下行压力",
+            "snippet": "# 未来短期山东独立炼厂开工负荷或存下行压力\n2026-08-31 16:09:03\n作者：田洪亮\n### 问财摘要\n## 部分检修炼厂恢复生产 开工负荷提升明显\n综合影响下，恢复生产的常减压产能远远大于检修的常减压产能，山东独立炼厂整体生产负荷的提升显著，这也验证了独立炼厂生产利润可观，促使检修炼厂加速恢复生产。",
+            "site_name": "同花顺",
+            "site_icon": "https://cdn.deepseek.com/site-icons/10jqka.com.cn",
+            "published_at": "2026-08-30T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://m.sohu.com/a/1009784118_122014422?scm=10008.1475_13-1475_13-11_11.0-0.0-1-0-0-0.0&spm=smwp.content-abroad.fd-d.11.1776940126287pRbHnlr#1",
+            "title": "总投资1274亿！2000万吨炼油、300万吨乙烯→",
+            "snippet": "2000万吨炼油、300万吨乙烯→\n当前，裕龙岛炼化一体化项目（一期）已进入全流程投产冲刺阶段，核心装置陆续完成中交、单机试车及联动试车，预计2026年二季度实现全流程贯通投产，标志着这个国内投资规模最大的民营炼化一体化项目，即将正式落地。\n项目核心概况\n2000万吨/年炼油装置\n素材来源 | 华瑞PEC石化资讯网",
+            "site_name": "Sohu",
+            "site_icon": "https://cdn.deepseek.com/site-icons/sohu.com",
+            "published_at": "2026-04-14T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.aastocks.com/tc/cnhk/quote/stock-news-content/600688/now.1527206#1",
+            "title": "傳發改委准煉油廠自6月起減產",
+            "snippet": "傳發改委准煉油廠自6月起減產\n諮詢機構Horizon Insights在一份報告中指出，山東省一些煉油廠近期接獲通知，可將產量降至不低於去年月度平均值的80%。\n此前該項政策使煉油廠受制於國內燃料價格上限與進口原油成本上漲的雙重壓力，部分煉油廠上月已因利潤大跌而開始減產。(su/da)",
+            "site_name": "AASTOCKS.com",
+            "site_icon": "https://cdn.deepseek.com/site-icons/aastocks.com",
+            "published_at": "2026-11-12T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.marketscreener.com/news/china-teapots-maintain-refinery-runs-to-cash-in-on-lucrative-fuel-sales-ce7e5fdddc8cf326#1",
+            "title": "China teapots maintain refinery runs to cash in on lucrative fuel sales",
+            "snippet": "# China teapots maintain refinery runs to cash in on lucrative fuel sales\nPublished on 03/12/2026 at 05:08 am EDT - Modified on 03/12/2026 at 05:10 am EDT\nReuters\n industry and trade sources said.\nPlants in Shandong province, China's hub for smaller refineries known as teapots that make up roughly a quarter of national output,\n up 2.89 percentage points on the week,\n buses,",
+            "site_name": "MarketScreener",
+            "site_icon": "https://cdn.deepseek.com/site-icons/marketscreener.com",
+            "published_at": "2026-03-11T16:00:00+00:00"
+          }
+        ]
+      }
+    },
+    {
+      "type": "reasoning",
+      "id": "32383de8-d363-4e7c-9baf-2e361a13d835",
+      "status": "completed",
+      "content": [
+        {
+          "type": "reasoning_text",
+          "text": "搜索结果中，结果1和2（来自搜索7）提到了具体的重启产能：山东岚桥石化350万吨装置和胜星石化380万吨装置于10月25日复产。这可能是用户需要的“restart_capacity”数据，但日期是10月25日，不在用户要求的11月10日至12月9日范围内。不过，这些复产可能是在11月，但日期是10月25日。用户要求的时间范围是2026-11-10至2026-12-09。也许这些复产的影响会体现在11月的报告中，但具体的重启日期可能不在时间范围内。用户可能希望得到在指定日期范围内发生的重启产能数据。那么，12月是否有重启呢？结果0（搜索9）提到“本月地炼暂无炼厂有检修计划”，这可能意味着没有重启。结果1（搜索9）提到“11月底和12月初京博石化、鑫泰石化及河北伦特检修完毕复产”，这暗示了重启产能，但可能没有具体数值。结果2（搜索9）显示了“地炼开工率：60.01%”，但这不是重启产能。用户要求的是“restart_capacity”指标，这可能是一个特定的数据点，也许隆众或金联创的周度报告会包含“重启产能”这一项。但我打开的页面没有显示。也许我需要搜索“隆众 重启产能 山东独立炼厂 周度”或“金联创 重启产能 山东地炼”。另外，用户提到“实际联网搜索”，所以我需要依赖公开可用的数据。也许我可以根据文本描述来推断“重启产能”的数值。但用户要求“不得编造、推算或插值”，所以只能提取明确给出的数值。那么，明确给出重启产能数值的搜索结果有哪些呢？搜索7的结果1和2给出了岚桥350万吨和胜星380万吨的重启产能。这些是具体的数值，但日期是10月25日。不过，用户的时间范围是11月10日至12月9日，也许这些数据仍然相关，因为它们在时间范围内被报道？但日期是10月25日，可能不在范围内。也许还有其他重启数据。结果1（搜索9）提到“11月底和12月初京博石化、鑫泰石化及河北伦特检修完毕复产”，但没有给出产能数值。也许我需要查找“京博石化 重启 产能”或“鑫泰石化 重启 产能”。为了更全面地覆盖可能的重启产能信息，我将同时进行多项搜索，以获取更具体的数据。"
+        }
+      ],
+      "summary": []
+    },
+    {
+      "type": "web_search_call",
+      "id": "srvtoolu_ds_03_deef7b322679430f882271b6e8db0152",
+      "status": "completed",
+      "kind": "deep_search",
+      "action": {
+        "type": "search",
+        "queries": [
+          "京博石化 重启 产能 万吨 2026年12月 山东",
+          "鑫泰石化 重启 产能 万吨 2026年12月",
+          "\"岚桥\" \"胜星\" 重启 产能 万吨 2026 山东",
+          "\"重启产能\" \"山东\" \"独立炼厂\" 2026年12月"
+        ],
+        "sources": [
+          {
+            "type": "url",
+            "url": "https://corp.sci99.com/news/56514075.html",
+            "title": "京博石化PP装置转产动态",
+            "snippet": "# 京博石化PP装置转产动态\n2026.12.07 \n京博石化20万吨/年Spherizone多区工艺聚丙烯装置2025年9月22日停车检修，重启时间待定；\n附：山东京博石油化工有限公司位于山东省滨州市博兴县经济开发区，是以石油化工为主业、集石油炼制与后续深加工为一体的大型民营企业。",
+            "site_name": "SCI99.com",
+            "site_icon": "https://cdn.deepseek.com/site-icons/sci99.com",
+            "published_at": "2026-12-06T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "http://www.sdsiwei.net/uploadfile/2025/0509/20250509025729237.pdf#1#1#1",
+            "title": "安全评价报告业务信息",
+            "snippet": "## 安全评价报告业务信息  \n| 单位名称、项目名称： 山东京博石油化工有限公司60万吨/年高性能聚丙烯树脂及配套项目安全设施竣工验收评价报告 | 单位名称、项目名称： 山东京博石油化工有限公司60万吨/年高性能聚丙烯树脂及配套项目安全设施竣工验收评价报告 |\n项目名称：60万吨/年高性能聚丙烯树脂及配套等四项目  \n签订地点：山东省滨州市博兴县经济开发区",
+            "site_icon": "https://cdn.deepseek.com/site-icons/sdsiwei.net"
+          },
+          {
+            "type": "url",
+            "url": "https://www.zjtfqh.com/uploadfile/file/2026/07/28/20260728105604271178/20260723%E3%80%90%E7%BA%AF%E8%8B%AF%E8%8B%AF%E4%B9%99%E7%83%AF%E3%80%91%E4%BD%8E%E5%BA%93%E5%AD%98.pdf#2#2#2",
+            "title": "企业 年产能 停车时间 重启时间 大庆三聚 3 2023/4/21 未定 <t...",
+            "snippet": " 企业 | 年产能 | 停车时间 | 重启时间 |\n| 新浦...\n| 京博石化 | 67 | 2026/7/17 | 2026/8/17 |\n数据来源：隆众，紫金天风期货\n## 三S开工整体偏弱，整体库存处于高位，近期开始下滑  ",
+            "site_name": "紫金天风期货",
+            "site_icon": "https://cdn.deepseek.com/site-icons/zjtfqh.com"
+          },
+          {
+            "type": "url",
+            "url": "https://nenghua.mysteel.com/a/26121013/BB505D17D968091D.html",
+            "title": "[成品油]：二调：滨州京博石化成品油价格上调",
+            "snippet": "# [成品油]：二调：滨州京博石化成品油价格上调\n2026-12-10 13:39 来源：隆众资讯 作者：闫静文\n隆众资讯12月10日报道：二调：山东京博石化汽油涨80-81，-35#柴油涨60。...该厂原油一次加工能力350万吨/年，常减压装置正常开工，炼厂出货尚可，企业对后市预期谨慎乐观。",
+            "site_name": "我的钢铁网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/mysteel.com",
+            "published_at": "2026-12-09T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "http://goodsfu.10jqka.com.cn/20261210/c682728663.shtml",
+            "title": "【观点】南华期货：沥青夜盘反弹近1%，期现基差大幅收敛",
+            "snippet": "2026-12-10 09:38:52\n来源：同花顺期货通\n装置方面云南石化12月8日复产沥青、已出成品并正常出货、本次计划生产3万至4万吨，山东胜星石化12月8日同步复产、日产3500至4500吨，叠加部分炼厂间歇复产，下周开工率预计小幅回升，而终端淡季需求继续回落，厂库累积压力渐显。",
+            "site_name": "同花顺",
+            "site_icon": "https://cdn.deepseek.com/site-icons/10jqka.com.cn",
+            "published_at": "2026-12-09T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.jbshihua.com/uploadfile/file/20211011/1633919720933959.pdf#9#90#9",
+            "title": "氢气 3.56 去柴油改质 抽余油 21.58 <t...",
+            "snippet": "| 14 | 100万吨/年轻油改质制芳烃装置及配套设施扩建项目 | 异己烷 | 1.8 | 外售 |\n| 14 | 100万吨/年轻油改质制芳烃装置及配套设施扩建项目 | 正己烷 | 0.82 | 外售 |\n| 15 | 80万吨/年蜡油加氢装置 | 精制蜡油 | 70.07 | 外售 |",
+            "site_name": "京博石化",
+            "site_icon": "https://cdn.deepseek.com/site-icons/jbshihua.com"
+          },
+          {
+            "type": "url",
+            "url": "http://www.jbshihua.com/uploadfile/file/20200923/1600822305781553.pdf#9#99#9",
+            "title": "序号 名称 建设内容 1 山东京博中聚新材料有限公司60万吨/年高性能聚丙烯树脂及配套项目 主要建设聚丙烯生产线1条，包括原料精...",
+            "snippet": " 序号 | 名称 | 建设内容 |\n## 2.3.4 厂区总平面布置及工厂储运  \n#### 2.3.4.1 平面布置  \n中部区域自北向南依次为在建的204万吨/年K- COT制丙烯及配套项目、在建的60万吨/年高性能聚丙烯树脂及配套项目、规划建设的30万吨/年高性能聚苯乙烯树脂及配套项目；",
+            "site_name": "京博石化",
+            "site_icon": "https://cdn.deepseek.com/site-icons/jbshihua.com"
+          },
+          {
+            "type": "url",
+            "url": "https://www.zjtfqh.com/uploadfile/file/2026/03/04/20260304151315013041/20260303%E3%80%90%E7%BA%AF%E8%8B%AF%E8%8B%AF%E4%B9%99%E7%83%AF%E3%80%91%E5%9C%B0%E7%BC%98%E9%A3%8E%E6%9A%B4.pdf#2%232%232",
+            "title": "企业 年产能 停车时间 重启时间 企业 年产能 停车时间 重启时间 <...",
+            "snippet": " 企业 | 年产能 | 停车时间 | 重启时间 |\n| 企业 | 年产能 | 停车时间 | 重启时间 |\n| 京博石化 | 67 | 2025/10/10 | 未定 |\n| 延长石化 | 12 | 2026...\n数据来源：隆众，紫金天风期货",
+            "site_name": "紫金天风期货",
+            "site_icon": "https://cdn.deepseek.com/site-icons/zjtfqh.com"
+          },
+          {
+            "type": "url",
+            "url": "https://www.jbshihua.com/uploadfile/file/20211011/1633919498274918.pdf#22#72#22",
+            "title": "在实际规划建设过程中，企业对“5万吨/年高性能POE弹性体及配套项目”建设方案进行了如下调整：项目分三期建设，一期工程建设地点位于京博聚芳公司东侧新增地块，新建650吨/年POE装置，以乙烯、1- 辛烯为原料，年产POE650吨/年，一期工程建设地点、建设...",
+            "snippet": "二期工程建设地点位于京博石化南部项目区，新建一套30000吨/年POE和PB- 1柔性装置，通过原料切换，生产20000吨/年聚烯烃类树脂（POE）和10000吨/年聚丁烯（PB- 1）；\n### 3.2 石化南区概况  \n项目名称：山东京博石油化工有限公司5万吨/年高性能POE弹性体及配套项目（二期）  ",
+            "site_name": "京博石化",
+            "site_icon": "https://cdn.deepseek.com/site-icons/jbshihua.com"
+          },
+          {
+            "type": "url",
+            "url": "https://corp.sci99.com/news/?page=1035&siteid=3#1",
+            "title": "卓创要闻 NEWS",
+            "snippet": "京博石化20万吨/年Spherizone多区工艺聚丙烯装置2025年9月22日停车检修，重启时间待定；40万吨/年的Spheripol环管工艺聚丙烯装置产PA14D。附：山东京博石油化工有限公司位于山东省滨州市博兴县经济开发区，是以...\n2026年11月13日",
+            "site_name": "SCI99.com",
+            "site_icon": "https://cdn.deepseek.com/site-icons/sci99.com",
+            "published_at": "2026-11-12T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://m.dzplus.dzng.com/share/general/0/NEWS3620619LXQIQUKREQXIC#1",
+            "title": "“两抓两促”年中答卷｜“减油增化”强链条 绿智赋能产业向“新”突围",
+            "snippet": "李鸿斐 来源：大众新闻·鲁中晨报\n2026-08-20 17:09:16原创\n总投资53.85亿元的100万吨/PO/TBA/MTBE联产化学品系列生产装置，是全球第五套、国内第四套，项目采用泰国因多拉玛公司的共氧化法生产环氧丙烷(PO)，具有能耗低、三废排放少等显著特点，预计2026年12月竣工投产；",
+            "site_name": "Dzng",
+            "site_icon": "https://cdn.deepseek.com/site-icons/dzng.com",
+            "published_at": "2026-08-19T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://ajj.zibo.gov.cn/gongkai/channel_6181f249e122a9130cc002d2/doc_68f9c979cc7df6a9a1a89e48.html#1",
+            "title": "淄博市应急管理局危险化学品生产企业行政许可通告（2025年危化第26号）",
+            "snippet": "发文日期： | 2025-10-11 | 发布机构： | 淄博市应急管理局 \n行政相对人名称\n行政许可决定书文号\n许可决定日期\n证书截止日期\n*许可内容\n淄博鑫泰石化有限公司\n(鲁)WH安许证字〔2025〕030446号\n变更许可范围\n2025/10/9\n2027/5/14\n石脑油（中间产品）393632吨/年、",
+            "site_name": "淄博市应急管理局",
+            "site_icon": "https://cdn.deepseek.com/site-icons/zibo.gov.cn",
+            "published_at": "2025-10-22T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.oilchem.net/26-1109-16-9fa54a8a79d2fa73.html#1",
+            "title": "[隆众聚焦]：丙烯多空博弈加剧 后市高位震荡回落为主",
+            "snippet": "发布时间：2026-11-09 16:56 来源：隆众资讯 责任编辑：齐娟 \n一、供应端：丙烯装置波动频繁 供给预期先紧后松\n图1 2026年国内丙烯产量及产能利用率走势图（万吨）\n表1 国内PDH装置运行状态一览（单位：万吨）\n省份\n企业简称\n装置\n产能\n装置状态\n山东\n鑫泰石化\nPDH\n30\n正常运行\n山东",
+            "site_name": "隆众",
+            "site_icon": "https://cdn.deepseek.com/site-icons/oilchem.net",
+            "published_at": "2026-11-08T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://eiacloud.com/gs/detail/2?id=61110ZrIbi#1",
+            "title": "淄博鑫泰石化有限公司全厂流程优化产品结构调整项目竣工环境保护设施竣工调试公示",
+            "snippet": "[山东] 淄博鑫泰石化有限公司全厂流程优化产品结构调整项目竣工环境保护设施竣工调试公示\n本项目为技术改造项目，主要建设内容包括：在现有50万吨/年加氢改质装置基础上改造为50万吨/年蜡油加氢装置；\n项目于2026年8月开工建设，2026年10月竣工建设完成并试运营，环保设施从2026年10月开始试运行并进行环保调试。",
+            "site_name": "尚云环境",
+            "site_icon": "https://cdn.deepseek.com/site-icons/eiacloud.com",
+            "published_at": "2026-11-09T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.oilchem.net/26-1209-16-9bcd66f0ff9ba9a4.html",
+            "title": "[热点聚焦]：供需边际改善支撑甲苯行情",
+            "snippet": "发布时间：2026-12-09 16:38 来源：隆众资讯 责任编辑：相淼佳 \n目前，山东地区鲁.清石化、鑫泰石化HDA装置复产，对甲苯消耗增量。\n供应端，鑫岳化工装置重整装置预计本周末重启，其他炼厂装置运行负荷稳定。\n综合来看，边际...",
+            "site_name": "隆众",
+            "site_icon": "https://cdn.deepseek.com/site-icons/oilchem.net",
+            "published_at": "2026-12-08T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://nenghua.mysteel.com/a/26071311/7EF851B482FBAC6E.html#1",
+            "title": "[丙烯]：淄博鑫泰石化丙烯价格二调",
+            "snippet": "# [丙烯]：淄博鑫泰石化丙烯价格二调\n2026-07-13 11:20 来源：隆众资讯 作者：邵晨曦\n隆众资讯7月13日报道：淄博鑫泰石化产能10万吨/年气分装置正常运行；30万吨/年PDH装置2025年11月5日停车，2026年7月12日重启产出产品。",
+            "site_name": "我的钢铁网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/mysteel.com",
+            "published_at": "2026-07-12T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://nenghua.m.mysteel.com/a/26071411/4ED7F3190DE18C83_abc.html#1",
+            "title": "[丙烯]：淄博鑫泰石化丙烯价格三调",
+            "snippet": "## [丙烯]：淄博鑫泰石化丙烯价格三调\n2026-07-14 11:50 来源：隆众资讯 作者：邵晨曦\n隆众资讯7月14日报道：淄博鑫泰石化产能10万吨/年气分装置正常运行；30万吨/年PDH装置2025年11月5日停车，2026年7月12日重启产出产品。",
+            "site_name": "我的钢铁网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/mysteel.com",
+            "published_at": "2026-07-13T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://ajj.zibo.gov.cn/gongkai/channel_6181f249e122a9130cc002d2/doc_697c5028f84e0d9db0c7a7b2.html#1",
+            "title": "淄博市应急管理局易制毒企业行政许可通告（2026年易制毒第1号）",
+            "snippet": "发文日期： | 2026-01-16 | 发布机构： | 淄博市应急管理局 \n淄博市应急管理局行政许可情况一览表（2026年易制毒第1批）\n行政相对人名称\n行政许可决定书文号\n申请事项\n许可决定日期\n证书截止日期\n*许可内容\n淄博鑫泰石化有限公司\n变更产量\n2026/1/12\n2027/5/14\n生产：甲苯337510吨/年",
+            "site_name": "淄博市应急管理局",
+            "site_icon": "https://cdn.deepseek.com/site-icons/zibo.gov.cn",
+            "published_at": "2026-01-29T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://nenghua.mysteel.com/a/26063010/020884F8802C99AC.html#1",
+            "title": "[丙烯]：淄博鑫泰石化丙烯价格快讯",
+            "snippet": "## [丙烯]：淄博鑫泰石化丙烯价格快讯\n2026-06-30 10:34 来源：隆众资讯 作者：邵晨曦\n隆众资讯6月30日报道：淄博鑫泰石化产能10万吨/年气分装置正常运行；30万吨/年PDH装置2025年11月5日停车，恢复时间待定。",
+            "site_name": "我的钢铁网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/mysteel.com",
+            "published_at": "2026-06-29T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://d.drcnet.com.cn/?docid=8392336&leafid=18866#1",
+            "title": "沥青 冬储逻辑面临重构",
+            "snippet": "沥青 冬储逻辑面临重构\n2026-11-05\n复产已从计划落地转为实际行动，但呈现轮动推进的特征。据相关装置动态，山东岚桥石化350万吨装置、胜星石化380万吨装置均于10月25日复产，日产量分别为2500吨和3500～4000吨；\n作者：张伟伟 张雷 来源：《期货日报》2026年11月05日",
+            "site_name": "国研网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/drcnet.com.cn",
+            "published_at": "2026-11-04T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://m.mysteel.com/a/26110508/31948810FEACF844_abc.html#1",
+            "title": "中盛期货：沥青冬储逻辑面临重构",
+            "snippet": "2026-11-05 08:39 来源：期货日报\n复产已从计划落地转为实际行动，但呈现轮动推进的特征。据相关装置动态，山东岚桥石化350万吨装置、胜星石化380万吨装置均于10月25日复产，日产量分别为2500吨和3500~4000吨；...但需注意的是，相关预测显示，开工率不升反降，排产兑现受原料端约束。",
+            "site_name": "我的钢铁网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/mysteel.com",
+            "published_at": "2026-11-04T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/11/rptid/845481120122/index.phtml#1",
+            "title": "沥青周度行情分析：高估值回落 跟随原油波动",
+            "snippet": "# 沥青周度行情分析：高估值回落 跟随原油波动\n类别：金融工程 机构：海证期货有限公司 研究员：郑梦琦 日期：2026-10-16\n山东岚桥石化炼厂9月18日起全厂停产，预计10月19日开工，月产量约6-7万吨。山东胜星石化380万吨常减压装置10月10日复产沥青，日产3500-4000吨。",
+            "site_name": "新浪网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/sina.com.cn",
+            "published_at": "2026-10-15T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.163.com/dy/article/L10IQGVV05568W0A.html?spss=adap_pc#1",
+            "title": "【周度视点】能源化工|沥青：估值高位，成本受抑制",
+            "snippet": "2026-07-04 14:53:11 来源: 新浪财经 河北 举报\n来源：市场资讯\n（来源：海证期货研究院）\n山东岚桥石化5月13日沥青停产，6月29日加温，7月有成品产出；山东胜星石化6月12日复产沥青，6月28日转产渣油，日产4500-5500吨；",
+            "site_name": "网易手机",
+            "site_icon": "https://cdn.deepseek.com/site-icons/163.com",
+            "published_at": "2026-07-03T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://webnewsdx4.pobo.net.cn/Data/NENG/6810843.HTML#1",
+            "title": "相关资讯 :",
+            "snippet": "发布时间：2026年11月05日07:51\n供给端，岚桥、胜星等地方炼厂的复产计划陆续落地，11月排产较上月回升，此前支撑价格单边上行的“原料断供—供给收缩”逻辑正逐步松动。\n据相关装置动态，山东岚桥石化350万吨装置、胜星石化380万吨装置均于10月25日复产，日产量分别为2500吨和3500~4000吨；",
+            "site_name": "上海澎博财经资讯有限公司",
+            "site_icon": "https://cdn.deepseek.com/site-icons/pobo.net.cn",
+            "published_at": "2026-11-04T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.xinhu.cn/attachments/2610/26/81ca1a92c77cf4d.pdf#1#1#1",
+            "title": "基本面偏弱，盘面弱于原油",
+            "snippet": "化工 /2026.10.24  \n## 核心观点  \n供应端，10- 11月中东原料到港增加，地炼陆续上调排产，岚桥、胜星、新海即将复产，山东供应将有所增加；\n## 2026年9月沥青产量  \n## 周度产量  \n云沥青对炼厂后期生产跟踪来看，岚桥即将复产，但部分炼厂间歇生产，后续供应或将下降。",
+            "site_name": "新湖期货",
+            "site_icon": "https://cdn.deepseek.com/site-icons/xinhu.cn"
+          },
+          {
+            "type": "url",
+            "url": "https://101.230.176.2/ftpfile/static/file/upload/file/202605/17/07ZpTsGMEMNfmnfp.pdf#1#2#1",
+            "title": "供需两弱，跟随成本波动",
+            "snippet": "海证期货研究所  2026年5月8日  \n山东胜星石化4月29日复产沥青，但5月7日转产渣油，正常生产时日产4500- 5500吨；\n## 一、供应角度：中国沥青装置检修计划  \n| 地区 | 省份 | 所属 | 企业名称 | 装置状态 | 沥青产能（万吨） | 停产开始时间 | 停产结束时间 | 备注 |"
+          },
+          {
+            "type": "url",
+            "url": "https://m.163.com/dy/article/LA869EBI05568W0A.html#1",
+            "title": "沥青原料供应仍存不确定性 盘面维持高位运行",
+            "snippet": "新浪财经\n来源：市场资讯\n（来源：海证期货）\n【重要资讯】\n胜星石化380万吨常减压装置已于10月25日复产沥青，复产后日产3500-4000吨，库存低位。\n岚桥石化350万吨常减压装置已于10月25日复产沥青，隆众口径日产2500吨，百川口径日产3500吨，预计生产一个月，月产量10万吨，库存低位。\n【逻辑分析】",
+            "site_name": "手机网易网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/163.com",
+            "published_at": "2026-10-26T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "http://webnewsdx3.pobo.net.cn/Data/NENG/6813640.HTML#1",
+            "title": "相关资讯 :",
+            "snippet": "发布时间：2026年11月09日14:32\n岚桥（10/25复产）、胜星（10/25复产、10/30转产渣油）、东明（10/31复产）、新海、福建联合等复产轮动推进。开工率24.5%（截至11/5当周），周产量38.27万吨，环比均回升。供应回升方向明确，但排产兑现仍受原料端约束。",
+            "site_name": "澎博财经",
+            "site_icon": "https://cdn.deepseek.com/site-icons/pobo.net.cn",
+            "published_at": "2026-11-08T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://101.230.176.2/ftpfile/static/file/upload/file/202605/29/qkJZc2DQLt20NKPE.pdf#1#2#1",
+            "title": "成本主导，沥青承压",
+            "snippet": "——2026年6月份沥青期货行情策略展望  \n海证期货研究所  2026年5月29日  \n国内沥青周度总产量（万吨）\n胜星石化6月3日沥青停产并转产渣油。\n二、供给端：中国沥青装置检修计划  \n| 地区 | 省份 | 所属 | 企业名称 | 装置状态 | 沥青产能（万吨） | 停产开始时间 | 停产结束时间 | 备注 |"
+          },
+          {
+            "type": "url",
+            "url": "https://reportify.cn/reports/1309314280054722560#7#12#7",
+            "title": "Date 丙烯山东地区平衡表（月度） 山东地区丙烯需求 丙烯总...",
+            "snippet": "备注：计算开工率 \\(=\\) （钢联纠正）产量／统计产能，仅作参考  \n## 丙烯上游－炼厂/主营开工73.3%（+0.3），地炼开工51.0%（-0.2）  \n## 主要装置变化：\n东华茂名（60）、巨正源1#（60）、宁夏润丰（30）依次重启，PDH开工率 \\(71\\%\\) 。",
+            "site_name": "Reportify",
+            "site_icon": "https://cdn.deepseek.com/site-icons/reportify.cn"
+          },
+          {
+            "type": "url",
+            "url": "https://webnewsdx1.pobo.net.cn/Data/NENG/6822039.HTML#1",
+            "title": "相关资讯 :",
+            "snippet": "中东原油升水回落，中国独立炼厂趁低价增加采购\n发布时间：2026年11月18日07:10\n贸易商表示，美国中期选举后布伦特期货大幅下跌，加上海运费率下降，进一步降低了原油进口成本，促使山东等地独立炼厂在年底前加快使用剩余进口配额。",
+            "site_name": "上海澎博财经资讯有限公司",
+            "site_icon": "https://cdn.deepseek.com/site-icons/pobo.net.cn",
+            "published_at": "2026-11-17T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.oilchem.net/26-0818-16-db1f9c01d1878840.html#1",
+            "title": "[成品油]：承压筑底后回暖修复：2026炼厂开工走势分析及预判",
+            "snippet": "发布时间：2026-08-18 16:54 来源：隆众资讯 责任编辑：刘炳娟 \n3、下半年复工炼厂增加 负荷存持续上涨预期\n8月以来，国内炼厂复工节奏加快，富海联合石化、昌邑石化、盛虹炼化、东北宝来浩业等多家炼厂陆续结束检修复产，同时浙江区域大炼化第三套装置顺利复工，带动独立地炼开工率持续回升。",
+            "site_name": "隆众",
+            "site_icon": "https://cdn.deepseek.com/site-icons/oilchem.net",
+            "published_at": "2026-08-17T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://notice.10jqka.com.cn/api/original/a45d3e7b9421de5.pdf#1",
+            "title": "华泰期货",
+            "snippet": "2026年12月06日\n而2026年12月主营炼厂延续“保油减化”，裂解开工回升亦或进一步受限。\n主要集中于一季度末及四季度投产；\n表1:2026年中国丙烯投产表 | 单位：万吨/年 ...... 11\n图 13: 主营炼厂开工率 | 单位：% ...... 14\n图 14:山东独立炼厂开工率 | 单位：% ...... 14",
+            "site_name": "10jqka",
+            "site_icon": "https://cdn.deepseek.com/site-icons/10jqka.com.cn"
+          },
+          {
+            "type": "url",
+            "url": "https://reportify.cn/reports/1296572309120880640#7#14#7",
+            "title": "Date 丙烯山东省平衡表（月度） 山东省丙烯需求 丙烯总产量加权开工率*甲醇MOM%...",
+            "snippet": "| 2025年12月 | 96 | 65.1 | 8.95 | 91 | 70.5 | 3.66 | 5 | 74 | 0.53 | 16 | (49.18) | 81 | 13.44 | 81 | 2.86 |  |\n备注：计算开工率 \\(=\\) （钢联纠正）产量/统计产能，仅作参考  \n山东省丙烯月度平衡量变化情况",
+            "site_name": "Reportify",
+            "site_icon": "https://cdn.deepseek.com/site-icons/reportify.cn"
+          },
+          {
+            "type": "url",
+            "url": "https://goodsfu.10jqka.com.cn/20260911/c679835218.shtml#1",
+            "title": "【石油焦】三季度末开期，石油焦供应量或逐步收紧",
+            "snippet": "2026-09-11 17:44:37\n## 本文首发日期丨2026/9/7\n前期炼厂集中检修导致延迟焦化开工率处于低位，但自8月起，随着检修季结束，前期停产的炼厂陆续复产，当月已知有十余家炼厂有开工计划，万通、华龙、东盛、金泰、华祥新焦化、石家庄石化等相继复工，市场供应增量预期逐步兑现。",
+            "site_name": "同花顺",
+            "site_icon": "https://cdn.deepseek.com/site-icons/10jqka.com.cn",
+            "published_at": "2026-09-10T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://reportify.cn/reports/1255974818109591552#6#13#6",
+            "title": "Date 丙烯山东地区平衡表（月度） 山东地区丙烯供应 丙烯总产量加...",
+            "snippet": "备注：计算开工率 \\(=\\) （钢联纠正）产量/统计产能，仅作参考  \n## 本周平衡表变化：\n下周，万华蓬莱（90）检修结束后计划回归，区域PDH开工逐步抬升，丙烯供应增加。\n资料来源：钢联，国泰君安期货研究\n- 下周，万华蓬莱（90）、巨正源1#（60）计划重启，PDH开工预计继续抬升至60%左右。",
+            "site_name": "Reportify",
+            "site_icon": "https://cdn.deepseek.com/site-icons/reportify.cn"
+          }
+        ]
+      }
+    },
+    {
+      "type": "reasoning",
+      "id": "b4d387a9-7b71-40f8-a64f-0f66cac06e09",
+      "status": "completed",
+      "content": [
+        {
+          "type": "reasoning_text",
+          "text": "搜索结果中，关于“restart_capacity”的明确数据似乎不多。用户可能期望的是从隆众或金联创的报告中提取“重启产能”的数值。但我打开的隆众报告并没有明确列出“重启产能”这一项，而是提到了“有炼厂检修催化装置复产”，但没有给出具体产能数值。金联创的报告可能也类似。不过，用户要求“只查询指标 restart_capacity”，这可能是一个特定的数据字段。也许在隆众的周度报告中有“重启产能”这一项，但我没有找到。也许我可以搜索“隆众 重启产能 山东独立炼厂 周度 2026年11月”。另外，用户提到“优先原始报告”，所以我应该尝试查找隆众或金联创的原始报告。结果1（搜索0）是隆众的催化裂化装置开工率报告，其中提到了“复产”，但可能没有具体产能数值。结果0（搜索2）是隆众的周度产能利用率报告，可能包含“重启产能”的细节。但我打开后没有看到。也许这些报告是付费的，只有摘要可见。那么，我可能需要依赖其他来源中明确给出的数值，比如岚桥和胜星的重启产能。但这些数据的日期是10月25日，不在用户指定的范围内。不过，用户的时间范围是11月10日至12月9日，也许这些重启事件是在11月被报道的，但日期是10月25日。这有点棘手。也许我可以包含这些数据，但日期需要是报告发布日期吗？用户要求“每个日期分别返回”，这个日期可能指的是数据对应的日期，而不是发布日期。对于重启产能来说，日期可能是重启发生的日期。那么，岚桥和胜星的重启日期是10月25日，这不在11月10日至12月9日之间。所以可能不应该包含。那么，12月是否有重启呢？结果1（搜索9）提到“11月底和12月初京博石化、鑫泰石化及河北伦特检修完毕复产”，但没有给出产能数值。也许我可以搜索“京博石化 复产 产能 万吨”。另外，结果4（搜索12）提到“鑫泰石化HDA装置复产”，但这是HDA装置，可能不是常减压装置。用户要求的是“山东独立炼厂周度开工、产量、利润、检修复产”，但指标是“restart_capacity”。这可能指的是常减压装置的重启产能。也许隆众的周度报告会包含“本周重启产能”这一项。但我没有找到。也许我可以搜索“隆众 山东独立炼厂 周度 重启产能 2026年12月”。既然搜索可能无法直接找到明确标注的“restart_capacity”数据，我需要基于现有信息进行推断。但用户明确禁止推算。因此，我可能只能提供明确包含“重启产能”数值的记录。那么，哪些记录明确给出了重启产能呢？搜索7的结果1和2给出了岚桥350万吨和胜星380万吨的重启产能。这些是具体的数值。此外，搜索14的结果4提到“超1500万吨/年产能回归”，但这可能是一个汇总数据，而不是针对特定日期的。这可能不是用户想要的。用户可能想要的是特定日期的重启产能数据。也许我可以提供岚桥和胜星的数据，但日期是10月25日，不在范围内。或者，我可以提供报告发布日期（11月5日）的数据，但那样数值仍然是350和380万吨。用户要求“每个日期分别返回”，所以我可以将日期设为报告发布日期，但数值是重启产能。然而，用户要求的是“2026-11-10 至 2026-12-09”期间的数据。如果报告发布日期是11月5日，那就在范围之外。所以这些数据可能不适用。也许在11月10日至12月9日期间，有其他炼厂重启。结果4（搜索12）提到“鑫岳化工装置重整装置预计周末重启”，但没有给出产能。结果4（搜索2）提到“山东胜星石化12月8日同步复产”，但胜星之前已经重启过，这可能是一次新的重启吗？结果4（搜索2）说“山东胜星石化12月8日同步复产”，这可能意味着胜星在12月8日重启了某些装置。但产能是多少呢？之前提到胜星有380万吨的产能。所以也许可以认为胜星在12月8日重启了380万吨的产能？但这是推测。用户禁止推算。所以不能这样。那么，也许我可以查找“胜星石化 12月8日 复产 产能 万吨”来确认。为了全面获取信息，我将同时搜索“胜星石化 12月8日 复产 产能”、“京博石化 11月底 复产 产能”以及“山东独立炼厂 重启产能 周度 隆众 2026年12月”。"
+        }
+      ],
+      "summary": []
+    },
+    {
+      "type": "web_search_call",
+      "id": "srvtoolu_ds_04_5d70acf6718f4e479c6b2b3291009993",
+      "status": "completed",
+      "kind": "deep_search",
+      "action": {
+        "type": "search",
+        "queries": [
+          "\"胜星石化\" \"12月8日\" 复产 产能 万吨",
+          "\"京博石化\" 复产 产能 万吨 2026年11月 山东",
+          "\"山东独立炼厂\" \"重启产能\" 周度 2026年12月 隆众"
+        ],
+        "sources": [
+          {
+            "type": "url",
+            "url": "https://www.citicsf.com/e-futures/content/000508/827377",
+            "title": "今日能化要闻｜美国战略石油储备原油库存降至有记录以来最低水平；聚酯减产兑现",
+            "snippet": "1、山东胜星石化复产沥青\n山东胜星石化复产沥青\n据隆众资讯，山东胜星石化12月8日复产沥，正常日产3500-4500吨，涉及沥产能220万吨/年。\nAI解读：山东地区沥供应端恢复，区域内货源增加，或对华东及山东沥青现货流通形成补充，影响炼厂出货节奏与库存去化，同时提升原油加工需求，产业链关注供应回升对区域价差的传导。",
+            "site_name": "citicsf.com",
+            "site_icon": "https://cdn.deepseek.com/site-icons/citicsf.com",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "http://goodsfu.10jqka.com.cn/20261210/c682728663.shtml",
+            "title": "【观点】南华期货：沥青夜盘反弹近1%，期现基差大幅收敛",
+            "snippet": "2026-12-10 09:38:52\n来源：同花顺期货通\n装置方面云南石化12月8日复产沥青、已出成品并正常出货、本次计划生产3万至4万吨，山东胜星石化12月8日同步复产、日产3500至4500吨，叠加部分炼厂间歇复产，下周开工率预计小幅回升，而终端淡季需求继续回落，厂库累积压力渐显。",
+            "site_name": "同花顺",
+            "site_icon": "https://cdn.deepseek.com/site-icons/10jqka.com.cn",
+            "published_at": "2026-12-09T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://finance.sina.cn/futuremarket/qsyw/2026-12-09/detail-inkcnwnw2487832.d.html",
+            "title": "沥青11月实际产量超排产预期21万吨 盘面暂且观望",
+            "snippet": "# 沥青11月实际产量超排产预期21万吨 盘面暂且观望\n（来源：海证期货）\n【重要资讯】\n山东胜星石化12月8日复产沥青，正常日产3500-4500吨，涉及沥青产能220万吨/年。\n【逻辑分析】\n沥青11月实际产量超排产预期21万吨，中石油、中石化及地炼产量均超排产预期，近期山东胜星石化复产沥青。",
+            "site_name": "新浪财经",
+            "site_icon": "https://cdn.deepseek.com/site-icons/sina.cn",
+            "published_at": "2026-12-08T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://licai.cofool.com/user/guide_view_3557863.html",
+            "title": "【观点】南华期货：沥青夜盘反弹近1%，期现基差大幅收敛_叩富问财",
+            "snippet": "发布时间：24分钟前阅读：2\n同花顺期货财经达人\n装置方面云南石化12月8日复产沥青、已出成品并正常出货、本次计划生产3万至4万吨，山东胜星石化12月8日同步复产、日产3500至4500吨，叠加部分炼厂间歇复产，下周开工率预计小幅回升，而终端淡季需求继续回落，厂库累积压力渐显。",
+            "site_name": "叩富网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/cofool.com"
+          },
+          {
+            "type": "url",
+            "url": "https://futures.cngold.org/shiyouliqing/c10223824.html#1",
+            "title": "终端需求持续走弱 沥青盘面价格仍弱势振荡为主",
+            "snippet": "2025-12-10 09:11:02\n【重要资讯】\n山东胜星常减压装置于12月7日转产渣油，预计12月20日左右复产沥青，正常生产时日产5500-6000吨，库存低位。\n【逻辑分析】\n供应端，山东胜星石化20日复产沥青，华北主力限量、释放3月底冬储合同，华南主力及海南炼厂产量均较高。\n（来源：海证期货）",
+            "site_name": "金投网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/cngold.org",
+            "published_at": "2025-12-09T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://m.weibo.cn/status/5373946263503895",
+            "title": "混石研究-严选",
+            "snippet": "### 混石研究-严选\n#### 1小时前 来自 微博网页版\n12月#沥青#步入传统消费淡季，叠加局部供应复产，基本面边际转弱，今日盘面跌势相对较大。\n供应方面，山东胜星石化12月8日复产沥青，正常日产3500-4500吨，涉及产能220万吨/年，叠加江苏地区部分炼厂日产下降，整体供应端压力有所显现。",
+            "site_name": "微博",
+            "site_icon": "https://cdn.deepseek.com/site-icons/weibo.cn"
+          },
+          {
+            "type": "url",
+            "url": "https://nenghua.mysteel.com/a/26120811/8C6A1079C5F244BE.html",
+            "title": "[沥青] ：12月8日山东市场沥青价格行情",
+            "snippet": "# [沥青] ：12月8日山东市场沥青价格行情\n2026-12-08 11:30 来源：隆众资讯 作者：曹梦薇\n【市场动态】山东地区：今日山东...今日胜星石化复产沥青，区内供应有所增加，但终端需求表现疲软，业者看跌情绪较浓，",
+            "site_name": "我的钢铁网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/mysteel.com",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.mysteel.com/oilchem/a/26120812/C1E4738929D584F0.html",
+            "title": "[加氢苯相关]：山东地炼石油苯价格汇总（20261208）",
+            "snippet": "## [加氢苯相关]：山东地炼石油苯价格汇总（20261208）\n2026-12-08 12:03 来源：隆众资讯 作者：王凤芹",
+            "site_name": "我的钢铁网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/mysteel.com",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://m.hicend.com.cn/ftpfile/static/file/upload/file/202612/09/k5R50JSbhuBnRHBv.pdf#1",
+            "title": "海证研究|晨评",
+            "snippet": "山东胜星石化12月8日复产沥青，正常日产3500-4500吨，涉及沥青产能220\n吨，实际产量较排产计划增加8万吨，增量集中在云南石化和华北石化，广东石\n化产量环比增加；\n吨，实际产量较排产计划增加5万吨；\n地炼沥青产量95万吨，环比增加11万吨，同比减少39万吨，实际产量较\n石化阶段性复产，无棣鑫岳月底沥青恢复生产。",
+            "site_name": "hicend.com.cn",
+            "site_icon": "https://cdn.deepseek.com/site-icons/hicend.com.cn"
+          },
+          {
+            "type": "url",
+            "url": "https://nenghua.mysteel.com/a/26121014/F0500B5BD8B25B63.html",
+            "title": "[装置动态]：中国沥青装置检修统计表（20261204-1210）",
+            "snippet": "# [装置动态]：中国沥青装置检修统计表（20261204-1210）\n2026-12-10 14:15 来源：隆众资讯 作者：胡乃玲",
+            "site_name": "我的钢铁网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/mysteel.com",
+            "published_at": "2026-12-09T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://nenghua.mysteel.com/a/26111109/7EA84287A369B453.html#1",
+            "title": "[成品油]：滨州京博石化成品油价格下调",
+            "snippet": "# [成品油]：滨州京博石化成品油价格下调\n2026-11-11 09:46 来源：隆众资讯 作者：闫静文\n隆众资讯11月11日报道：山东京博石化柴油-20#跌200、-35#跌150。...该厂原油一次加工能力350万吨/年，常减压装置正常开工，炼厂出货尚可，企业对后市预期谨慎乐观。",
+            "site_name": "我的钢铁网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/mysteel.com",
+            "published_at": "2026-11-10T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://corp.sci99.com/news/56433406.html",
+            "title": "京博石化PP装置生产动态",
+            "snippet": "# 京博石化PP装置生产动态\n2026.11.27 \n京博石化20万吨/年Spherizone多区工艺聚丙烯装置2025年9月22日停车检修，重启时间待定；\n附：山东京博石油化工有限公司位于山东省滨州市博兴县经济开发区，是以石油化工为主业、集石油炼制与后续深加工为一体的大型民营企业。",
+            "site_name": "SCI99.com",
+            "site_icon": "https://cdn.deepseek.com/site-icons/sci99.com",
+            "published_at": "2026-11-26T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.mysteel.com/oilchem/a/26111010/2A9BDA2DE186B0BC.html#1",
+            "title": "[成品油]：滨州京博石化成品油价格下调",
+            "snippet": "# [成品油]：滨州京博石化成品油价格下调\n2026-11-10 10:08 来源：隆众资讯 作者：闫静文\n隆众资讯11月10日报道：山东京博石化成品油价格跌2-440。...该厂原油一次加工能力350万吨/年，常减压装置正常开工，炼厂出货尚可，企业对后市预期谨慎乐观。",
+            "site_name": "Mysteel",
+            "site_icon": "https://cdn.deepseek.com/site-icons/mysteel.com",
+            "published_at": "2026-11-09T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://wap.315i.com/wapInfo/jsdDetail?infoId=22282411",
+            "title": "2026年末石油焦市场：弱平衡下的结构性分化",
+            "snippet": "# 2026年末石油焦市场：弱平衡下的结构性分化\n2026-12-08 16:07:14\n供应端，国内延迟焦化装置开工率维持高位，11月底和12月初京博石化、鑫泰石化及河北伦特检修完毕复产，开工率小幅上升，叠加前期进口焦集中到港，整体库存处于偏高水平。",
+            "site_name": "金联创",
+            "site_icon": "https://cdn.deepseek.com/site-icons/315i.com",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "http://www.sdsiwei.net/uploadfile/2025/0509/20250509025729237.pdf#1#1#1",
+            "title": "安全评价报告业务信息",
+            "snippet": "## 安全评价报告业务信息  \n| 单位名称、项目名称： 山东京博石油化工有限公司60万吨/年高性能聚丙烯树脂及配套项目安全设施竣工验收评价报告 | 单位名称、项目名称： 山东京博石油化工有限公司60万吨/年高性能聚丙烯树脂及配套项目安全设施竣工验收评价报告 |\n项目名称：60万吨/年高性能聚丙烯树脂及配套等四项目  ",
+            "site_icon": "https://cdn.deepseek.com/site-icons/sdsiwei.net"
+          },
+          {
+            "type": "url",
+            "url": "https://www.jbshihua.com/uploadfile/file/20211011/1633919720933959.pdf#9#90#9",
+            "title": "氢气 3.56 去柴油改质 抽余油 21.58 <t...",
+            "snippet": "| 14 | 100万吨/年轻油改质制芳烃装置及配套设施扩建项目 | 异己烷 | 1.8 | 外售 |\n| 14 | 100万吨/年轻油改质制芳烃装置及配套设施扩建项目 | 正己烷 | 0.82 | 外售 |\n| 15 | 80万吨/年蜡油加氢装置 | 精制蜡油 | 70.07 | 外售 |",
+            "site_name": "京博石化",
+            "site_icon": "https://cdn.deepseek.com/site-icons/jbshihua.com"
+          },
+          {
+            "type": "url",
+            "url": "https://www.jbshihua.com/uploadfile/file/20211011/1633919498274918.pdf#9#72#9",
+            "title": "MTBE 0.05 用于调和汽油 21 25万吨/年碳四原料净化项目 净化后C4原料</td...",
+            "snippet": "| 21 | 25万吨/年碳四原料净化项目 | 净化后C4原料 | 17.312 | 外售 |\n| 27 | 280万吨/年芳烃及配套项目 | 精制柴油 | 85.59 | 外售 |\n#### 2.2.3 厂区平面布置  \n山东京湾输输化工厂有限公司5万吨/年精制化工厂项目（二期）环境影响评价报告书",
+            "site_name": "京博石化",
+            "site_icon": "https://cdn.deepseek.com/site-icons/jbshihua.com"
+          },
+          {
+            "type": "url",
+            "url": "http://www.jbshihua.com/uploadfile/file/20200923/1600822305781553.pdf#9#99#9",
+            "title": "序号 名称 建设内容 1 山东京博中聚新材料有限公司60万吨/年高性能聚丙烯树脂及配套项目 主要建设聚丙烯生产线1条，包括原料精...",
+            "snippet": " 序号 | 名称 | 建设内容 |\n## 2.3.4 厂区总平面布置及工厂储运  \n#### 2.3.4.1 平面布置  \n中部区域自北向南依次为在建的204万吨/年K- COT制丙烯及配套项目、在建的60万吨/年高性能聚丙烯树脂及配套项目、规划建设的30万吨/年高性能聚苯乙烯树脂及配套项目；",
+            "site_name": "京博石化",
+            "site_icon": "https://cdn.deepseek.com/site-icons/jbshihua.com"
+          },
+          {
+            "type": "url",
+            "url": "https://app.ciweiai.com/information/research/38278#4",
+            "title": "华安证券_基础化工行业周报：中国特种化工集团组建，欧盟CBAM范围扩大_20261207.pdf · 研究报告 - 周价差涨幅前五：甲醇（1471.43%）、PET（96.81%）、聚合 MDI（28.34%）、纯 MDI（22.95%）、涤纶短纤（19.94%）",
+            "snippet": "## 2 行业供给侧跟踪\n##### 图表 10 主要化工产品检修和不可抗力情况\n大类 | 产品 | 公布时间 | 公司 | 地址 | 受影响产能 | 开始时间 | 重启时间 | 备注 \n（万吨） | （含预计） | （预计） \n2025/10/10 | 京博石化 | 山东 | 7 | 2025/10/10 | - | 停车检修 ",
+            "site_name": "刺猬投研",
+            "site_icon": "https://cdn.deepseek.com/site-icons/ciweiai.com",
+            "published_at": "2026-12-06T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.oilchem.net/26-1209-08-870d5ece190bbd50.html",
+            "title": "[成品油]：山东地炼早间提示（20261209）",
+            "snippet": "# [成品油]：山东地炼早间提示（20261209）\n发布时间：2026-12-09 08:16 来源：隆众资讯 责任编辑：徐雯雯 \n2、上周（20261127-20261203），山东地炼常减压周均产能利用率为54.82%，环比上涨1.96%，同比下跌1.29%。\n四、数据日历\n发布日期\n山东独立炼厂产能利用率\n上周四17:00PM",
+            "site_name": "隆众",
+            "site_icon": "https://cdn.deepseek.com/site-icons/oilchem.net",
+            "published_at": "2026-12-08T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://nenghua.mysteel.com/a/26121013/FA0E89CF058A8B22.html",
+            "title": "[数据分析]：山东独立炼厂原油周度样本库容率数据分析(20261210)",
+            "snippet": "# [数据分析]：山东独立炼厂原油周度样本库容率数据分析(20261210)\n2026-12-10 13:52 来源：隆众资讯 作者：李彦\n一、样本库容率趋势定性分析截至2026年12月10日，山东原油独立炼厂样本库容率：43.57%，较上周上涨1.69%。",
+            "site_name": "我的钢铁网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/mysteel.com",
+            "published_at": "2026-12-09T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.mysteel.com/oilchem/a/26121014/7E2D13DD2996280B.html",
+            "title": "[炼油利润]：山东地炼综合装置炼油利润周数据统计（20261210）",
+            "snippet": "# [炼油利润]：山东地炼综合装置炼油利润周数据统计（20261210）\n2026-12-10 14:18 来源：隆众资讯 作者：闫静文\n隆众资讯测算，12月10日当周山东独立炼厂加工进口原油周均综合利润-410.99元/吨，环比上涨9.59%，同比下跌192.86%。",
+            "site_name": "我的钢铁网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/mysteel.com",
+            "published_at": "2026-12-09T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://nenghua.mysteel.com/a/26121016/7233CED0DEC2F99D.html",
+            "title": "[炼油利润]：山东地炼常减压装置炼油利润周数据统计（20261210）",
+            "snippet": "2026-12-10 16:20 来源：隆众资讯 作者：徐雯雯\n12月10日山东独立炼厂常减压炼油利润为-462元/吨，环比下跌17元/吨，测算周均原油成本环比下跌329元/吨，产品收入下跌，整体产品收入环比跌346元/吨，收入跌幅大于成本跌幅，本周常减压装置炼油利润小幅下跌。",
+            "site_name": "我的钢铁网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/mysteel.com",
+            "published_at": "2026-12-09T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://m.sohu.com/coo/zmtq/1097637153_559891?scm=10008.7964_13-7964_13-1111_1111.0-0.0-1-0-0-0.0&spm=smwp.content-zmtq.fd-d.35.1793879162770TWRHORj&_trans_=000020_hwzmtq#1",
+            "title": "进口重质高硫原油增长 山东地炼石油焦品质结构调整",
+            "snippet": "隆众资讯 2026-11-05 17:37\n三 11月山东地炼进口原料及石油焦供应结构变化展望\n原料方面：近期山东地炼进口原油供应整体稳定，多数炼厂现有库存可维持生产至11月底。\n数据来源：隆众资讯\n地炼利润表现尚可，叠加前期订购原油陆续到厂，炼厂生产积极性提升，开工率连续三周走高。",
+            "site_name": "Sohu",
+            "site_icon": "https://cdn.deepseek.com/site-icons/sohu.com",
+            "published_at": "2026-11-05T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "http://list.oilchem.net/4296/56461/1.html#1",
+            "title": "地方炼厂",
+            "snippet": "### 地方炼厂隆众数据发布\n- [产能利用率]：国内独立炼厂周度产能利用率数据（20261023-1029） [2026-10-29 11:07]\n- [产能利用率]：山东地炼周度产能利用率数据（20261023-20261029） [2026-10-29 10:33]",
+            "site_name": "Oilchem",
+            "site_icon": "https://cdn.deepseek.com/site-icons/oilchem.net"
+          },
+          {
+            "type": "url",
+            "url": "https://finance.sina.com.cn/money/future/roll/2026-11-05/doc-inixsrry6053733.shtml.md#1",
+            "title": "title: 原油 石油焦 | 进口重质高硫原油增长 山东地炼石油焦品质结构调整",
+            "snippet": " 进口重质高硫原油增长 山东地炼石油焦品质结构调整\nsource: 市场资讯\ndatetime: 2026-11-05T16:49:14+08:00\nimportance: 0\ncanonical_url: https://finance.sina.com.cn/money/future/roll/2026-11-05/doc-inixsrry6053733.shtml\n（来源：隆众资讯订阅号）",
+            "site_name": "新浪财经",
+            "site_icon": "https://cdn.deepseek.com/site-icons/sina.com.cn",
+            "published_at": "2026-11-04T16:00:00+00:00"
+          }
+        ]
+      }
+    },
+    {
+      "type": "web_search_call",
+      "id": "srvtoolu_ds_05_4b95fdd83b4045eaa5a0fba596be48c6",
+      "status": "completed",
+      "kind": "deep_search",
+      "action": {
+        "type": "open_page",
+        "url": "https://webnewslt1.pobo.net.cn/Data/NENG/6810843.HTML#1"
+      },
+      "page": {
+        "url": "https://webnewslt1.pobo.net.cn/Data/NENG/6810843.HTML#1",
+        "title": "相关资讯 :",
+        "published_at": "2026-11-04T16:00:00+00:00"
+      }
+    },
+    {
+      "type": "web_search_call",
+      "id": "srvtoolu_ds_06_52a651c4fb6a474c938c48486730f484",
+      "status": "completed",
+      "kind": "deep_search",
+      "action": {
+        "type": "open_page",
+        "url": "https://d.drcnet.com.cn/?docid=8392336&leafid=18866#1"
+      },
+      "page": {
+        "url": "https://d.drcnet.com.cn/?docid=8392336&leafid=18866#1",
+        "title": "沥青 冬储逻辑面临重构",
+        "published_at": "2026-11-04T16:00:00+00:00"
+      }
+    },
+    {
+      "type": "reasoning",
+      "id": "168cae2b-9cef-4741-b9cf-a6cd909e2939",
+      "status": "completed",
+      "content": [
+        {
+          "type": "reasoning_text",
+          "text": "搜索结果中，结果0（搜索15）显示“山东胜星石化12月8日复产沥青，涉及沥产能220万吨/年”。这是一个明确的重启产能数据，日期是12月8日，在用户要求的时间范围内。来源是隆众资讯。这很可能就是用户需要的“restart_capacity”数据。另外，结果0（搜索16）提到京博石化常减压装置正常开工，但没有重启产能数据。结果3（搜索16）提到京博石化、鑫泰石化在11月底12月初检修完毕复产，但没有具体产能。不过，胜星石化的数据是明确的。此外，还有岚桥和胜星在10月25日的重启数据，但日期不在范围内。也许我可以包含胜星12月8日的数据。另外，结果4（搜索2）也提到了胜星12月8日复产，产能220万吨/年。所以，我可以为2026-12-08创建一条记录。那么，11月10日至12月9日期间还有其他重启产能吗？也许东明石化在10月31日重启，但也不在范围内。用户可能也想要周度的重启产能数据。但隆众的周度报告似乎没有明确列出“重启产能”这一项。不过，我可以从文本中提取：例如，在11月13-19日这一周，有炼厂检修催化装置复产，但没有具体产能。所以，我可能只能提供胜星12月8日的数据。另外，也许金联创也有类似的数据。结果0（搜索9）是金联创的，但没有具体数值。我可以检查一下金联创的报告，但可能也没有明确的重启产能。用户要求“优先原始报告”，所以我应该使用隆众或金联创的来源。胜星的数据来源是隆众资讯，这符合要求。现在，我需要将输出格式化为JSON。用户要求每条记录包含id、date、published_at、value、unit、series、scope、grade、refinery、source_url、source_name、evidence等字段。对于胜星的数据：id: \"restart_capacity\" date: \"2026-12-08\" published_at: \"2026-12-08T00:00:00+08:00\" (假设是当天发布) value: 220 unit: \"万吨/年\" series: \"山东独立炼厂沥青装置重启产能\" scope: \"山东独立炼厂\" grade: null (因为是沥青，不是柴油) refinery: \"胜星石化\" source_url: 从结果0（搜索15）中获取：https://www.citicsf.com/... 但实际上是中信期货的网站，它引用了隆众资讯。不过，用户要求“source_url”应该是原始报告的URL。也许我可以使用隆众资讯的URL，但可能没有直接链接。结果0（搜索15）是中信期货的，但内容提到“据隆众资讯”。也许我可以使用这个URL作为来源，但source_name应该写“隆众资讯”。或者，结果6（搜索15）是“[沥青] ：12月8日山东市场沥青价格行情”，来自隆众资讯，但可能不包含重启产能信息。不过，我可以使用结果0的URL。但用户要求“仅提取公开可引用数值”。所以，我应该使用可公开访问的URL。结果0是公开的。所以，我可以设置source_url为“https://www.citicsf.com/...”，但可能不是原始报告。不过，它引用了隆众资讯。也许我可以将source_name设为“隆众资讯（引用自中信期货）”。但用户要求“优先原始报告”。也许我可以搜索“隆众 胜星石化 12月8日 复产 沥青 220万吨”来找到隆众的原始文章。但时间有限。我可以继续搜索，但可能找不到。不过，我可以提供这条记录。另外，还有岚桥和胜星在10月25日的重启数据，但日期不在范围内。也许用户会接受吗？用户明确要求“2026-11-10 至 2026-12-09”，所以10月25日的数据不应该包含。那么，只有胜星12月8日的数据符合条件。也许还有其他炼厂在12月重启。结果1（搜索9）提到“京博石化、鑫泰石化及河北伦特检修完毕复产”，但没有产能数据。所以，我可能只能提供一条记录。但用户要求“每次尽量完整覆盖”，所以也许我可以包含多条记录，如果找到的话。现在，让我再搜索一下“鑫泰石化 12月 复产 产能 万吨”来确认。同时，也搜索“东明石化 重启 产能 万吨 2026年11月”来查看。"
+        }
+      ],
+      "summary": []
+    },
+    {
+      "type": "web_search_call",
+      "id": "srvtoolu_ds_07_c6b1914f9d584127bba5b42abca01f32",
+      "status": "completed",
+      "kind": "deep_search",
+      "action": {
+        "type": "search",
+        "queries": [
+          "\"鑫泰石化\" 复产 产能 万吨 2026年12月",
+          "\"东明石化\" 重启 产能 万吨 2026年11月 山东"
+        ],
+        "sources": [
+          {
+            "type": "url",
+            "url": "https://m.dzplus.dzng.com/share/general/0/NEWS3620619LXQIQUKREQXIC#1",
+            "title": "“两抓两促”年中答卷｜“减油增化”强链条 绿智赋能产业向“新”突围",
+            "snippet": "李鸿斐 来源：大众新闻·鲁中晨报\n2026-08-20 17:09:16原创\n总投资53.85亿元的100万吨/PO/TBA/MTBE联产化学品系列生产装置，是全球第五套、国内第四套，项目采用泰国因多拉玛公司的共氧化法生产环氧丙烷(PO)，具有能耗低、三废排放少等显著特点，预计2026年12月竣工投产；",
+            "site_name": "Dzng",
+            "site_icon": "https://cdn.deepseek.com/site-icons/dzng.com",
+            "published_at": "2026-08-19T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.oilchem.net/26-1109-16-9fa54a8a79d2fa73.html#1",
+            "title": "[隆众聚焦]：丙烯多空博弈加剧 后市高位震荡回落为主",
+            "snippet": "发布时间：2026-11-09 16:56 来源：隆众资讯 责任编辑：齐娟 \n一、供应端：丙烯装置波动频繁 供给预期先紧后松\n图1 2026年国内丙烯产量及产能利用率走势图（万吨）\n表1 国内PDH装置运行状态一览（单位：万吨）\n省份\n企业简称\n装置\n产能\n装置状态\n山东\n鑫泰石化\nPDH\n30\n正常运行\n山东",
+            "site_name": "隆众",
+            "site_icon": "https://cdn.deepseek.com/site-icons/oilchem.net",
+            "published_at": "2026-11-08T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://ajj.zibo.gov.cn/gongkai/channel_6181f249e122a9130cc002d2/doc_68f9c979cc7df6a9a1a89e48.html#1",
+            "title": "淄博市应急管理局危险化学品生产企业行政许可通告（2025年危化第26号）",
+            "snippet": "发文日期： | 2025-10-11 | 发布机构： | 淄博市应急管理局 \n许可决定日期\n证书截止日期\n*许可内容\n淄博鑫泰石化有限公司\n(鲁)WH安许证字〔2025〕030446号\n变更许可范围\n2025/10/9\n2027/5/14\n石脑油879131吨/年、...石脑油（中间产品）393632吨/年、",
+            "site_name": "淄博市应急管理局",
+            "site_icon": "https://cdn.deepseek.com/site-icons/zibo.gov.cn",
+            "published_at": "2025-10-22T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.sohu.com/a/1111987950_122014422?scm=10001.7746_13-119000.0.0-0-0-0-0.0&spm=smpc.channel_354.block3_32_P7Ovbu_1_fd.45.1796721633134Pld4s9r_7746",
+            "title": "液化气 | 多空交织 价格重心小幅上移",
+            "snippet": "2026-12-08 17:20\n（来源：隆众资讯订阅号）\n第四章：液化气市场供需情况\n本期，鑫泰石化催化装置开工，神华宁煤资源外销，另外有部分企业资源自用减少，带动国内供应量增加。\n本期利华益PDH恢复重启，不过天津渤化、中景石化一期、东莞巨正源PDH陆续检修停工，综合来看，本期丙烷化工需求量下降。",
+            "site_name": "Sohu",
+            "site_icon": "https://cdn.deepseek.com/site-icons/sohu.com",
+            "published_at": "2026-12-07T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://nenghua.mysteel.com/a/26071311/7EF851B482FBAC6E.html#1",
+            "title": "[丙烯]：淄博鑫泰石化丙烯价格二调",
+            "snippet": "# [丙烯]：淄博鑫泰石化丙烯价格二调\n2026-07-13 11:20 来源：隆众资讯 作者：邵晨曦\n隆众资讯7月13日报道：淄博鑫泰石化产能10万吨/年气分装置正常运行；30万吨/年PDH装置2025年11月5日停车，2026年7月12日重启产出产品。",
+            "site_name": "我的钢铁网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/mysteel.com",
+            "published_at": "2026-07-12T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "http://sdqixinsafe.com/index.php?id=1215#1",
+            "title": "淄博鑫泰石化有限公司 30万吨/年RIW食品级白油项目50万吨/年延迟焦化单元 复工复产安全条件评价 - 业绩展示",
+            "snippet": "淄博鑫泰石化有限公司 30万吨/年RIW食品级白油项目50万吨/年延迟焦化单元 复工复产安全条件评价\n报告结论\n该公司厂区的周边防护距离、总平面布置、建构筑物、工艺与设备及安全设施等基本符合国家有关标准、规范的要求，风险程度可以接受，30万吨/年RIW食品级白油项目50万吨/年延迟焦化单元项目具备复产安全生产的条件。",
+            "site_name": "sdqixinsafe.com",
+            "site_icon": "https://cdn.deepseek.com/site-icons/sdqixinsafe.com"
+          },
+          {
+            "type": "url",
+            "url": "https://nenghua.m.mysteel.com/a/26071411/4ED7F3190DE18C83_abc.html#1",
+            "title": "[丙烯]：淄博鑫泰石化丙烯价格三调",
+            "snippet": "## [丙烯]：淄博鑫泰石化丙烯价格三调\n2026-07-14 11:50 来源：隆众资讯 作者：邵晨曦\n隆众资讯7月14日报道：淄博鑫泰石化产能10万吨/年气分装置正常运行；30万吨/年PDH装置2025年11月5日停车，2026年7月12日重启产出产品。",
+            "site_name": "我的钢铁网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/mysteel.com",
+            "published_at": "2026-07-13T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.xintaishihua.com/uploadfile/ueditor/file/202603/1774070061a306b0.pdf#1#1#1",
+            "title": "淄博鑫泰石化有限公司260万吨/年深度脱芳烃装置产品优化调整项目环境影响评价公众参与第一次公示",
+            "snippet": "# 淄博鑫泰石化有限公司260万吨/年深度脱芳烃装置产品优化调整项目环境影响评价公众参与第一次公示  \n## 一、建设项目概况  \n（3）建设内容：项目将现有260万吨/年深度脱芳烃装置改造为150万吨/年柴油深度改质装置，改造前后原料不变，改造后主要产品为轻石脑油、重石脑油、国VI柴油。\n淄博鑫泰石化有限公司2026年1月2日",
+            "site_name": "淄博鑫泰石化有限公司",
+            "site_icon": "https://cdn.deepseek.com/site-icons/xintaishihua.com"
+          },
+          {
+            "type": "url",
+            "url": "https://www.xintaishihua.com/uploadfile/ueditor/file/202603/1774400718a25bd2.pdf#1#1#1",
+            "title": "淄博鑫泰石化有限公司260万吨/年深度脱芳烃装置产品优化调整项",
+            "snippet": "# 淄博鑫泰石化有限公司260万吨/年深度脱芳烃装置产品优化调整项  \n## 一、建设项目概况  \n（1）项目名称：淄博鑫泰石化有限公司260万吨/年深度脱芳烃装置产品优化调整项目；...（3）建设性质：技改。（4）建设规模：260万吨/年深度脱芳烃装置改造为150万吨/年柴油深度改良装置。\n2025年3月3日",
+            "site_name": "淄博鑫泰石化有限公司",
+            "site_icon": "https://cdn.deepseek.com/site-icons/xintaishihua.com"
+          },
+          {
+            "type": "url",
+            "url": "https://nenghua.mysteel.com/a/26063010/020884F8802C99AC.html#1",
+            "title": "[丙烯]：淄博鑫泰石化丙烯价格快讯",
+            "snippet": "## [丙烯]：淄博鑫泰石化丙烯价格快讯\n2026-06-30 10:34 来源：隆众资讯 作者：邵晨曦\n隆众资讯6月30日报道：淄博鑫泰石化产能10万吨/年气分装置正常运行；30万吨/年PDH装置2025年11月5日停车，恢复时间待定。",
+            "site_name": "我的钢铁网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/mysteel.com",
+            "published_at": "2026-06-29T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/11/rptid/847698266512/index.phtml#1",
+            "title": "沥青日报：低开后震荡下行",
+            "snippet": "# 沥青日报：低开后震荡下行\n类别：金融工程 机构：冠通期货股份有限公司 研究员：苏妙达 日期：2026-11-11\n【行情分析】\n同比下降60.3万吨，降幅为26.9%。\n本周，东明石化等装置稳定生产沥青，沥青开工率预计小幅增加，沥青基差偏高，只是品牌之间有竞争，11月份炼厂总排产预计小幅增加。\n【基本面跟踪】",
+            "site_name": "新浪网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/sina.com.cn",
+            "published_at": "2026-11-10T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://finance.sina.com.cn/money/future/fmnews/2026-11-03/doc-inixmnpy9930599.shtml.md#1",
+            "title": "title: 需求逐渐转淡 沥青期货价格仍跟随原油波动为主",
+            "snippet": "（来源：海证期货）\n【重要资讯】\n山东东明石化300万吨常减压装置10月31日生产沥青，日产3000吨。\n山东东方华龙沥青恢复出货，东明石化、金诚石化沥青即将恢复出货，主流成交集中在低端；\n金陵石化沥青即将复产，东方华龙沥青恢复出货，东明石化、金诚石化沥青即将恢复出货，江苏新海转产渣油，沥青供应增加，开工率上升。",
+            "site_name": "新浪财经",
+            "site_icon": "https://cdn.deepseek.com/site-icons/sina.com.cn",
+            "published_at": "2026-11-02T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.mysteel.com/oilchem/a/26112209/C5E5835F4C70594F.html#1",
+            "title": "[成品油]：菏泽东明石化成品油价格上调",
+            "snippet": "# [成品油]：菏泽东明石化成品油价格上调\n2026-11-22 09:21 来源：隆众资讯 作者：闫静文\n隆众资讯11月22日报道：山东东明石化成品油价格汽油稳定，柴油涨30。...该厂原油一次加工能力750万吨/年，常减压装置正常开工，炼厂出货尚可，企业对后市预期谨慎乐观。",
+            "site_name": "Mysteel",
+            "site_icon": "https://cdn.deepseek.com/site-icons/mysteel.com",
+            "published_at": "2026-11-21T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/11/rptid/847595389638/index.phtml#1",
+            "title": "沥青周报",
+            "snippet": "# 沥青周报\n供应端，上周金陵石化、菏泽东明、山东齐成等装置复产沥青，沥青开工率环比回升0.6个百分点至24.5%，较去年同期低了6.6个百分点，处于近年同期最低水平。\n本周，东明石化等装置稳定生产沥青，沥青开工率预计小幅增加，沥青基差偏高，只是品牌之间有竞争，11月份炼厂总排产预计小幅增加。",
+            "site_name": "新浪网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/sina.com.cn",
+            "published_at": "2026-11-08T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "http://m.hibor.net/wap_detail.aspx?id=952a3b52aeff7795cf450d0e60aee1b0#1",
+            "title": "海证期货-沥青周度行情分析：供需双弱，振荡运行-261120-研报-期货研究-慧博投研资讯",
+            "snippet": "海证期货-沥青周度行情分析：供需双弱，振荡运行-261120\n2026-11-20 15:27:40 郑梦琦\n研报摘要\n供应端：截至11月20日...山东东明石化300万吨常减压装置11月14日转产渣油，具体生产沥青时间待定。",
+            "site_name": "慧博投研",
+            "site_icon": "https://cdn.deepseek.com/site-icons/hibor.net",
+            "published_at": "2026-11-19T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://www.quheqihuo.com/qhyb/2026111332787.html#1",
+            "title": "沥青现货估值偏高承压 地缘反复谨慎参与",
+            "snippet": "发布时间：2026-11-13 11:05:32 作者：冠通期货 来源：冠通期货\n【行情分析】\n同比下降60.3万吨，降幅为26.9%。\n本周，东明石化等装置稳定生产沥青，沥青开工率预计小幅增加，沥青基差偏高，只是品牌之间有竞争，11月份炼厂总排产预计小幅增加。\n【基本面跟踪】",
+            "site_name": "曲合期货",
+            "site_icon": "https://cdn.deepseek.com/site-icons/quheqihuo.com",
+            "published_at": "2026-11-12T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "https://nenghua.mysteel.com/a/26111209/7F87D72C07CEFE71.html#1",
+            "title": "[成品油]：菏泽东明石化成品油价格快讯",
+            "snippet": "# [成品油]：菏泽东明石化成品油价格快讯\n2026-11-12 09:05 来源：隆众资讯 作者：闫静文\n隆众资讯11月12日报道：山东东明石化成品油价格稳定。...该厂原油一次加工能力750万吨/年，常减压装置正常开工，炼厂出货尚可，企业对后市预期谨慎乐观。",
+            "site_name": "我的钢铁网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/mysteel.com",
+            "published_at": "2026-11-11T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "http://m.hibor.net/wap_detail.aspx?id=36e10ea52806b81d549a8fa6e1d24b87#1",
+            "title": "冠通期货-沥青周报-261109-研报-期货研究-慧博投研资讯",
+            "snippet": "冠通期货-沥青周报-261109\n2026-11-09 22:20:43 苏妙达\n研报摘要\n行情分析供应端，上周金陵石化、菏泽东明、山东齐成等装置复产沥青，沥青开工率环比回升0.6个百分点至24.5%，较去年同期低了6.6个百分点，处于近年同期最低水平。",
+            "site_name": "慧博投研",
+            "site_icon": "https://cdn.deepseek.com/site-icons/hibor.net",
+            "published_at": "2026-11-08T16:00:00+00:00"
+          },
+          {
+            "type": "url",
+            "url": "http://m.microbell.cn/wap_detail.aspx?id=fd35abe61ec1eac96dd2673ab1ce710f#1",
+            "title": "冠通期货-沥青日报：高开后震荡运行-261112-研究报告-期货研究-迈博汇金",
+            "snippet": "冠通期货-沥青日报：高开后震荡运行-261112\n2026-11-13 07:43:45 苏妙达\n研报摘要\n【行情分析】供应端，上周金陵石化、菏泽东明、山东齐成等装置复产沥青，沥青开工率环比回升0.6个百分点至24.5%，较去年同期低了6.6个百分点，处于近年同期最低水平。",
+            "site_name": "Microbell",
+            "site_icon": "https://cdn.deepseek.com/site-icons/microbell.cn",
+            "published_at": "2026-11-12T16:00:00+00:00"
+          }
+        ]
+      }
+    },
+    {
+      "type": "web_search_call",
+      "id": "srvtoolu_ds_08_0d596f14b3af48ff8293a471211f92a7",
+      "status": "completed",
+      "kind": "deep_search",
+      "action": {
+        "type": "open_page",
+        "url": "https://www.citicsf.com/e-futures/content/000508/827377"
+      },
+      "page": {
+        "url": "https://www.citicsf.com/e-futures/content/000508/827377",
+        "title": "今日能化要闻｜美国战略石油储备原油库存降至有记录以来最低水平；聚酯减产兑现",
+        "published_at": "2026-12-07T16:00:00+00:00"
+      }
+    },
+    {
+      "type": "reasoning",
+      "id": "42a6a0cb-da9b-46e6-9024-a2ca258af06b",
+      "status": "completed",
+      "content": [
+        {
+          "type": "reasoning_text",
+          "text": "搜索结果中，关于鑫泰石化的信息显示“鑫泰石化催化装置开工”，但这不是常减压装置，而且没有重启产能数据。东明石化的信息显示其在10月31日重启，但日期不在范围内。所以，唯一明确符合时间范围的重启产能数据是胜星石化在12月8日重启，产能220万吨/年。用户要求“只查询指标 restart_capacity”，这很可能指的就是这个。另外，也许“restart_capacity”指的是催化裂化装置的重启产能？但用户明确指定了“restart_capacity”，可能是一个通用的重启产能指标。我可以提供胜星石化的记录。现在，我需要按照JSON格式输出。记录数组将包含一条记录。字段如下：id: \"restart_capacity\" date: \"2026-12-08\" published_at: \"2026-12-08T00:00:00+08:00\" (假设是当天发布，但实际发布时间可能更早，比如搜索结果0显示是12月8日) value: 220 unit: \"万吨/年\" series: \"山东独立炼厂沥青装置重启产能\" scope: \"山东独立炼厂\" grade: null refinery: \"胜星石化\" source_url: \"https://www.citicsf.com/e-futures/content/000508/827377\" source_name: \"隆众资讯（引用自中信期货）\" evidence: \"据隆众资讯，山东胜星石化12月8日复产沥青，涉及产能220万吨/年。\" 但用户要求“source_name”应该是来源名称。我可以写“隆众资讯”。另外，用户要求“published_at”是ISO8601格式，包含时区。我可以使用“2026-12-08T00:00:00+08:00”，但实际发布时间可能是上午或下午。不过，未知的情况下可以设为null？用户说“未知null”。所以，如果发布时间不确定，可以设为null。但搜索结果0没有明确显示发布时间，只知道是12月8日。我可以设为“2026-12-08T00:00:00+08:00”作为近似值，但更稳妥的是设为null。用户要求“published_at（ISO8601含时区，未知null）”。所以，如果没有明确时间，就设为null。但结果0可能没有显示具体时间。我可以检查一下结果0的页面，但可能没有。我可以假设是12月8日，但时间未知。所以，published_at可以设为null。或者，我可以使用“2026-12-08T00:00:00+08:00”作为日期，但时间部分是不准确的。也许最好设为null。现在，输出JSON。但用户要求“最多返回40条”，所以一条也可以。另外，用户要求“不要重复同一记录”。所以，只有一条记录。那么，最终答案应该是一个JSON对象，包含records数组，数组中有一个元素。我将这样输出。"
+        }
+      ],
+      "summary": []
+    },
+    {
+      "type": "message",
+      "id": "ec65def0-1058-47e6-a793-c30bae99af34",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\n  \"records\": [\n    {\n      \"id\": \"restart_capacity\",\n      \"date\": \"2026-12-08\",\n      \"published_at\": null,\n      \"value\": 220,\n      \"unit\": \"万吨/年\",\n      \"series\": \"山东独立炼厂沥青装置重启产能\",\n      \"scope\": \"山东独立炼厂\",\n      \"grade\": null,\n      \"refinery\": \"胜星石化\",\n      \"source_url\": \"https://www.citicsf.com/e-futures/content/000508/827377\",\n      \"source_name\": \"隆众资讯（引用自中信期货）\",\n      \"evidence\": \"据隆众资讯，山东胜星石化12月8日复产沥青，正常日产3500-4500吨，涉及沥青产能220万吨/年。\"\n    }\n  ]\n}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ],
+  "parallel_tool_calls": true,
+  "presence_penalty": 0.0,
+  "previous_response_id": null,
+  "prompt_cache_key": null,
+  "prompt_cache_retention": null,
+  "reasoning": {
+    "effort": null,
+    "summary": null
+  },
+  "safety_identifier": null,
+  "service_tier": "default",
+  "store": false,
+  "temperature": 1.0,
+  "text": {
+    "format": {
+      "type": "text"
+    },
+    "verbosity": null
+  },
+  "tool_choice": "auto",
+  "tools": [],
+  "top_logprobs": 0,
+  "top_p": 1.0,
+  "truncation": "disabled",
+  "usage": {
+    "input_tokens": 103339,
+    "input_tokens_details": {
+      "cached_tokens": 76928
+    },
+    "output_tokens": 4734,
+    "output_tokens_details": {
+      "reasoning_tokens": 3879
+    },
+    "total_tokens": 108073,
+    "server_tool_use": {
+      "tool_search": 17,
+      "tool_fetch": 0,
+      "tool_image_search": 0
+    }
+  },
+  "user": null,
+  "metadata": {}
+}
