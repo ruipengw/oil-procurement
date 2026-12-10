@@ -1,0 +1,48 @@
+name: Historical quality and targeted repair
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/history-quality.yml'
+permissions:
+  contents: write
+concurrency:
+  group: deepseek-history
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Collect
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY || secrets.DEEPSEEK }}
+          START_DATE: '2026-11-10'
+          END_DATE: '2026-12-09'
+          GROUP: all
+          REPAIR: '1'
+          REPLAY_ONLY: '0'
+        run: |
+          python -m py_compile scripts/deepseek_history.py
+          python -m py_compile scripts/history_quality.py
+          python scripts/history_quality.py
+      - name: Persist partial or complete results
+        if: always()
+        run: |
+          if [ -f data/deepseek-history.json ]; then
+            git config user.name github-actions
+            git config user.email github-actions@github.com
+            git add data/deepseek-history.json
+            for p in data/deepseek-raw data/deepseek-candidate.json data/history-quality.json data/history-audited.json data/model-history.json; do
+              if [ -e "$p" ]; then git add "$p"; fi
+            done
+            if ! git diff --cached --quiet; then
+              git commit -m "Update candidate historical observations"
+              git pull --rebase
+              git push
+            fi
+          fi
