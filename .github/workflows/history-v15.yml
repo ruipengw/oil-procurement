@@ -19,8 +19,8 @@ jobs:
       - name: Repair gaps
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY || secrets.DEEPSEEK }}
-          REPAIR: '1'
-        run: python scripts/history_quality.py
+          V15_WORKERS: '6'
+        run: python scripts/history_parallel.py
       - name: Verify evidence
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY || secrets.DEEPSEEK }}
