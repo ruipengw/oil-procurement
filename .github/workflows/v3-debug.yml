@@ -1,0 +1,27 @@
+name: V3 frozen database diagnostics
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/v3-debug.yml','scripts/v3_debug.py']
+permissions:
+  contents: write
+jobs:
+  debug:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/v3_debug.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v3-debug-report
+          path: data/v3-debug-report.json
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add data/v3-debug-report.json
+          git diff --cached --quiet || (git commit -m "Save V3 diagnostic results" && git push)
