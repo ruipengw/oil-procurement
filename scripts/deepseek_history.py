@@ -110,48 +110,50 @@ def process(obj,group,a,b,raw_path,subset=None):
     for x in result: x.update(raw_path=raw_path,group=group,collected_at=datetime.now(timezone.utc).isoformat())
     counts=Counter(k for x in result for k in x.get("issues",[]))
     return result,{"status":"candidate_only" if result else "empty","usage":usage,"searches":searches,"source_count":len(urls),"issues":dict(counts),"raw_path":raw_path,"response_status":obj.get("status")}
-selected=os.getenv("GROUP","all")
-if selected!="all" and selected not in groups: raise ValueError("unknown group")
-errors=0
-for group in groups:
-    if selected not in ("all",group): continue
-    step=3 if group in ("price","sales","crude","domestic") else 32
-    a=start
-    while a<=end:
-        b=min(end,a+timedelta(days=step-1))
-        run={"group":group,"start":str(a),"end":str(b)}
-        try:
-            if os.getenv("REPLAY_ONLY")=="1":
-                paths=sorted(archive.glob(f"{group}-{a}-{b}-*.json"))
-                if not paths: raise ValueError("no_saved_response")
-                rows=[]; attempts=[]
-                for path in paths:
-                    part,stat=process(json.loads(path.read_text()),group,a,b,str(path)); rows.extend(part); attempts.append(stat)
-                stats={"status":"candidate_only" if rows else "empty","attempts":attempts}
-            else:
-                if not key: raise ValueError("missing_key")
-                rows=[]; attempts=[]
-                ids=groups[group][0].split()
-                for n in range(0,len(ids),3):
-                    subset=" ".join(ids[n:n+3])
-                    for attempt in range(2):
-                        try:
-                            part,stat=collect(group,a,b,subset)
-                            rows.extend(part); attempts.append({"ids":subset,**stat})
-                            if part and stat.get("response_status")=="completed": break
-                        except Exception as e:
-                            attempts.append({"ids":subset,"error":type(e).__name__,"http_status":getattr(e,"code",None)})
-                        time.sleep(2)
-                stats={"status":"candidate_only" if rows else "empty","attempts":attempts}
-            def identity(x): return json.dumps([x.get(k) for k in ("id","date","series","scope","grade","refinery","unit","source_url","value","published_at","issues","raw")],sort_keys=True,ensure_ascii=False)
-            known={identity(x) for x in pending["records"]}
-            for x in rows:
-                if identity(x) not in known: pending["records"].append(x); known.add(identity(x))
-            atomic(candidate,pending)
-            run.update(stats,candidates=len(rows),accepted=0)
-            if not rows: errors+=1
-        except Exception as e:
-            errors+=1; run.update(status="error",error=type(e).__name__,http_status=getattr(e,"code",None),detail=str(e)[:200] if isinstance(e,ValueError) else None)
-        db["runs"].append(run); save(); print(run,flush=True)
-        a=b+timedelta(days=1)
-if errors: raise SystemExit(1)
+if __name__ == "__main__":
+    selected=os.getenv("GROUP","all")
+    if selected!="all" and selected not in groups: raise ValueError("unknown group")
+    errors=0
+    for group in groups:
+        if selected not in ("all",group): continue
+        step=3 if group in ("price","sales","crude","domestic") else 32
+        a=start
+        while a<=end:
+            b=min(end,a+timedelta(days=step-1))
+            run={"group":group,"start":str(a),"end":str(b)}
+            try:
+                if os.getenv("REPLAY_ONLY")=="1":
+                    paths=sorted(archive.glob(f"{group}-{a}-{b}-*.json"))
+                    if not paths: raise ValueError("no_saved_response")
+                    rows=[]; attempts=[]
+                    for path in paths:
+                        part,stat=process(json.loads(path.read_text()),group,a,b,str(path)); rows.extend(part); attempts.append(stat)
+                    stats={"status":"candidate_only" if rows else "empty","attempts":attempts}
+                else:
+                    if not key: raise ValueError("missing_key")
+                    rows=[]; attempts=[]
+                    ids=groups[group][0].split()
+                    for n in range(0,len(ids),3):
+                        subset=" ".join(ids[n:n+3])
+                        for attempt in range(2):
+                            try:
+                                part,stat=collect(group,a,b,subset)
+                                rows.extend(part); attempts.append({"ids":subset,**stat})
+                                if part and stat.get("response_status")=="completed": break
+                            except Exception as e:
+                                attempts.append({"ids":subset,"error":type(e).__name__,"http_status":getattr(e,"code",None)})
+                            time.sleep(2)
+                    stats={"status":"candidate_only" if rows else "empty","attempts":attempts}
+                def identity(x): return json.dumps([x.get(k) for k in ("id","date","series","scope","grade","refinery","unit","source_url","value","published_at","issues","raw")],sort_keys=True,ensure_ascii=False)
+                known={identity(x) for x in pending["records"]}
+                for x in rows:
+                    if identity(x) not in known: pending["records"].append(x); known.add(identity(x))
+                atomic(candidate,pending)
+                run.update(stats,candidates=len(rows),accepted=0)
+                if not rows: errors+=1
+            except Exception as e:
+                errors+=1; run.update(status="error",error=type(e).__name__,http_status=getattr(e,"code",None),detail=str(e)[:200] if isinstance(e,ValueError) else None)
+            db["runs"].append(run); save(); print(run,flush=True)
+            a=b+timedelta(days=1)
+    if errors: raise SystemExit(1)
+    
