@@ -89,19 +89,27 @@ export function buildSeries({ priceHistory, candidates, salesAudit, market, back
       /日度|daily/i.test(row.series) && !/早间|午间|日内/.test(row.series)
     ),
   ];
-  const inventoryRows = fuel => candidateRows.filter(row => row.unit === '%' &&
-    row.scope === '山东独立炼厂' && row.value <= 100 &&
-    (fuel === '汽油'
-      ? row.id === 'gasoline_inventory_rate' && row.series === '隆众-山东汽油生产库容率'
-      : row.id === 'diesel_inventory' && row.series === '山东独立炼厂柴油厂内库存库容率（周度）')
-  ).map(row => {
-    // The source text identifies a Thursday snapshot. Some extraction rows
-    // instead use the publication date, so derive the observation date.
-    if (!/上周四/.test(row.evidence ?? '')) return row;
-    const chinaDate = new Date(Date.parse(row.published_at) + 8 * 3600000).toISOString().slice(0, 10);
-    const weekday = new Date(chinaDate).getUTCDay() || 7;
-    return { ...row, date: daysBefore(chinaDate, weekday + 3) };
-  });
+  const inventoryRows = fuel => {
+    const id = fuel === '汽油' ? 'gasoline_inventory_rate' : 'diesel_inventory';
+    const reportRows = supplemental.filter(row => row.id === id && row.unit === '%' &&
+      row.scope === '山东独立炼厂' && row.series === '山东独立炼厂厂内生产库容率' &&
+      row.source_name === '隆众资讯' && row.value >= 0 && row.value <= 100
+    );
+    const extractedRows = candidateRows.filter(row => row.unit === '%' &&
+      row.scope === '山东独立炼厂' && row.value <= 100 &&
+      (fuel === '汽油'
+        ? row.id === 'gasoline_inventory_rate' && row.series === '隆众-山东汽油生产库容率'
+        : row.id === 'diesel_inventory' && row.series === '山东独立炼厂柴油厂内库存库容率（周度）')
+    ).map(row => {
+      // The source text identifies a Thursday snapshot. Some extraction rows
+      // instead use the publication date, so derive the observation date.
+      if (!/上周四/.test(row.evidence ?? '')) return row;
+      const chinaDate = new Date(Date.parse(row.published_at) + 8 * 3600000).toISOString().slice(0, 10);
+      const weekday = new Date(chinaDate).getUTCDay() || 7;
+      return { ...row, date: daysBefore(chinaDate, weekday + 3) };
+    });
+    return [...reportRows, ...extractedRows];
+  };
   const spotRows = key => [
     ...(market?.series?.[key]?.history ?? []),
     ...supplemental.filter(row => row.id === key + '_spot' && row.unit === 'USD/bbl'),
