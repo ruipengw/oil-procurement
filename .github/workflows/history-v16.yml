@@ -1,0 +1,31 @@
+name: V1.6 offline evidence preparation
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, develop-data-v16]
+    paths:
+      - scripts/history_v16_offline.py
+      - scripts/test_history_v16.py
+      - .github/workflows/history-v16.yml
+permissions:
+  contents: write
+concurrency:
+  group: history-v16-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/test_history_v16.py
+      - run: python scripts/history_v16_offline.py
+      - if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add data/v16-offline-audit.json data/v16-report-index.json
+          git diff --cached --quiet || (git commit -m "V1.6 offline audit" && git push)
