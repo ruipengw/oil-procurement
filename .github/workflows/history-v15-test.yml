@@ -1,0 +1,21 @@
+name: V1.5 predeployment tests
+on:
+  push:
+    branches: [develop-data-v15]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m compileall -q scripts
+      - run: python scripts/test_history_v15.py -v
+      - name: Import parallel workers without API calls
+        run: |
+          PYTHONPATH=scripts python -c "import history_parallel, history_verify_parallel, history_checkpoint"
