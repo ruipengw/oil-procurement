@@ -79,16 +79,23 @@ export function buildSeries({ priceHistory, candidates, salesAudit, market, back
     .flatMap(test => test.observations ?? [])
     .filter(row => row.period === '全天' && row.published_at && available(row, asOf) &&
       /^(山东主流独立炼厂|山东独立炼厂|山东地炼)(?:（.*75%.*）)?$/.test(row.scope));
-  const salesRows = (id, fuel) => [
-    ...auditRows(fuel),
-    ...supplemental.filter(row => row.id === id && row.unit === '%' &&
-      row.series === '山东独立炼厂全天产销率' && row.source_name === '隆众资讯'
-    ),
-    ...candidateRows.filter(row => row.id === id && row.unit === '%' &&
-      /山东独立炼厂|^Shandong independent refineries$/i.test(row.scope) &&
-      /日度|daily/i.test(row.series) && !/早间|午间|日内/.test(row.series)
-    ),
-  ];
+  const salesRows = (id, fuel) => {
+    const confirmed = supplemental.filter(row =>
+      row.id === id && row.unit === '%' && row.series === '山东独立炼厂全天产销率' && row.screenshot
+    );
+    const confirmedDates = new Set(confirmed.map(row => row.date));
+    const otherRows = [
+      ...auditRows(fuel),
+      ...supplemental.filter(row => row.id === id && row.unit === '%' &&
+        row.series === '山东独立炼厂全天产销率' && row.source_name === '隆众资讯'
+      ),
+      ...candidateRows.filter(row => row.id === id && row.unit === '%' &&
+        /山东独立炼厂|^Shandong independent refineries$/i.test(row.scope) &&
+        /日度|daily/i.test(row.series) && !/早间|午间|日内/.test(row.series)
+      ),
+    ];
+    return [...confirmed, ...otherRows.filter(row => !confirmedDates.has(row.date))];
+  };
   const inventoryRows = fuel => {
     const id = fuel === '汽油' ? 'gasoline_inventory_rate' : 'diesel_inventory';
     const reportRows = supplemental.filter(row => row.id === id && row.unit === '%' &&
