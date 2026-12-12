@@ -41,6 +41,12 @@ def read_data(mode):
     path = ROOT / 'data/v22-market-backfill.json'
     raw = path.read_bytes()
     rows = json.loads(raw)['records']
+    if mode == 'daily_final':
+        daily_raw = (ROOT / 'data/v33-weekly-daily.json').read_bytes()
+        daily_rows = json.loads(daily_raw)['records']
+        mapped_ids = {'gasoline_inventory_rate', 'diesel_inventory', 'utilization'}
+        rows = [r for r in rows if r['id'] not in mapped_ids] + daily_rows
+        raw += daily_raw
     # Preserve previously published evidence when a later screenshot revised a value.
     previous = [r['previous_record'] for r in rows if r.get('previous_record')]
     result = []
@@ -53,6 +59,13 @@ def read_data(mode):
         day = date.fromisoformat(row['date'])
         if mode == 'reconstruction' and row.get('screenshot'):
             # An explicit assumption for historical experiments, never strict OOS.
+            stamp = cutoff(day)
+        if mode == 'daily_final':
+            if row['id'].endswith('_futures_settlement'):
+                # Overseas settlement on T is a domestic next-morning input.
+                day += timedelta(days=1)
+            if row.get('effective_at'):
+                day = datetime.fromisoformat(row['effective_at']).date()
             stamp = cutoff(day)
         result.append({**row, 'day': day, 'released': stamp})
     return result, sha256(raw).hexdigest()
@@ -130,7 +143,10 @@ def features(rows, price_rows, ids, origin, mode):
         day, value, delta = latest_pair(points)
         fresh = day is not None and (origin-day).days <= age
         dates = sorted(points)
-        weekly = fresh and len(dates) >= 2 and (dates[-1]-dates[-2]).days == 7
+        reference = dates[-1]-timedelta(days=7) if dates else None
+        weekly = fresh and reference in points
+        if weekly:
+            delta = value-points[reference]
         put(group, ident+'_level', value if fresh else None)
         put(group, ident+'_weekly_delta', delta if weekly else None)
     adjustments = [r for r in rows if r['id'] == 'official_adjustment'
@@ -266,7 +282,7 @@ def run_fuel(rows, ids, as_of, mode):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--as-of', type=date.fromisoformat, required=True)
-    parser.add_argument('--mode', choices=('strict', 'reconstruction'), default='strict')
+    parser.add_argument('--mode', choices=('strict', 'reconstruction', 'daily_final'), default='daily_final')
     parser.add_argument('--output', type=Path)
     args = parser.parse_args()
     rows, digest = read_data(args.mode)
@@ -274,7 +290,7 @@ def main():
               'as_of': args.as_of, 'cutoff': cutoff(args.as_of), 'input_sha256': digest,
               'primary_objective': 'next calendar day change MAE in CNY/t',
               'status': 'research_only', 'reference_horizons': [2, 3], 'minimum_training_rows': MIN_TRAIN,
-              'limitation': 'Screenshot reconstruction assumes historical visibility; all seven groups may not have usable data.',
+              'limitation': 'Daily-final mode maps same-week final values backwards. This is retrospective research, not point-in-time OOS. Missing weeks remain empty.',
               'fuels': {fuel: run_fuel(rows, ids, args.as_of, args.mode) for fuel, ids in FUELS.items()}}
     text = json.dumps(report, ensure_ascii=False, indent=2, default=str, allow_nan=False)+'\n'
     if args.output:
