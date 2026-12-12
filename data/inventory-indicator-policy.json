@@ -1,0 +1,13 @@
+{
+  "indicator": "分油品库存",
+  "frequency": "weekly",
+  "source_priority": ["shandong", "national"],
+  "max_age_days": 10,
+  "conflict_resolution": "shandong_wins",
+  "fallback_when": "no_visible_fresh_shandong_level",
+  "direction_rule": {"decrease": "upward", "increase": "downward", "unchanged": "neutral", "missing_change": "unknown"},
+  "merge_method": "priority_selection_no_averaging",
+  "retain_source_observations": true,
+  "cross_scope_delta": false,
+  "monthly_inventory_role": "separate_context_not_weekly_replacement"
+}

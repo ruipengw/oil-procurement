@@ -10,6 +10,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 CHINA = timezone(timedelta(hours=8))
+INVENTORY_POLICY = json.loads((ROOT / 'data/inventory-indicator-policy.json').read_text())
 MIN_TRAIN = 12
 ALPHAS = (1.0, 10.0, 100.0)
 FUELS = {
@@ -45,6 +46,7 @@ def released(row):
 def read_data(mode):
     path = ROOT / 'data/v22-market-backfill.json'
     raw = path.read_bytes()
+    policy_raw = (ROOT / 'data/inventory-indicator-policy.json').read_bytes()
     rows = json.loads(raw)['records']
     if mode == 'daily_final':
         daily_raw = (ROOT / 'data/v33-weekly-daily.json').read_bytes()
@@ -73,7 +75,7 @@ def read_data(mode):
                 day = datetime.fromisoformat(row['effective_at']).date()
             stamp = cutoff(day)
         result.append({**row, 'day': day, 'released': stamp})
-    return result, sha256(raw).hexdigest()
+    return result, sha256(raw + policy_raw).hexdigest()
 
 
 def observations(rows, ident, origin, mode, max_age=None):
@@ -151,8 +153,10 @@ def features(rows, price_rows, ids, origin, mode, demand_features=False):
             valid = fresh and len(days_oil) > lag
             v = 100*(points[days_oil[-1]]/points[days_oil[-1-lag]]-1) if valid else None
             put('国际原油', ident+f'_{lag}', v)
-    for ident, group, age in ((inventory_id, '分油品库存', 10),
-                             ('utilization', '炼厂供给', 10),
+    inventory = unified_inventory_signal(rows, fuel, inventory_id, origin, mode)
+    put('分油品库存', inventory_id+'_level', inventory['capacity_rate_pct'])
+    put('分油品库存', inventory_id+'_weekly_delta', inventory['weekly_change_pp'])
+    for ident, group, age in (('utilization', '炼厂供给', 10),
                              ('refining_margin', '炼油利润', 10)):
         points = observations(rows, ident, origin, mode)
         day, value, delta = latest_pair(points)
@@ -183,13 +187,13 @@ def features(rows, price_rows, ids, origin, mode, demand_features=False):
 
 
 def weekly_inventory_context(rows, origin, mode):
-    """Separate weekly national context; never changes fitted price features/weights."""
+    """National source diagnostics; the unified selector controls model usage."""
     source_rows = [r for r in rows if r.get('weekly_auxiliary')
                    and r.get('period') == 'weekly' and r.get('scope') == '中国独立炼厂'
                    and r.get('unit') in ('%', 'percentage_point', '10k_t')]
     result = {'frequency': 'weekly', 'scope': '中国独立炼厂',
               'cutoff': cutoff(origin), 'max_age_days': 10,
-              'role': 'auxiliary_judgment_only', 'affects_price_forecast': False,
+              'role': 'national_source_diagnostics', 'counted_as_separate_factor': False,
               'fuels': {}}
     for fuel in ('gasoline', 'diesel', 'total'):
         ident = f'national_independent_{fuel}_inventory_capacity_rate'
@@ -223,8 +227,45 @@ def weekly_inventory_context(rows, origin, mode):
                         source=evidence[-1].get('source'),
                         sample_size=evidence[-1].get('sample_size'))
         result['fuels'][fuel] = item
-    result['interpretation'] = '分油品判断各用自身周变化；总库存单列。全国背景不替代山东库存，不按牌号拆分，不外推金额。'
+    result['interpretation'] = '全国原始诊断按油品保存，总库存单列；实际生效来源由统一库存入口按山东优先选择，不重复计权。'
     return result
+
+
+
+def unified_inventory_signal(rows, fuel, inventory_id, origin, mode):
+    """One inventory factor, Shandong first; differences never span two scopes."""
+    candidates = [r for r in rows if r['id'] == inventory_id
+                  and r.get('unit') == '%' and '山东' in r.get('scope', '')
+                  and r.get('period') not in ('monthly', 'month_to_date')]
+    points = observations(candidates, inventory_id, origin, mode,
+                          INVENTORY_POLICY['max_age_days'])
+    day, level, _ = latest_pair(points)
+    delta = None
+    evidence = []
+    if day is not None:
+        prior = observations(candidates, inventory_id, origin, mode).get(day-timedelta(days=7))
+        delta = level-prior if prior is not None else None
+        evidence = [r for r in candidates if r['day'] == day
+                    and r['released'] is not None and r['released'] <= cutoff(origin)]
+    pressure = ('unknown' if delta is None else 'upward' if delta < 0
+                else 'downward' if delta > 0 else 'neutral')
+    shandong = {'status': 'available' if day is not None else 'missing_or_stale',
+                'observation_date': day, 'capacity_rate_pct': level,
+                'weekly_change_pp': delta, 'price_pressure': pressure,
+                'source': evidence[-1].get('source') if evidence else None,
+                'scope': '山东独立炼厂'}
+    national = weekly_inventory_context(rows, origin, mode)['fuels'][fuel]
+    selected_scope = 'shandong' if day is not None else 'national' if national['status'] == 'available' else None
+    selected = shandong if selected_scope == 'shandong' else national if selected_scope == 'national' else shandong
+    known = {'upward', 'downward', 'neutral'}
+    conflict = (shandong['price_pressure'] in known and national['price_pressure'] in known
+                and shandong['price_pressure'] != national['price_pressure'])
+    return {**selected, 'indicator': '分油品库存', 'frequency': 'weekly',
+            'selected_scope': selected_scope, 'source_priority': INVENTORY_POLICY['source_priority'],
+            'conflict': conflict, 'conflict_resolution': 'shandong_wins' if conflict else None,
+            'fallback_reason': '山东缺失、过期或尚未发布' if selected_scope == 'national' else None,
+            'candidates': {'shandong': shandong, 'national': national},
+            'interpretation': '库存下降提供价格支撑，上升形成下行压力；属于库存因素方向，不是最终价格预测。'}
 
 
 def predict(train, query, alpha, horizon):
@@ -338,7 +379,8 @@ def run_fuel(rows, ids, as_of, mode, demand_features=False):
             'alpha': alpha, 'alpha_selected_on_day1': bool(tested),
             'day1_tuning_mae': losses, 'held_out_metrics': {h: score(t) for h, t in trials.items()},
             'held_out_trials': trials, 'coverage': coverage, 'forecasts': forecasts,
-            'weekly_inventory_context': weekly_inventory_context(rows, as_of, mode)['fuels'][ids[1]]}
+            'weekly_inventory_context': weekly_inventory_context(rows, as_of, mode)['fuels'][ids[1]],
+            'inventory_indicator': unified_inventory_signal(rows, ids[1], ids[2], as_of, mode)}
 
 
 def main():
@@ -357,6 +399,7 @@ def main():
               'limitation': 'Daily-final mode maps same-week final values backwards. This is retrospective research, not point-in-time OOS. Missing weeks remain empty.',
               'demand_features': args.demand_features,
               'weekly_inventory_context': weekly_inventory_context(rows, args.as_of, args.mode),
+              'inventory_policy': INVENTORY_POLICY,
               'fuels': {fuel: run_fuel(rows, ids, args.as_of, args.mode, args.demand_features) for fuel, ids in FUELS.items()}}
     text = json.dumps(report, ensure_ascii=False, indent=2, default=str, allow_nan=False)+'\n'
     if args.output:
