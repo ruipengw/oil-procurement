@@ -1,0 +1,585 @@
+{
+  "model": "V3.3",
+  "version": "3.3",
+  "mode": "strict",
+  "as_of": "2026-12-11",
+  "cutoff": "2026-12-11 20:00:00+08:00",
+  "input_sha256": "7c2c578adf5c5e743b85aad8ee6455a22705b7886a089c429b9fdb3a394df9b9",
+  "primary_objective": "next calendar day change MAE in CNY/t",
+  "status": "research_only",
+  "reference_horizons": [
+    2,
+    3
+  ],
+  "minimum_training_rows": 12,
+  "limitation": "Daily-final mode maps same-week final values backwards. This is retrospective research, not point-in-time OOS. Missing weeks remain empty.",
+  "demand_features": false,
+  "weekly_inventory_context": {
+    "frequency": "weekly",
+    "scope": "中国独立炼厂",
+    "cutoff": "2026-12-11 20:00:00+08:00",
+    "max_age_days": 10,
+    "role": "national_source_diagnostics",
+    "counted_as_separate_factor": false,
+    "fuels": {
+      "gasoline": {
+        "status": "available",
+        "observation_date": "2026-12-10",
+        "capacity_rate_pct": 17.74,
+        "weekly_change_pp": -1.52,
+        "volume_change_10k_t": -7.07,
+        "price_pressure": "upward",
+        "reason": "去库，对价格形成支撑",
+        "published_at": "2026-12-10T15:33:40+08:00",
+        "available_at": "2026-12-10T16:30:00+08:00",
+        "source": "https://app.oilchem.net/article/share.html?articleId=gm3umn1sge3di&columnId=grzdrojz",
+        "sample_size": 91
+      },
+      "diesel": {
+        "status": "available",
+        "observation_date": "2026-12-10",
+        "capacity_rate_pct": 23.03,
+        "weekly_change_pp": 2.08,
+        "volume_change_10k_t": 12.7,
+        "price_pressure": "downward",
+        "reason": "累库，对价格形成下行压力",
+        "published_at": "2026-12-10T15:33:40+08:00",
+        "available_at": "2026-12-10T16:30:00+08:00",
+        "source": "https://app.oilchem.net/article/share.html?articleId=gm3umn1sge3di&columnId=grzdrojz",
+        "sample_size": 91
+      },
+      "total": {
+        "status": "available",
+        "observation_date": "2026-12-10",
+        "capacity_rate_pct": 20.38,
+        "weekly_change_pp": 0.28,
+        "volume_change_10k_t": 5.63,
+        "price_pressure": "downward",
+        "reason": "累库，对价格形成下行压力",
+        "published_at": "2026-12-10T15:33:40+08:00",
+        "available_at": "2026-12-10T16:30:00+08:00",
+        "source": "https://app.oilchem.net/article/share.html?articleId=gm3umn1sge3di&columnId=grzdrojz",
+        "sample_size": 91
+      }
+    },
+    "interpretation": "全国原始诊断按油品保存，总库存单列；实际生效来源由统一库存入口按山东优先选择，不重复计权。"
+  },
+  "inventory_policy": {
+    "indicator": "分油品库存",
+    "frequency": "weekly",
+    "source_priority": [
+      "shandong",
+      "national"
+    ],
+    "max_age_days": 10,
+    "conflict_resolution": "shandong_wins",
+    "fallback_when": "no_visible_fresh_shandong_level",
+    "direction_rule": {
+      "decrease": "upward",
+      "increase": "downward",
+      "unchanged": "neutral",
+      "missing_change": "unknown"
+    },
+    "merge_method": "priority_selection_no_averaging",
+    "retain_source_observations": true,
+    "cross_scope_delta": false,
+    "monthly_inventory_role": "separate_context_not_weekly_replacement"
+  },
+  "fuels": {
+    "92#汽油": {
+      "price_series": "山东地炼均价",
+      "same_day_base": null,
+      "historical_feature_rows": 0,
+      "coverage_status": "incomplete_inputs",
+      "alpha": 10.0,
+      "alpha_selected_on_day1": false,
+      "day1_tuning_mae": {
+        "1.0": null,
+        "10.0": null,
+        "100.0": null
+      },
+      "held_out_metrics": {
+        "1": {
+          "n": 0,
+          "mae_cny_t": null,
+          "direction_hit_rate": null
+        },
+        "2": {
+          "n": 0,
+          "mae_cny_t": null,
+          "direction_hit_rate": null
+        },
+        "3": {
+          "n": 0,
+          "mae_cny_t": null,
+          "direction_hit_rate": null
+        }
+      },
+      "held_out_trials": {
+        "1": [],
+        "2": [],
+        "3": []
+      },
+      "coverage": {},
+      "forecasts": {},
+      "weekly_inventory_context": {
+        "status": "available",
+        "observation_date": "2026-12-10",
+        "capacity_rate_pct": 17.74,
+        "weekly_change_pp": -1.52,
+        "volume_change_10k_t": -7.07,
+        "price_pressure": "upward",
+        "reason": "去库，对价格形成支撑",
+        "published_at": "2026-12-10T15:33:40+08:00",
+        "available_at": "2026-12-10T16:30:00+08:00",
+        "source": "https://app.oilchem.net/article/share.html?articleId=gm3umn1sge3di&columnId=grzdrojz",
+        "sample_size": 91
+      },
+      "inventory_indicator": {
+        "status": "available",
+        "observation_date": "2026-12-10",
+        "capacity_rate_pct": 17.74,
+        "weekly_change_pp": -1.52,
+        "volume_change_10k_t": -7.07,
+        "price_pressure": "upward",
+        "reason": "去库，对价格形成支撑",
+        "published_at": "2026-12-10T15:33:40+08:00",
+        "available_at": "2026-12-10T16:30:00+08:00",
+        "source": "https://app.oilchem.net/article/share.html?articleId=gm3umn1sge3di&columnId=grzdrojz",
+        "sample_size": 91,
+        "indicator": "分油品库存",
+        "frequency": "weekly",
+        "selected_scope": "national",
+        "source_priority": [
+          "shandong",
+          "national"
+        ],
+        "conflict": false,
+        "conflict_resolution": null,
+        "fallback_reason": "山东缺失、过期或尚未发布",
+        "candidates": {
+          "shandong": {
+            "status": "missing_or_stale",
+            "observation_date": null,
+            "capacity_rate_pct": null,
+            "weekly_change_pp": null,
+            "price_pressure": "unknown",
+            "source": null,
+            "scope": "山东独立炼厂"
+          },
+          "national": {
+            "status": "available",
+            "observation_date": "2026-12-10",
+            "capacity_rate_pct": 17.74,
+            "weekly_change_pp": -1.52,
+            "volume_change_10k_t": -7.07,
+            "price_pressure": "upward",
+            "reason": "去库，对价格形成支撑",
+            "published_at": "2026-12-10T15:33:40+08:00",
+            "available_at": "2026-12-10T16:30:00+08:00",
+            "source": "https://app.oilchem.net/article/share.html?articleId=gm3umn1sge3di&columnId=grzdrojz",
+            "sample_size": 91
+          }
+        },
+        "interpretation": "库存下降提供价格支撑，上升形成下行压力；属于库存因素方向，不是最终价格预测。"
+      }
+    },
+    "95#汽油": {
+      "price_series": "山东地炼均价",
+      "same_day_base": null,
+      "historical_feature_rows": 0,
+      "coverage_status": "incomplete_inputs",
+      "alpha": 10.0,
+      "alpha_selected_on_day1": false,
+      "day1_tuning_mae": {
+        "1.0": null,
+        "10.0": null,
+        "100.0": null
+      },
+      "held_out_metrics": {
+        "1": {
+          "n": 0,
+          "mae_cny_t": null,
+          "direction_hit_rate": null
+        },
+        "2": {
+          "n": 0,
+          "mae_cny_t": null,
+          "direction_hit_rate": null
+        },
+        "3": {
+          "n": 0,
+          "mae_cny_t": null,
+          "direction_hit_rate": null
+        }
+      },
+      "held_out_trials": {
+        "1": [],
+        "2": [],
+        "3": []
+      },
+      "coverage": {},
+      "forecasts": {},
+      "weekly_inventory_context": {
+        "status": "available",
+        "observation_date": "2026-12-10",
+        "capacity_rate_pct": 17.74,
+        "weekly_change_pp": -1.52,
+        "volume_change_10k_t": -7.07,
+        "price_pressure": "upward",
+        "reason": "去库，对价格形成支撑",
+        "published_at": "2026-12-10T15:33:40+08:00",
+        "available_at": "2026-12-10T16:30:00+08:00",
+        "source": "https://app.oilchem.net/article/share.html?articleId=gm3umn1sge3di&columnId=grzdrojz",
+        "sample_size": 91
+      },
+      "inventory_indicator": {
+        "status": "available",
+        "observation_date": "2026-12-10",
+        "capacity_rate_pct": 17.74,
+        "weekly_change_pp": -1.52,
+        "volume_change_10k_t": -7.07,
+        "price_pressure": "upward",
+        "reason": "去库，对价格形成支撑",
+        "published_at": "2026-12-10T15:33:40+08:00",
+        "available_at": "2026-12-10T16:30:00+08:00",
+        "source": "https://app.oilchem.net/article/share.html?articleId=gm3umn1sge3di&columnId=grzdrojz",
+        "sample_size": 91,
+        "indicator": "分油品库存",
+        "frequency": "weekly",
+        "selected_scope": "national",
+        "source_priority": [
+          "shandong",
+          "national"
+        ],
+        "conflict": false,
+        "conflict_resolution": null,
+        "fallback_reason": "山东缺失、过期或尚未发布",
+        "candidates": {
+          "shandong": {
+            "status": "missing_or_stale",
+            "observation_date": null,
+            "capacity_rate_pct": null,
+            "weekly_change_pp": null,
+            "price_pressure": "unknown",
+            "source": null,
+            "scope": "山东独立炼厂"
+          },
+          "national": {
+            "status": "available",
+            "observation_date": "2026-12-10",
+            "capacity_rate_pct": 17.74,
+            "weekly_change_pp": -1.52,
+            "volume_change_10k_t": -7.07,
+            "price_pressure": "upward",
+            "reason": "去库，对价格形成支撑",
+            "published_at": "2026-12-10T15:33:40+08:00",
+            "available_at": "2026-12-10T16:30:00+08:00",
+            "source": "https://app.oilchem.net/article/share.html?articleId=gm3umn1sge3di&columnId=grzdrojz",
+            "sample_size": 91
+          }
+        },
+        "interpretation": "库存下降提供价格支撑，上升形成下行压力；属于库存因素方向，不是最终价格预测。"
+      }
+    },
+    "0#柴油": {
+      "price_series": "山东地炼均价",
+      "same_day_base": null,
+      "historical_feature_rows": 0,
+      "coverage_status": "incomplete_inputs",
+      "alpha": 10.0,
+      "alpha_selected_on_day1": false,
+      "day1_tuning_mae": {
+        "1.0": null,
+        "10.0": null,
+        "100.0": null
+      },
+      "held_out_metrics": {
+        "1": {
+          "n": 0,
+          "mae_cny_t": null,
+          "direction_hit_rate": null
+        },
+        "2": {
+          "n": 0,
+          "mae_cny_t": null,
+          "direction_hit_rate": null
+        },
+        "3": {
+          "n": 0,
+          "mae_cny_t": null,
+          "direction_hit_rate": null
+        }
+      },
+      "held_out_trials": {
+        "1": [],
+        "2": [],
+        "3": []
+      },
+      "coverage": {},
+      "forecasts": {},
+      "weekly_inventory_context": {
+        "status": "available",
+        "observation_date": "2026-12-10",
+        "capacity_rate_pct": 23.03,
+        "weekly_change_pp": 2.08,
+        "volume_change_10k_t": 12.7,
+        "price_pressure": "downward",
+        "reason": "累库，对价格形成下行压力",
+        "published_at": "2026-12-10T15:33:40+08:00",
+        "available_at": "2026-12-10T16:30:00+08:00",
+        "source": "https://app.oilchem.net/article/share.html?articleId=gm3umn1sge3di&columnId=grzdrojz",
+        "sample_size": 91
+      },
+      "inventory_indicator": {
+        "status": "available",
+        "observation_date": "2026-12-10",
+        "capacity_rate_pct": 23.03,
+        "weekly_change_pp": 2.08,
+        "volume_change_10k_t": 12.7,
+        "price_pressure": "downward",
+        "reason": "累库，对价格形成下行压力",
+        "published_at": "2026-12-10T15:33:40+08:00",
+        "available_at": "2026-12-10T16:30:00+08:00",
+        "source": "https://app.oilchem.net/article/share.html?articleId=gm3umn1sge3di&columnId=grzdrojz",
+        "sample_size": 91,
+        "indicator": "分油品库存",
+        "frequency": "weekly",
+        "selected_scope": "national",
+        "source_priority": [
+          "shandong",
+          "national"
+        ],
+        "conflict": false,
+        "conflict_resolution": null,
+        "fallback_reason": "山东缺失、过期或尚未发布",
+        "candidates": {
+          "shandong": {
+            "status": "missing_or_stale",
+            "observation_date": null,
+            "capacity_rate_pct": null,
+            "weekly_change_pp": null,
+            "price_pressure": "unknown",
+            "source": null,
+            "scope": "山东独立炼厂"
+          },
+          "national": {
+            "status": "available",
+            "observation_date": "2026-12-10",
+            "capacity_rate_pct": 23.03,
+            "weekly_change_pp": 2.08,
+            "volume_change_10k_t": 12.7,
+            "price_pressure": "downward",
+            "reason": "累库，对价格形成下行压力",
+            "published_at": "2026-12-10T15:33:40+08:00",
+            "available_at": "2026-12-10T16:30:00+08:00",
+            "source": "https://app.oilchem.net/article/share.html?articleId=gm3umn1sge3di&columnId=grzdrojz",
+            "sample_size": 91
+          }
+        },
+        "interpretation": "库存下降提供价格支撑，上升形成下行压力；属于库存因素方向，不是最终价格预测。"
+      }
+    },
+    "-10#柴油": {
+      "price_series": "山东地炼均价",
+      "same_day_base": null,
+      "historical_feature_rows": 0,
+      "coverage_status": "incomplete_inputs",
+      "alpha": 10.0,
+      "alpha_selected_on_day1": false,
+      "day1_tuning_mae": {
+        "1.0": null,
+        "10.0": null,
+        "100.0": null
+      },
+      "held_out_metrics": {
+        "1": {
+          "n": 0,
+          "mae_cny_t": null,
+          "direction_hit_rate": null
+        },
+        "2": {
+          "n": 0,
+          "mae_cny_t": null,
+          "direction_hit_rate": null
+        },
+        "3": {
+          "n": 0,
+          "mae_cny_t": null,
+          "direction_hit_rate": null
+        }
+      },
+      "held_out_trials": {
+        "1": [],
+        "2": [],
+        "3": []
+      },
+      "coverage": {},
+      "forecasts": {},
+      "weekly_inventory_context": {
+        "status": "available",
+        "observation_date": "2026-12-10",
+        "capacity_rate_pct": 23.03,
+        "weekly_change_pp": 2.08,
+        "volume_change_10k_t": 12.7,
+        "price_pressure": "downward",
+        "reason": "累库，对价格形成下行压力",
+        "published_at": "2026-12-10T15:33:40+08:00",
+        "available_at": "2026-12-10T16:30:00+08:00",
+        "source": "https://app.oilchem.net/article/share.html?articleId=gm3umn1sge3di&columnId=grzdrojz",
+        "sample_size": 91
+      },
+      "inventory_indicator": {
+        "status": "available",
+        "observation_date": "2026-12-10",
+        "capacity_rate_pct": 23.03,
+        "weekly_change_pp": 2.08,
+        "volume_change_10k_t": 12.7,
+        "price_pressure": "downward",
+        "reason": "累库，对价格形成下行压力",
+        "published_at": "2026-12-10T15:33:40+08:00",
+        "available_at": "2026-12-10T16:30:00+08:00",
+        "source": "https://app.oilchem.net/article/share.html?articleId=gm3umn1sge3di&columnId=grzdrojz",
+        "sample_size": 91,
+        "indicator": "分油品库存",
+        "frequency": "weekly",
+        "selected_scope": "national",
+        "source_priority": [
+          "shandong",
+          "national"
+        ],
+        "conflict": false,
+        "conflict_resolution": null,
+        "fallback_reason": "山东缺失、过期或尚未发布",
+        "candidates": {
+          "shandong": {
+            "status": "missing_or_stale",
+            "observation_date": null,
+            "capacity_rate_pct": null,
+            "weekly_change_pp": null,
+            "price_pressure": "unknown",
+            "source": null,
+            "scope": "山东独立炼厂"
+          },
+          "national": {
+            "status": "available",
+            "observation_date": "2026-12-10",
+            "capacity_rate_pct": 23.03,
+            "weekly_change_pp": 2.08,
+            "volume_change_10k_t": 12.7,
+            "price_pressure": "downward",
+            "reason": "累库，对价格形成下行压力",
+            "published_at": "2026-12-10T15:33:40+08:00",
+            "available_at": "2026-12-10T16:30:00+08:00",
+            "source": "https://app.oilchem.net/article/share.html?articleId=gm3umn1sge3di&columnId=grzdrojz",
+            "sample_size": 91
+          }
+        },
+        "interpretation": "库存下降提供价格支撑，上升形成下行压力；属于库存因素方向，不是最终价格预测。"
+      }
+    },
+    "-20#柴油": {
+      "price_series": "山东地炼均价",
+      "same_day_base": null,
+      "historical_feature_rows": 0,
+      "coverage_status": "incomplete_inputs",
+      "alpha": 10.0,
+      "alpha_selected_on_day1": false,
+      "day1_tuning_mae": {
+        "1.0": null,
+        "10.0": null,
+        "100.0": null
+      },
+      "held_out_metrics": {
+        "1": {
+          "n": 0,
+          "mae_cny_t": null,
+          "direction_hit_rate": null
+        },
+        "2": {
+          "n": 0,
+          "mae_cny_t": null,
+          "direction_hit_rate": null
+        },
+        "3": {
+          "n": 0,
+          "mae_cny_t": null,
+          "direction_hit_rate": null
+        }
+      },
+      "held_out_trials": {
+        "1": [],
+        "2": [],
+        "3": []
+      },
+      "coverage": {},
+      "forecasts": {},
+      "weekly_inventory_context": {
+        "status": "available",
+        "observation_date": "2026-12-10",
+        "capacity_rate_pct": 23.03,
+        "weekly_change_pp": 2.08,
+        "volume_change_10k_t": 12.7,
+        "price_pressure": "downward",
+        "reason": "累库，对价格形成下行压力",
+        "published_at": "2026-12-10T15:33:40+08:00",
+        "available_at": "2026-12-10T16:30:00+08:00",
+        "source": "https://app.oilchem.net/article/share.html?articleId=gm3umn1sge3di&columnId=grzdrojz",
+        "sample_size": 91
+      },
+      "inventory_indicator": {
+        "status": "available",
+        "observation_date": "2026-12-10",
+        "capacity_rate_pct": 23.03,
+        "weekly_change_pp": 2.08,
+        "volume_change_10k_t": 12.7,
+        "price_pressure": "downward",
+        "reason": "累库，对价格形成下行压力",
+        "published_at": "2026-12-10T15:33:40+08:00",
+        "available_at": "2026-12-10T16:30:00+08:00",
+        "source": "https://app.oilchem.net/article/share.html?articleId=gm3umn1sge3di&columnId=grzdrojz",
+        "sample_size": 91,
+        "indicator": "分油品库存",
+        "frequency": "weekly",
+        "selected_scope": "national",
+        "source_priority": [
+          "shandong",
+          "national"
+        ],
+        "conflict": false,
+        "conflict_resolution": null,
+        "fallback_reason": "山东缺失、过期或尚未发布",
+        "candidates": {
+          "shandong": {
+            "status": "missing_or_stale",
+            "observation_date": null,
+            "capacity_rate_pct": null,
+            "weekly_change_pp": null,
+            "price_pressure": "unknown",
+            "source": null,
+            "scope": "山东独立炼厂"
+          },
+          "national": {
+            "status": "available",
+            "observation_date": "2026-12-10",
+            "capacity_rate_pct": 23.03,
+            "weekly_change_pp": 2.08,
+            "volume_change_10k_t": 12.7,
+            "price_pressure": "downward",
+            "reason": "累库，对价格形成下行压力",
+            "published_at": "2026-12-10T15:33:40+08:00",
+            "available_at": "2026-12-10T16:30:00+08:00",
+            "source": "https://app.oilchem.net/article/share.html?articleId=gm3umn1sge3di&columnId=grzdrojz",
+            "sample_size": 91
+          }
+        },
+        "interpretation": "库存下降提供价格支撑，上升形成下行压力；属于库存因素方向，不是最终价格预测。"
+      }
+    }
+  },
+  "generated_at": "2026-12-12T18:43:34.573127+08:00",
+  "deployment_feature": "unified-inventory-v1",
+  "publication_status": "published_research_model",
+  "refresh_policy": "rebuild on source data or model changes",
+  "forecast_note": "缺少同口径报价或训练样本时留空；库存方向为单因素判断，不等于最终价格预测。"
+}
