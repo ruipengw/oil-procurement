@@ -1,12 +1,33 @@
 # 2026年全国独立炼厂周度产能利用率
 
-隆众资讯25篇周报的100个表1数据点去重后覆盖连续31周。按上周五至本周四统计，原油实际加工量除以设计加工能力。全国指标单列，山东常减压开工率和V3.3选取规则保持原样。
+隆众资讯42篇周报的168个表1数据点去重后覆盖连续52周（含2025年12月两周）。按上周五至本周四统计，原油实际加工量除以设计加工能力。全国指标单列，山东常减压开工率和V3.3选取规则保持原样。
 
-6月4日、12月3日文章当期列分别印为6月3日、12月2日。按周五至周四统计口径和6月11日、12月10日表1历史列，周末日分别记为6月4日、12月3日。series各项为原表日期和百分数值。仅取表1实际值，历史列按本批首次刊载时间标记可见。
+6月4日、12月3日文章当期列分别印为6月3日、12月2日。按周五至周四统计口径和6月11日、12月10日表1历史列，周末日分别记为6月4日、12月3日。series各项为原表日期和百分数值。仅取表1实际值，历史列按本批首次刊载时间标记可见。 4月9日列在4月8日提前刊载，后续三期一致，按4月9日17时30分保守标记可见。5月7日补自我的钢铁网转载的隆众周报，发布时间精确到分钟。
 
 | 周截止日 | 产能利用率 | 较前周（百分点，按展示值计算） | 本批最早来源（北京时间） |
 |---|---:|---:|---|
-| 2026-05-14 | 53.15% | — | [2026-06-04 15:38:35](https://app.oilchem.net/article/share.html?articleId=gm2uemjtha3dk&columnId=grzdrojw) |
+| 2025-12-18 | 64.33% | — | [2026-01-08 17:17:10](https://app.oilchem.net/article/share.html?articleId=gm1ugnjsge1dt&columnId=grzdrojw) |
+| 2025-12-25 | 64.45% | 0.12 | [2026-01-08 17:17:10](https://app.oilchem.net/article/share.html?articleId=gm1ugnjsge1dt&columnId=grzdrojw) |
+| 2026-01-01 | 62.77% | -1.68 | [2026-01-08 17:17:10](https://app.oilchem.net/article/share.html?articleId=gm1ugnjsge1dt&columnId=grzdrojw) |
+| 2026-01-08 | 61.33% | -1.44 | [2026-01-08 17:17:10](https://app.oilchem.net/article/share.html?articleId=gm1ugnjsge1dt&columnId=grzdrojw) |
+| 2026-01-15 | 61.01% | -0.32 | [2026-01-15 16:06:44](https://app.oilchem.net/article/share.html?articleId=gm1uinbuhezdc&columnId=grzdrojw) |
+| 2026-01-22 | 60.75% | -0.26 | [2026-01-22 15:39:53](https://app.oilchem.net/article/share.html?articleId=gm1ukm11gv4de&columnId=grzdrojw) |
+| 2026-01-29 | 60.91% | 0.16 | [2026-01-29 16:16:18](https://app.oilchem.net/article/share.html?articleId=gm1umm1vha3dg&columnId=grzdrojw) |
+| 2026-02-05 | 60.00% | -0.91 | [2026-02-05 15:21:47](https://app.oilchem.net/article/share.html?articleId=gm1uoms1g4zug&columnId=grzdrojw) |
+| 2026-02-12 | 60.35% | 0.35 | [2026-02-12 15:02:56](https://app.oilchem.net/article/share.html?articleId=gm1urmsshe3ug&columnId=grzdrojw) |
+| 2026-02-19 | 60.01% | -0.34 | [2026-02-26 15:21:28](https://app.oilchem.net/article/share.html?articleId=gm1utmbzge4uo&columnId=grzdrojw) |
+| 2026-02-26 | 60.63% | 0.62 | [2026-02-26 15:21:28](https://app.oilchem.net/article/share.html?articleId=gm1utmbzge4uo&columnId=grzdrojw) |
+| 2026-03-05 | 61.27% | 0.64 | [2026-03-05 15:43:22](https://app.oilchem.net/article/share.html?articleId=gm2damsshe2ue&columnId=grzdrojw) |
+| 2026-03-12 | 58.99% | -2.28 | [2026-03-12 16:26:13](https://app.oilchem.net/article/share.html?articleId=gm2dcmj1ga4uo&columnId=grzdrojw) |
+| 2026-03-19 | 57.49% | -1.50 | [2026-03-19 10:08:13](https://app.oilchem.net/article/share.html?articleId=gm2dembtgmzdt&columnId=grzdrojw) |
+| 2026-03-26 | 55.91% | -1.58 | [2026-03-26 16:22:45](https://app.oilchem.net/article/share.html?articleId=gm2dgmjrgm2dr&columnId=grzdrojw) |
+| 2026-04-02 | 55.03% | -0.88 | [2026-04-02 15:59:35](https://app.oilchem.net/article/share.html?articleId=gm2dimbygr1di&columnId=grzdrojw) |
+| 2026-04-09 | 55.01% | -0.02 | [2026-04-08 18:31:47](https://app.oilchem.net/article/share.html?articleId=gm2dinszgv1uc&columnId=grzdrojw) |
+| 2026-04-16 | 55.88% | 0.87 | [2026-04-16 15:43:31](https://app.oilchem.net/article/share.html?articleId=gm2dkobrga2ui&columnId=grzdrojw) |
+| 2026-04-23 | 55.10% | -0.78 | [2026-04-23 15:51:31](https://app.oilchem.net/article/share.html?articleId=gm2dmn1whe4uc&columnId=grzdrojw) |
+| 2026-04-30 | 53.77% | -1.33 | [2026-04-30 14:53:50](https://app.oilchem.net/article/share.html?articleId=gm2don1tha2ua&columnId=grzdrojw) |
+| 2026-05-07 | 54.33% | 0.56 | [2026-05-07 15:21:00](https://nenghua.mysteel.com/a/26050715/215DF6C7840ED516.html) |
+| 2026-05-14 | 53.15% | -1.18 | [2026-06-04 15:38:35](https://app.oilchem.net/article/share.html?articleId=gm2uemjtha3dk&columnId=grzdrojw) |
 | 2026-05-21 | 51.91% | -1.24 | [2026-06-04 15:38:35](https://app.oilchem.net/article/share.html?articleId=gm2uemjtha3dk&columnId=grzdrojw) |
 | 2026-05-28 | 50.15% | -1.76 | [2026-06-04 15:38:35](https://app.oilchem.net/article/share.html?articleId=gm2uemjtha3dk&columnId=grzdrojw) |
 | 2026-06-04 | 49.84% | -0.31 | [2026-06-04 15:38:35](https://app.oilchem.net/article/share.html?articleId=gm2uemjtha3dk&columnId=grzdrojw) |
