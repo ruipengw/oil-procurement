@@ -12,6 +12,23 @@ def row(ident, day, value, **extra):
 
 
 class SevenFactorChecks(unittest.TestCase):
+    def test_demand_candidate_is_optional_and_uses_visible_sales(self):
+        day = date(2026, 10, 10)
+        prices = [row('gasoline92_price', day-timedelta(days=i), 8000+i*20)
+                  for i in range(4)]
+        sales = [row('gasoline_sales_ratio', day-timedelta(days=1), 70),
+                 row('gasoline_sales_ratio', day, 90),
+                 row('gasoline_sales_ratio', day, 120,
+                     released=model.cutoff(day+timedelta(days=1)))]
+        ids = model.FUELS['92#汽油']
+        normal = model.features(sales, prices, ids, day, 'strict')[1]
+        candidate = model.features(sales, prices, ids, day, 'strict', True)[1]
+        self.assertNotIn('sales_surplus', normal)
+        self.assertEqual(candidate['sales_surplus'], 0)
+        self.assertEqual(candidate['sales_deficit'], -10)
+        self.assertGreater(candidate['rebound_confirmation'], 0)
+        self.assertEqual(candidate['rally_demand_fade'], 0)
+
     def test_later_release_is_unavailable(self):
         day = date(2026, 11, 1)
         r = row('diesel_sales_ratio', day, 90, released=model.cutoff(day+timedelta(days=1)))

@@ -98,7 +98,7 @@ def latest_pair(values):
     return day, value, delta
 
 
-def features(rows, price_rows, ids, origin, mode):
+def features(rows, price_rows, ids, origin, mode, demand_features=False):
     price_id, fuel, inventory_id = ids
     prices = observations(price_rows, price_id, origin, mode)
     if origin not in prices:
@@ -127,6 +127,16 @@ def features(rows, price_rows, ids, origin, mode):
     put('产销比', 'sales_level', recent[0]-100 if recent[0] is not None else None)
     put('产销比', 'sales_delta', recent[0]-recent[1] if None not in recent[:2] else None)
     put('产销比', 'sales_mean3', sum(recent)/3-100 if None not in recent else None)
+    if demand_features:
+        # Test whether replenishment confirms a rebound or fades after a rally.
+        level, delta = values['sales_level'], values['sales_delta']
+        trend = values['price_3']
+        put('产销比', 'sales_surplus', max(level, 0) if level is not None else None)
+        put('产销比', 'sales_deficit', min(level, 0) if level is not None else None)
+        put('产销比', 'rebound_confirmation',
+            max(-trend, 0) * max(delta, 0) if trend is not None and delta is not None else None)
+        put('产销比', 'rally_demand_fade',
+            max(trend, 0) * max(-delta, 0) if trend is not None and delta is not None else None)
     # Each oil representation has its own columns. Spot and futures stay separate.
     for ident in ('brent_spot', 'wti_spot', 'brent_futures_settlement', 'wti_futures_settlement'):
         points = observations(rows, ident, origin, mode, 14)
@@ -198,14 +208,14 @@ def score(trials):
             'last_change_mae_cny_t': float(np.mean([abs(r['last_change']-r['actual']) for r in trials]))}
 
 
-def run_fuel(rows, ids, as_of, mode):
+def run_fuel(rows, ids, as_of, mode, demand_features=False):
     price_id = ids[0]
     prices = [r for r in rows if r['id'] == price_id and r.get('series') == '山东地炼均价']
     origins = sorted({r['day'] for r in prices if r['day'] <= as_of})
     known_labels = observations(prices, price_id, as_of, mode)
     samples = []
     for origin in origins:
-        built = features(rows, prices, ids, origin, mode)
+        built = features(rows, prices, ids, origin, mode, demand_features)
         if built is None:
             continue
         base, x, groups = built
@@ -248,7 +258,7 @@ def run_fuel(rows, ids, as_of, mode):
             trials[h].append({'origin': query['origin'], 'predicted': value,
                              'actual': query['labels'][h]['change'],
                              'last_change': (query['base']-query['base']/(1+query['x']['price_1']/100))*h})
-    built = features(rows, prices, ids, as_of, mode)
+    built = features(rows, prices, ids, as_of, mode, demand_features)
     forecasts, coverage = {}, {}
     if built:
         base, x, groups = built
@@ -284,6 +294,8 @@ def main():
     parser.add_argument('--as-of', type=date.fromisoformat, required=True)
     parser.add_argument('--mode', choices=('strict', 'reconstruction', 'daily_final'), default='daily_final')
     parser.add_argument('--output', type=Path)
+    parser.add_argument('--demand-features', action='store_true',
+                        help='Research candidate for replenishment confirmation and demand fading')
     args = parser.parse_args()
     rows, digest = read_data(args.mode)
     report = {'model': 'V3.3', 'version': '3.3', 'mode': args.mode,
@@ -291,7 +303,8 @@ def main():
               'primary_objective': 'next calendar day change MAE in CNY/t',
               'status': 'research_only', 'reference_horizons': [2, 3], 'minimum_training_rows': MIN_TRAIN,
               'limitation': 'Daily-final mode maps same-week final values backwards. This is retrospective research, not point-in-time OOS. Missing weeks remain empty.',
-              'fuels': {fuel: run_fuel(rows, ids, args.as_of, args.mode) for fuel, ids in FUELS.items()}}
+              'demand_features': args.demand_features,
+              'fuels': {fuel: run_fuel(rows, ids, args.as_of, args.mode, args.demand_features) for fuel, ids in FUELS.items()}}
     text = json.dumps(report, ensure_ascii=False, indent=2, default=str, allow_nan=False)+'\n'
     if args.output:
         args.output.write_text(text)
