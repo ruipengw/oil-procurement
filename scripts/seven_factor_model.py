@@ -270,7 +270,7 @@ def main():
     parser.add_argument('--output', type=Path)
     args = parser.parse_args()
     rows, digest = read_data(args.mode)
-    report = {'model': 'Seven-factor initial research model', 'mode': args.mode,
+    report = {'model': 'V3.3', 'version': '3.3', 'mode': args.mode,
               'as_of': args.as_of, 'cutoff': cutoff(args.as_of), 'input_sha256': digest,
               'primary_objective': 'next calendar day change MAE in CNY/t',
               'status': 'research_only', 'reference_horizons': [2, 3], 'minimum_training_rows': MIN_TRAIN,
