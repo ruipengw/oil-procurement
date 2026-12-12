@@ -121,6 +121,77 @@ class SevenFactorChecks(unittest.TestCase):
         self.assertIsNone(empty['selected_scope'])
         self.assertIsNone(empty['capacity_rate_pct'])
 
+    def price_rows_with_posted(self, count=45, posted_last=5):
+        start = date(2026, 10, 1)
+        rows = []
+        for i in range(count):
+            day = start+timedelta(days=i)
+            rows.append(row('gasoline92_price', day, 8000+3*i+i%4, series='山东地炼均价'))
+            if i >= count-posted_last:
+                rows.append(row('shandong_posted_gasoline92_price', day, 9000+2*i,
+                                series='隆众山东独立炼厂企业挂牌均价（价格表单）'))
+        return start, rows
+
+    def test_posted_first_and_same_source_price_trend(self):
+        start, rows = self.price_rows_with_posted(posted_last=45)
+        day = start+timedelta(days=44)
+        pools = model.price_pools(rows, 'gasoline92_price')
+        choice = model.choose_price(pools, 'gasoline92_price', day, 'strict')
+        self.assertEqual(choice['selected_basis'], 'posted')
+        self.assertEqual(choice['base_price_cny_t'], 9088)
+        posted = pools['posted_enterprise']['rows']
+        values = model.features(rows, posted, model.FUELS['92#汽油'], day, 'strict')[1]
+        self.assertAlmostEqual(values['price_1'], 100*(9088/9086-1))
+
+    def test_posted_unreleased_or_conflicting_uses_transaction(self):
+        start, rows = self.price_rows_with_posted(count=2, posted_last=2)
+        day = start+timedelta(days=1)
+        posted = [r for r in rows if r['id'].startswith('shandong_posted_')][-1]
+        posted['released'] = model.cutoff(day+timedelta(days=1))
+        pools = model.price_pools(rows, 'gasoline92_price')
+        self.assertEqual(model.choose_price(pools, 'gasoline92_price', day, 'strict')['selected_basis'], 'transaction')
+        posted['released'] = model.cutoff(day)
+        rows.append({**posted, 'value': 9999})
+        pools = model.price_pools(rows, 'gasoline92_price')
+        self.assertEqual(model.choose_price(pools, 'gasoline92_price', day, 'strict')['selected_basis'], 'transaction')
+        posted['eligible_for_posted_price_research'] = False
+        rows[-1]['eligible_for_posted_price_research'] = False
+        self.assertFalse(model.price_pools(rows, 'gasoline92_price')['posted_enterprise']['rows'][-1]['day'] == day)
+
+    def test_posted_short_training_does_not_silently_override_price_target(self):
+        start, rows = self.price_rows_with_posted()
+        day = start+timedelta(days=44)
+        result = model.run_fuel(rows, model.FUELS['92#汽油'], day, 'strict')
+        self.assertEqual(result['price_selection']['selected_basis'], 'posted')
+        self.assertEqual(result['same_day_base'], 9088)
+        self.assertIsNone(result['forecasts'][1]['price_cny_t'])
+        self.assertIsNotNone(result['series_reports']['transaction_main']['forecasts'][1]['price_cny_t'])
+        # Preferred backtests cannot substitute the richer transaction model on posted origins.
+        self.assertTrue(all(t['origin'] < start+timedelta(days=40)
+                            for t in result['held_out_trials'][1]))
+
+    def test_backtest_labels_stay_within_their_price_series(self):
+        start, rows = self.price_rows_with_posted(posted_last=45)
+        day = start+timedelta(days=44)
+        result = model.run_fuel(rows, model.FUELS['92#汽油'], day, 'strict')
+        for horizon, trials in result['held_out_trials'].items():
+            for trial in trials:
+                self.assertEqual(trial['price_basis'], 'posted')
+                self.assertEqual(trial['price_series_key'], 'posted_enterprise')
+                self.assertEqual(trial['actual'], 2*horizon)
+        self.assertGreater(result['metrics_by_price_basis']['posted']['held_out_metrics'][1]['n'], 0)
+        self.assertEqual(result['metrics_by_price_basis']['transaction']['held_out_metrics'][1]['n'], 0)
+
+    def test_two_transaction_sources_are_not_concatenated(self):
+        day = date(2026, 10, 1)
+        rows = [row('accepted_workbook_92_closing_price', day-timedelta(days=1), 6000,
+                    series='隆众山东地炼收市成交均价'),
+                row('gasoline92_price', day, 8000, series='山东地炼均价')]
+        result = model.run_fuel(rows, model.FUELS['92#汽油'], day, 'strict')
+        self.assertEqual(result['price_selection']['selected_series_key'], 'transaction_main')
+        self.assertEqual(result['historical_feature_rows'], 0)
+        self.assertIsNone(result['forecasts'][1]['change_cny_t'])
+
     def test_later_release_is_unavailable(self):
         day = date(2026, 11, 1)
         r = row('diesel_sales_ratio', day, 90, released=model.cutoff(day+timedelta(days=1)))

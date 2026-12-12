@@ -11,6 +11,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 CHINA = timezone(timedelta(hours=8))
 INVENTORY_POLICY = json.loads((ROOT / 'data/inventory-indicator-policy.json').read_text())
+PRICE_POLICY = json.loads((ROOT / 'data/price-indicator-policy.json').read_text())
 MIN_TRAIN = 12
 ALPHAS = (1.0, 10.0, 100.0)
 FUELS = {
@@ -46,7 +47,8 @@ def released(row):
 def read_data(mode):
     path = ROOT / 'data/v22-market-backfill.json'
     raw = path.read_bytes()
-    policy_raw = (ROOT / 'data/inventory-indicator-policy.json').read_bytes()
+    policy_raw = ((ROOT / 'data/inventory-indicator-policy.json').read_bytes()
+                  + (ROOT / 'data/price-indicator-policy.json').read_bytes())
     rows = json.loads(raw)['records']
     if mode == 'daily_final':
         daily_raw = (ROOT / 'data/v33-weekly-daily.json').read_bytes()
@@ -300,9 +302,9 @@ def score(trials):
             'last_change_mae_cny_t': float(np.mean([abs(r['last_change']-r['actual']) for r in trials]))}
 
 
-def run_fuel(rows, ids, as_of, mode, demand_features=False):
+def run_price_series(rows, prices, ids, as_of, mode, demand_features=False):
+    # Caller supplies exactly one registered price series and one quote basis.
     price_id = ids[0]
-    prices = [r for r in rows if r['id'] == price_id and r.get('series') == '山东地炼均价']
     origins = sorted({r['day'] for r in prices if r['day'] <= as_of})
     known_labels = observations(prices, price_id, as_of, mode)
     samples = []
@@ -319,7 +321,8 @@ def run_fuel(rows, ids, as_of, mode, demand_features=False):
             if target in known_labels:
                 stamps = [r['released'] for r in prices if r['day'] == target and r['released']
                           and r['released'] <= cutoff(as_of) and r['value'] == known_labels[target]]
-                labels[horizon] = {'change': known_labels[target]-base, 'released': min(stamps)}
+                labels[horizon] = {'change': known_labels[target]-base, 'released': min(stamps),
+                                   'target_date': target}
         samples.append({'origin': origin, 'base': base, 'x': x, 'labels': labels})
     next_day = [s for s in samples if 1 in s['labels']]
     # The early 70% selects alpha exclusively on horizon 1. The remainder is held out.
@@ -349,6 +352,7 @@ def run_fuel(rows, ids, as_of, mode, demand_features=False):
             value, _ = predict(train, query, alpha, h)
             trials[h].append({'origin': query['origin'], 'predicted': value,
                              'actual': query['labels'][h]['change'],
+                             'target_date': query['labels'][h]['target_date'],
                              'last_change': (query['base']-query['base']/(1+query['x']['price_1']/100))*h})
     built = features(rows, prices, ids, as_of, mode, demand_features)
     forecasts, coverage = {}, {}
@@ -383,6 +387,97 @@ def run_fuel(rows, ids, as_of, mode, demand_features=False):
             'inventory_indicator': unified_inventory_signal(rows, ids[1], ids[2], as_of, mode)}
 
 
+
+def price_pools(rows, price_id):
+    """Keep raw database rows separate; normalize IDs only inside each isolated pool."""
+    result = {}
+    for entry in PRICE_POLICY['registry']:
+        source_id = entry['ids'].get(price_id)
+        if source_id is None:
+            continue
+        eligible = [r for r in rows if r['id'] == source_id
+                    and r.get('series') == entry['series']
+                    and (entry['basis'] != 'posted' or r.get('eligible_for_posted_price_research') is not False)]
+        result[entry['key']] = {'policy': entry, 'rows': [
+            {**r, 'source_id': r['id'], 'source_series': r.get('series'),
+             'id': price_id, 'series': '山东地炼均价', 'price_basis_type': entry['basis'],
+             'price_series_key': entry['key']} for r in eligible]}
+    return result
+
+
+def choose_price(pools, price_id, origin, mode):
+    for basis in PRICE_POLICY['priority']:
+        for key, pool in sorted(pools.items(), key=lambda pair: pair[1]['policy']['rank']):
+            if pool['policy']['basis'] != basis:
+                continue
+            point = observations(pool['rows'], price_id, origin, mode).get(origin)
+            if point is not None:
+                evidence = [r for r in pool['rows'] if r['day'] == origin and r['value'] == point
+                            and r['released'] is not None and r['released'] <= cutoff(origin)]
+                return {'source_evidence': [{'source': r.get('source'), 'source_id': r['source_id'],
+                                             'published_at': r.get('published_at'),
+                                             'released': r['released'], 'session': r.get('session')}
+                                            for r in evidence],
+                        'selected_basis': basis, 'selected_series_key': key,
+                        'selected_series': pool['policy']['series'], 'base_price_cny_t': point,
+                        'observation_date': origin, 'is_fallback': basis != 'posted',
+                        'fallback_reason': '当日挂牌均价缺失、未发布或版本冲突不可用' if basis != 'posted' else None,
+                        'primary_target': 'posted',
+                        'classification_note': pool['policy'].get('legacy_classification_note')}
+    return {'selected_basis': None, 'selected_series_key': None, 'selected_series': None,
+            'base_price_cny_t': None, 'observation_date': origin, 'is_fallback': False,
+            'fallback_reason': '挂牌价与成交价均无当日可用观测', 'primary_target': 'posted'}
+
+
+def run_fuel(rows, ids, as_of, mode, demand_features=False):
+    pools = price_pools(rows, ids[0])
+    # Separate fitting, tuning and validation prevent posted/transaction level gaps
+    # and different source sessions from turning into synthetic price changes.
+    reports = {}
+    for key, pool in pools.items():
+        item = run_price_series(rows, pool['rows'], ids, as_of, mode, demand_features)
+        item.update(price_series=pool['policy']['series'], price_basis=pool['policy']['basis'])
+        for trials in item['held_out_trials'].values():
+            for trial in trials:
+                trial.update(price_basis=pool['policy']['basis'], price_series_key=key)
+        for forecast in item['forecasts'].values():
+            forecast.update(price_basis=pool['policy']['basis'], price_series_key=key,
+                            prediction_target='挂牌价' if pool['policy']['basis'] == 'posted' else '成交价补缺')
+        item['visible_price_days'] = len(observations(pool['rows'], ids[0], as_of, mode))
+        reports[key] = item
+    choice = choose_price(pools, ids[0], as_of, mode)
+    chosen_key = choice['selected_series_key']
+    # Missing origins still show diagnostics, never silently choose a historical base.
+    selected = dict(reports[chosen_key or next(iter(reports))])
+    if chosen_key is None:
+        selected.update(same_day_base=None, forecasts={}, coverage={}, coverage_status='incomplete_inputs')
+    preferred = {h: [] for h in (1, 2, 3)}
+    choices = {}
+    origins = sorted({r['day'] for pool in pools.values() for r in pool['rows'] if r['day'] <= as_of})
+    for origin in origins:
+        choices[origin] = choose_price(pools, ids[0], origin, mode)
+    for key, report in reports.items():
+        for h, trials in report['held_out_trials'].items():
+            preferred[h].extend(t for t in trials if choices[t['origin']]['selected_series_key'] == key)
+    for trials in preferred.values():
+        trials.sort(key=lambda t: t['origin'])
+    separated = {}
+    for basis in PRICE_POLICY['priority']:
+        trials = {h: [t for t in preferred[h] if t['price_basis'] == basis] for h in preferred}
+        separated[basis] = {'held_out_metrics': {h: score(t) for h, t in trials.items()},
+                            'selected_origins': sum(c['selected_basis'] == basis for c in choices.values()),
+                            'available_price_days_by_series': {k: r['visible_price_days'] for k, r in reports.items()
+                                                              if r['price_basis'] == basis}}
+    selected.update(primary_prediction_target='posted', price_selection=choice,
+                    price_series=choice['selected_series'],
+                    held_out_metrics={h: score(t) for h, t in preferred.items()},
+                    held_out_trials=preferred, metrics_by_price_basis=separated,
+                    series_reports=reports,
+                    price_policy_version=PRICE_POLICY['version'],
+                    backtest_selection='挂牌优先；无可用挂牌时成交补缺；标签两端均为同一来源序列和价格类型')
+    return selected
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--as-of', type=date.fromisoformat, required=True)
@@ -394,12 +489,13 @@ def main():
     rows, digest = read_data(args.mode)
     report = {'model': 'V3.3', 'version': '3.3', 'mode': args.mode,
               'as_of': args.as_of, 'cutoff': cutoff(args.as_of), 'input_sha256': digest,
-              'primary_objective': 'next calendar day change MAE in CNY/t',
+              'primary_objective': 'posted-price first; next calendar day change MAE in CNY/t, transaction fallback reported separately',
               'status': 'research_only', 'reference_horizons': [2, 3], 'minimum_training_rows': MIN_TRAIN,
               'limitation': 'Daily-final mode maps same-week final values backwards. This is retrospective research, not point-in-time OOS. Missing weeks remain empty.',
               'demand_features': args.demand_features,
               'weekly_inventory_context': weekly_inventory_context(rows, args.as_of, args.mode),
               'inventory_policy': INVENTORY_POLICY,
+              'price_policy': PRICE_POLICY,
               'fuels': {fuel: run_fuel(rows, ids, args.as_of, args.mode, args.demand_features) for fuel, ids in FUELS.items()}}
     text = json.dumps(report, ensure_ascii=False, indent=2, default=str, allow_nan=False)+'\n'
     if args.output:

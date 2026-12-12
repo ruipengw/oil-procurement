@@ -23,7 +23,7 @@ def main():
     report.update(generated_at=now.isoformat(), deployment_feature='unified-inventory-v1',
                   publication_status='published_research_model',
                   refresh_policy='rebuild on source data or model changes',
-                  forecast_note='缺少同口径报价或训练样本时留空；库存方向为单因素判断，不等于最终价格预测。')
+                  forecast_note='挂牌价为主要预测目标，缺少可用挂牌时采用成交价并标记补缺。比较端点须同一来源序列；缺少训练样本时留空。')
     output.write_text(json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False)+'\n')
     print('Published report prepared for', origin)
 
