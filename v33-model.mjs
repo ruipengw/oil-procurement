@@ -29,6 +29,17 @@ export function renderV33(report, root, currentDate) {
       const a=element('a','查看库存来源',card); a.href=item.source;a.target='_blank';a.rel='noopener';
     }
   }
+  const utilization=report.utilization_indicator;
+  if (utilization) {
+    const card=element('div','',root,'card');
+    element('h3','炼厂开工率',card);
+    element('p',`${scope[utilization.selected_scope]||'暂无有效数据'} · ${utilization.observation_date||'—'} · ${number(utilization.rate_pct)}%`,card);
+    element('p',`同口径周变化 ${number(utilization.weekly_change_pp)} 个百分点`,card);
+    if(utilization.fallback_reason)element('p','山东开工率缺失，采用全国独立炼厂产能利用率。',card);
+    if(utilization.source?.startsWith('https://')) {
+      const link=element('a','查看开工率来源',card); link.href=utilization.source; link.target='_blank'; link.rel='noopener';
+    }
+  }
   const details=element('details','',root);
   element('summary','五牌号模型结果与库存依据',details);
   for(const [name,item] of Object.entries(report.fuels||{})) {

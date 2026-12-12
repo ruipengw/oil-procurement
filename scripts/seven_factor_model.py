@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CHINA = timezone(timedelta(hours=8))
 INVENTORY_POLICY = json.loads((ROOT / 'data/inventory-indicator-policy.json').read_text())
 PRICE_POLICY = json.loads((ROOT / 'data/price-indicator-policy.json').read_text())
+UTILIZATION_MAX_AGE = 10
 MIN_TRAIN = 12
 ALPHAS = (1.0, 10.0, 100.0)
 FUELS = {
@@ -158,18 +159,15 @@ def features(rows, price_rows, ids, origin, mode, demand_features=False):
     inventory = unified_inventory_signal(rows, fuel, inventory_id, origin, mode)
     put('分油品库存', inventory_id+'_level', inventory['capacity_rate_pct'])
     put('分油品库存', inventory_id+'_weekly_delta', inventory['weekly_change_pp'])
-    for ident, group, age in (('utilization', '炼厂供给', 10),
-                             ('refining_margin', '炼油利润', 10)):
-        points = observations(rows, ident, origin, mode)
-        day, value, delta = latest_pair(points)
-        fresh = day is not None and (origin-day).days <= age
-        dates = sorted(points)
-        reference = dates[-1]-timedelta(days=7) if dates else None
-        weekly = fresh and reference in points
-        if weekly:
-            delta = value-points[reference]
-        put(group, ident+'_level', value if fresh else None)
-        put(group, ident+'_weekly_delta', delta if weekly else None)
+    utilization = utilization_signal(rows, origin, mode)
+    put('炼厂供给', 'utilization_level', utilization['rate_pct'])
+    put('炼厂供给', 'utilization_weekly_delta', utilization['weekly_change_pp'])
+    margins = observations(rows, 'refining_margin', origin, mode)
+    day, value, _ = latest_pair(margins)
+    fresh = day is not None and (origin - day).days <= 10
+    prior = margins.get(day - timedelta(days=7)) if fresh else None
+    put('炼油利润', 'refining_margin_level', value if fresh else None)
+    put('炼油利润', 'refining_margin_weekly_delta', value - prior if prior is not None else None)
     adjustments = [r for r in rows if r['id'] == 'official_adjustment'
                    and r.get('scope') == '全国' and r['day'] <= origin
                    and r['released'] and r['released'] <= cutoff(origin)
@@ -186,6 +184,32 @@ def features(rows, price_rows, ids, origin, mode, demand_features=False):
         put('国际原油', 'oil_interaction_'+key, value)
     return current, values, groups
 
+
+
+def utilization_signal(rows, origin, mode):
+    """Choose a visible weekly utilization series at each forecast origin."""
+    for ident, scope in (('utilization', 'shandong'),
+                         ('national_independent_refinery_utilization', 'national')):
+        points = observations(rows, ident, origin, mode)
+        day = max(points, default=None)
+        if day is None or (origin - day).days > UTILIZATION_MAX_AGE:
+            continue
+        value = points[day]
+        prior = points.get(day - timedelta(days=7))
+        matching = (r for r in rows if r['id'] == ident and r['day'] == day
+                    and r['value'] == value and r['released'] is not None
+                    and r['released'] <= cutoff(origin))
+        record = max(matching, key=lambda r: (bool(r.get('screenshot')), r['released']))
+        return {
+            'selected_scope': scope,
+            'observation_date': record.get('weekly_source_date', day.isoformat()),
+            'rate_pct': value,
+            'weekly_change_pp': round(value - prior, 8) if prior is not None else None,
+            'source': record.get('source'),
+            'fallback_reason': '缺少可用的山东开工率' if scope == 'national' else None,
+        }
+    return {'selected_scope': None, 'observation_date': None, 'rate_pct': None,
+            'weekly_change_pp': None, 'source': None, 'fallback_reason': None}
 
 
 def weekly_inventory_context(rows, origin, mode):
@@ -495,6 +519,7 @@ def main():
               'demand_features': args.demand_features,
               'weekly_inventory_context': weekly_inventory_context(rows, args.as_of, args.mode),
               'inventory_policy': INVENTORY_POLICY,
+              'utilization_indicator': utilization_signal(rows, args.as_of, args.mode),
               'price_policy': PRICE_POLICY,
               'fuels': {fuel: run_fuel(rows, ids, args.as_of, args.mode, args.demand_features) for fuel, ids in FUELS.items()}}
     text = json.dumps(report, ensure_ascii=False, indent=2, default=str, allow_nan=False)+'\n'

@@ -12,6 +12,41 @@ def row(ident, day, value, **extra):
 
 
 class SevenFactorChecks(unittest.TestCase):
+    def test_utilization_prefers_shandong_and_switches_only_to_visible_national_data(self):
+        day = date(2026, 9, 10)
+        national = 'national_independent_refinery_utilization'
+        weekly = [
+            row(national, day, 54, source='national'),
+            row(national, day - timedelta(days=7), 56),
+        ]
+        shandong = [
+            row('utilization', day - timedelta(days=1), 49, source='shandong'),
+            row('utilization', day - timedelta(days=8), 48),
+        ]
+        for mode in ('strict', 'reconstruction', 'daily_final'):
+            result = model.utilization_signal(weekly + shandong, day, mode)
+            self.assertEqual((result['selected_scope'], result['rate_pct'],
+                              result['weekly_change_pp']), ('shandong', 49, 1))
+            result = model.utilization_signal(weekly, day, mode)
+            self.assertEqual((result['selected_scope'], result['rate_pct'],
+                              result['weekly_change_pp']), ('national', 54, -2))
+            self.assertEqual(result['source'], 'national')
+            stale = row('utilization', day - timedelta(days=11), 49)
+            future = dict(shandong[0], released=model.cutoff(day + timedelta(days=1)))
+            result = model.utilization_signal([weekly[0], stale, future], day, mode)
+            self.assertEqual(result['selected_scope'], 'national')
+            self.assertIsNone(result['weekly_change_pp'])
+            self.assertIsNone(model.utilization_signal([stale, future], day, mode)['rate_pct'])
+
+    def test_utilization_fallback_reaches_supply_features(self):
+        day = date(2026, 9, 10)
+        prices = [row('gasoline92_price', day, 8000)]
+        rows = [row('national_independent_refinery_utilization', day, 54)]
+        _, values, groups = model.features(rows, prices, model.FUELS['92#汽油'], day, 'strict')
+        self.assertEqual(values['utilization_level'], 54)
+        self.assertIsNone(values['utilization_weekly_delta'])
+        self.assertEqual(groups['utilization_level'], '炼厂供给')
+
     def test_demand_candidate_is_optional_and_uses_visible_sales(self):
         day = date(2026, 10, 10)
         prices = [row('gasoline92_price', day-timedelta(days=i), 8000+i*20)
