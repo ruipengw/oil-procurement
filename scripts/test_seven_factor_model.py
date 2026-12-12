@@ -29,6 +29,46 @@ class SevenFactorChecks(unittest.TestCase):
         self.assertGreater(candidate['rebound_confirmation'], 0)
         self.assertEqual(candidate['rally_demand_fade'], 0)
 
+    def test_weekly_national_inventory_visibility_in_all_modes(self):
+        for mode in ('strict', 'reconstruction', 'daily_final'):
+            rows, _ = model.read_data(mode)
+            before = model.weekly_inventory_context(rows, date(2026, 12, 9), mode)
+            after = model.weekly_inventory_context(rows, date(2026, 12, 10), mode)
+            self.assertEqual(before['fuels']['gasoline']['price_pressure'], 'unknown')
+            self.assertEqual(after['fuels']['gasoline']['price_pressure'], 'upward')
+            self.assertEqual(after['fuels']['diesel']['price_pressure'], 'downward')
+            self.assertEqual(after['fuels']['total']['price_pressure'], 'downward')
+            self.assertEqual(after['fuels']['gasoline']['weekly_change_pp'], -1.52)
+            self.assertFalse(after['affects_price_forecast'])
+            expired = model.weekly_inventory_context(rows, date(2026, 12, 21), mode)
+            self.assertEqual(expired['fuels']['diesel']['status'], 'missing_or_stale')
+
+    def test_weekly_auxiliary_uses_conservative_availability(self):
+        r = {'published_at': '2026-12-10T15:33:40+08:00',
+             'available_at': '2026-12-10T16:30:00+08:00'}
+        self.assertEqual(model.released(r).isoformat(), r['available_at'])
+
+    def test_weekly_changes_cannot_be_taken_from_a_different_week(self):
+        day = date(2026, 12, 10)
+        extra = {'weekly_auxiliary': True, 'period': 'weekly', 'scope': '中国独立炼厂'}
+        rows = [row('national_independent_diesel_inventory_capacity_rate', day, 23.03,
+                    unit='%', **extra),
+                row('national_independent_diesel_inventory_capacity_rate_wow_change',
+                    day-timedelta(days=7), -3, unit='percentage_point', **extra)]
+        item = model.weekly_inventory_context(rows, day, 'strict')['fuels']['diesel']
+        self.assertIsNone(item['weekly_change_pp'])
+        self.assertEqual(item['price_pressure'], 'unknown')
+
+    def test_weekly_context_does_not_change_price_features(self):
+        day = date(2026, 12, 10)
+        prices = [row('gasoline92_price', day-timedelta(days=i), 8000+i*20)
+                  for i in range(4)]
+        extra = row('national_independent_gasoline_inventory_capacity_rate', day, 17.74,
+                    weekly_auxiliary=True, period='weekly', scope='中国独立炼厂', unit='%')
+        ids = model.FUELS['92#汽油']
+        self.assertEqual(model.features([], prices, ids, day, 'strict'),
+                         model.features([extra], prices, ids, day, 'strict'))
+
     def test_later_release_is_unavailable(self):
         day = date(2026, 11, 1)
         r = row('diesel_sales_ratio', day, 90, released=model.cutoff(day+timedelta(days=1)))

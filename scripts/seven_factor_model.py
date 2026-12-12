@@ -32,6 +32,11 @@ def released(row):
         if stamp.tzinfo is None:
             return None
         stamps.append(stamp)
+    if row.get('available_at'):
+        stamp = datetime.fromisoformat(row['available_at'])
+        if stamp.tzinfo is None:
+            return None
+        stamps.append(stamp)
     if row.get('available_on'):
         stamps.append(datetime.combine(date.fromisoformat(row['available_on']), time.max, CHINA))
     return max(stamps) if stamps else None
@@ -60,7 +65,7 @@ def read_data(mode):
         if mode == 'reconstruction' and row.get('screenshot'):
             # An explicit assumption for historical experiments, never strict OOS.
             stamp = cutoff(day)
-        if mode == 'daily_final':
+        if mode == 'daily_final' and not row.get('weekly_auxiliary'):
             if row['id'].endswith('_futures_settlement'):
                 # Overseas settlement on T is a domestic next-morning input.
                 day += timedelta(days=1)
@@ -176,6 +181,52 @@ def features(rows, price_rows, ids, origin, mode, demand_features=False):
     return current, values, groups
 
 
+
+def weekly_inventory_context(rows, origin, mode):
+    """Separate weekly national context; never changes fitted price features/weights."""
+    source_rows = [r for r in rows if r.get('weekly_auxiliary')
+                   and r.get('period') == 'weekly' and r.get('scope') == '中国独立炼厂'
+                   and r.get('unit') in ('%', 'percentage_point', '10k_t')]
+    result = {'frequency': 'weekly', 'scope': '中国独立炼厂',
+              'cutoff': cutoff(origin), 'max_age_days': 10,
+              'role': 'auxiliary_judgment_only', 'affects_price_forecast': False,
+              'fuels': {}}
+    for fuel in ('gasoline', 'diesel', 'total'):
+        ident = f'national_independent_{fuel}_inventory_capacity_rate'
+        points = observations(source_rows, ident, origin, mode, 10)
+        day, level, _ = latest_pair(points)
+        item = {'status': 'missing_or_stale', 'observation_date': day,
+                'capacity_rate_pct': level, 'weekly_change_pp': None,
+                'volume_change_10k_t': None, 'price_pressure': 'unknown',
+                'reason': '没有信息边界内、十日内的同口径周度资料'}
+        if day is not None:
+            # Changes must refer to this observation week; never pair other weeks.
+            delta_id = f'national_independent_{fuel}_inventory_capacity_rate_wow_change'
+            volume_id = f'national_independent_{fuel}_inventory_volume_wow_change'
+            delta = observations(source_rows, delta_id, origin, mode).get(day)
+            volume = observations(source_rows, volume_id, origin, mode).get(day)
+            signals = [v for v in (delta, volume) if v is not None]
+            signs = {int(np.sign(v)) for v in signals if v != 0}
+            pressure = ('mixed' if len(signs) > 1 else 'downward' if 1 in signs
+                        else 'upward' if -1 in signs else 'neutral' if signals else 'unknown')
+            evidence = [r for r in source_rows if r['id'] == ident and r['day'] == day
+                        and r['released'] is not None and r['released'] <= cutoff(origin)]
+            item.update(status='available', weekly_change_pp=delta,
+                        volume_change_10k_t=volume, price_pressure=pressure,
+                        reason={'downward': '累库，对价格形成下行压力',
+                                'upward': '去库，对价格形成支撑',
+                                'mixed': '库容率与库存量变化方向不一致',
+                                'neutral': '周度变化持平',
+                                'unknown': '只有库存水平，缺少同周变化依据'}[pressure],
+                        published_at=evidence[-1].get('published_at'),
+                        available_at=evidence[-1].get('available_at'),
+                        source=evidence[-1].get('source'),
+                        sample_size=evidence[-1].get('sample_size'))
+        result['fuels'][fuel] = item
+    result['interpretation'] = '分油品判断各用自身周变化；总库存单列。全国背景不替代山东库存，不按牌号拆分，不外推金额。'
+    return result
+
+
 def predict(train, query, alpha, horizon):
     names = list(query['x'])
     x = np.array([[r['x'][k] if r['x'][k] is not None else np.nan for k in names] for r in train])
@@ -286,7 +337,8 @@ def run_fuel(rows, ids, as_of, mode, demand_features=False):
             'coverage_status': 'seven_groups_available' if len(coverage) == 7 and all(g['available'] for g in coverage.values()) else 'incomplete_inputs',
             'alpha': alpha, 'alpha_selected_on_day1': bool(tested),
             'day1_tuning_mae': losses, 'held_out_metrics': {h: score(t) for h, t in trials.items()},
-            'held_out_trials': trials, 'coverage': coverage, 'forecasts': forecasts}
+            'held_out_trials': trials, 'coverage': coverage, 'forecasts': forecasts,
+            'weekly_inventory_context': weekly_inventory_context(rows, as_of, mode)['fuels'][ids[1]]}
 
 
 def main():
@@ -304,6 +356,7 @@ def main():
               'status': 'research_only', 'reference_horizons': [2, 3], 'minimum_training_rows': MIN_TRAIN,
               'limitation': 'Daily-final mode maps same-week final values backwards. This is retrospective research, not point-in-time OOS. Missing weeks remain empty.',
               'demand_features': args.demand_features,
+              'weekly_inventory_context': weekly_inventory_context(rows, args.as_of, args.mode),
               'fuels': {fuel: run_fuel(rows, ids, args.as_of, args.mode, args.demand_features) for fuel, ids in FUELS.items()}}
     text = json.dumps(report, ensure_ascii=False, indent=2, default=str, allow_nan=False)+'\n'
     if args.output:
