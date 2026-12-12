@@ -1,0 +1,287 @@
+"""Seven-factor research model. Select settings using next-day error only."""
+import argparse
+from collections import defaultdict
+from datetime import date, datetime, time, timedelta, timezone
+from hashlib import sha256
+import json
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+CHINA = timezone(timedelta(hours=8))
+MIN_TRAIN = 12
+ALPHAS = (1.0, 10.0, 100.0)
+FUELS = {
+    '92#汽油': ('gasoline92_price', 'gasoline', 'gasoline_inventory_rate'),
+    '95#汽油': ('gasoline95_price', 'gasoline', 'gasoline_inventory_rate'),
+    '0#柴油': ('diesel0_verified_price', 'diesel', 'diesel_inventory'),
+    '-10#柴油': ('diesel_minus10_verified_price', 'diesel', 'diesel_inventory'),
+    '-20#柴油': ('diesel_minus20_verified_price', 'diesel', 'diesel_inventory'),
+}
+
+
+def cutoff(day):
+    return datetime.combine(day, time(20), CHINA)
+
+
+def released(row):
+    stamps = []
+    if row.get('published_at'):
+        stamp = datetime.fromisoformat(row['published_at'])
+        if stamp.tzinfo is None:
+            return None
+        stamps.append(stamp)
+    if row.get('available_on'):
+        stamps.append(datetime.combine(date.fromisoformat(row['available_on']), time.max, CHINA))
+    return max(stamps) if stamps else None
+
+
+def read_data(mode):
+    path = ROOT / 'data/v22-market-backfill.json'
+    raw = path.read_bytes()
+    rows = json.loads(raw)['records']
+    # Preserve previously published evidence when a later screenshot revised a value.
+    previous = [r['previous_record'] for r in rows if r.get('previous_record')]
+    result = []
+    for row in rows + previous:
+        if not isinstance(row.get('value'), (int, float)) or isinstance(row['value'], bool):
+            continue
+        if not np.isfinite(row['value']):
+            raise ValueError('Non-finite observation')
+        stamp = released(row)
+        day = date.fromisoformat(row['date'])
+        if mode == 'reconstruction' and row.get('screenshot'):
+            # An explicit assumption for historical experiments, never strict OOS.
+            stamp = cutoff(day)
+        result.append({**row, 'day': day, 'released': stamp})
+    return result, sha256(raw).hexdigest()
+
+
+def observations(rows, ident, origin, mode, max_age=None):
+    visible = [r for r in rows if r['id'] == ident and r['day'] <= origin
+               and r['released'] is not None and r['released'] <= cutoff(origin)]
+    if ident.endswith('_futures_settlement') and visible:
+        latest = max(visible, key=lambda r: (r['day'], r['released']))
+        visible = [r for r in visible if r.get('contract') == latest.get('contract')]
+    by_day = defaultdict(list)
+    for row in visible:
+        by_day[row['day']].append(row)
+    clean = {}
+    for day, group in by_day.items():
+        confirmed = [r for r in group if r.get('screenshot')]
+        values = {r['value'] for r in (confirmed or group)}
+        if len(values) == 1 and (max_age is None or (origin - day).days <= max_age):
+            clean[day] = next(iter(values))
+    return clean
+
+
+def latest_pair(values):
+    items = sorted(values.items())
+    if not items:
+        return None, None, None
+    day, value = items[-1]
+    delta = value - items[-2][1] if len(items) > 1 else None
+    return day, value, delta
+
+
+def features(rows, price_rows, ids, origin, mode):
+    price_id, fuel, inventory_id = ids
+    prices = observations(price_rows, price_id, origin, mode)
+    if origin not in prices:
+        return None
+    days = sorted(prices)
+    current = prices[origin]
+    values = {}
+    groups = {}
+
+    def put(group, name, value):
+        values[name] = value
+        groups[name] = group
+
+    for lag in (1, 3, 5):
+        prior = days[-1-lag] if len(days) > lag else None
+        usable = prior is not None and (origin - prior).days <= lag * 3
+        change = 100 * (current / prices[prior] - 1) if usable and prices[prior] > 0 else None
+        put('炼厂价格', f'price_{lag}', change)
+    velocity = None
+    if len(days) >= 3 and (origin-days[-3]).days <= 6:
+        p, q = prices[days[-2]], prices[days[-3]]
+        velocity = values['price_1'] - 100*(p/q-1) if q > 0 and values['price_1'] is not None else None
+    put('炼厂价格', 'price_velocity', velocity)
+    sales = observations(rows, fuel+'_sales_ratio', origin, mode)
+    recent = [sales.get(origin-timedelta(days=i)) for i in range(3)]
+    put('产销比', 'sales_level', recent[0]-100 if recent[0] is not None else None)
+    put('产销比', 'sales_delta', recent[0]-recent[1] if None not in recent[:2] else None)
+    put('产销比', 'sales_mean3', sum(recent)/3-100 if None not in recent else None)
+    # Each oil representation has its own columns. Spot and futures stay separate.
+    for ident in ('brent_spot', 'wti_spot', 'brent_futures_settlement', 'wti_futures_settlement'):
+        points = observations(rows, ident, origin, mode, 14)
+        days_oil = sorted(points)
+        fresh = bool(days_oil) and (origin-days_oil[-1]).days <= 4
+        for lag in (1, 3):
+            valid = fresh and len(days_oil) > lag
+            v = 100*(points[days_oil[-1]]/points[days_oil[-1-lag]]-1) if valid else None
+            put('国际原油', ident+f'_{lag}', v)
+    for ident, group, age in ((inventory_id, '分油品库存', 10),
+                             ('utilization', '炼厂供给', 10),
+                             ('refining_margin', '炼油利润', 10)):
+        points = observations(rows, ident, origin, mode)
+        day, value, delta = latest_pair(points)
+        fresh = day is not None and (origin-day).days <= age
+        dates = sorted(points)
+        weekly = fresh and len(dates) >= 2 and (dates[-1]-dates[-2]).days == 7
+        put(group, ident+'_level', value if fresh else None)
+        put(group, ident+'_weekly_delta', delta if weekly else None)
+    adjustments = [r for r in rows if r['id'] == 'official_adjustment'
+                   and r.get('scope') == '全国' and r['day'] <= origin
+                   and r['released'] and r['released'] <= cutoff(origin)
+                   and (r.get('fuel') in (None, fuel))]
+    # Generic zero applies to both fuels. Nonzero needs an explicit fuel.
+    adjustments = [r for r in adjustments if r['value'] == 0 or r.get('fuel') == fuel]
+    last = max(adjustments, key=lambda r: r['day'], default=None)
+    fresh = last is not None and (origin-last['day']).days <= 20
+    put('零售调价', 'official_change', last['value'] if fresh else None)
+    put('零售调价', 'days_since_adjustment', (origin-last['day']).days if fresh else None)
+    shock = values['brent_futures_settlement_1']
+    for key in ('price_5', 'sales_mean3'):
+        value = shock*values[key] if shock is not None and values[key] is not None else None
+        put('国际原油', 'oil_interaction_'+key, value)
+    return current, values, groups
+
+
+def predict(train, query, alpha, horizon):
+    names = list(query['x'])
+    x = np.array([[r['x'][k] if r['x'][k] is not None else np.nan for k in names] for r in train])
+    q = np.array([query['x'][k] if query['x'][k] is not None else np.nan for k in names])
+    active = np.isfinite(x).any(axis=0)
+    x, q = x[:, active], q[active]
+    # All imputation and scaling use training rows only.
+    median = np.nanmedian(x, axis=0)
+    missing, query_missing = np.isnan(x), np.isnan(q)
+    x, q = np.where(missing, median, x), np.where(query_missing, median, q)
+    x, q = np.column_stack((x, missing)), np.concatenate((q, query_missing))
+    center, scale = x.mean(axis=0), x.std(axis=0)
+    scale[scale == 0] = 1
+    z = (x-center)/scale
+    y = np.array([r['labels'][horizon]['change'] for r in train])
+    beta = np.linalg.solve(z.T@z+alpha*np.eye(x.shape[1]), z.T@(y-y.mean()))
+    value = float(y.mean()+((q-center)/scale)@beta)
+    available = [n for n, enabled in zip(names, active) if enabled and query['x'][n] is not None]
+    return value, available
+
+
+def score(trials):
+    if not trials:
+        return {'n': 0, 'mae_cny_t': None, 'direction_hit_rate': None}
+    y = np.array([r['actual'] for r in trials])
+    p = np.array([r['predicted'] for r in trials])
+    return {'n': len(trials), 'mae_cny_t': float(np.abs(p-y).mean()),
+            'direction_hit_rate': float((np.sign(p) == np.sign(y)).mean()),
+            'hold_flat_mae_cny_t': float(np.abs(y).mean()),
+            'last_change_mae_cny_t': float(np.mean([abs(r['last_change']-r['actual']) for r in trials]))}
+
+
+def run_fuel(rows, ids, as_of, mode):
+    price_id = ids[0]
+    prices = [r for r in rows if r['id'] == price_id and r.get('series') == '山东地炼均价']
+    origins = sorted({r['day'] for r in prices if r['day'] <= as_of})
+    known_labels = observations(prices, price_id, as_of, mode)
+    samples = []
+    for origin in origins:
+        built = features(rows, prices, ids, origin, mode)
+        if built is None:
+            continue
+        base, x, groups = built
+        if x['price_1'] is None:
+            continue
+        labels = {}
+        for horizon in (1, 2, 3):
+            target = origin+timedelta(days=horizon)
+            if target in known_labels:
+                stamps = [r['released'] for r in prices if r['day'] == target and r['released']
+                          and r['released'] <= cutoff(as_of) and r['value'] == known_labels[target]]
+                labels[horizon] = {'change': known_labels[target]-base, 'released': min(stamps)}
+        samples.append({'origin': origin, 'base': base, 'x': x, 'labels': labels})
+    next_day = [s for s in samples if 1 in s['labels']]
+    # The early 70% selects alpha exclusively on horizon 1. The remainder is held out.
+    split = int(len(next_day)*0.7)
+    boundary = next_day[split]['origin'] if split < len(next_day) else as_of
+    losses = {}
+    for alpha in ALPHAS:
+        errors = []
+        for query in next_day[:split]:
+            train = [s for s in next_day if s['origin'] < query['origin']
+                     and s['labels'][1]['released'] <= cutoff(query['origin'])]
+            if len(train) >= MIN_TRAIN:
+                value, _ = predict(train, query, alpha, 1)
+                errors.append(abs(value-query['labels'][1]['change']))
+        losses[alpha] = float(np.mean(errors)) if errors else None
+    tested = [a for a in ALPHAS if losses[a] is not None]
+    alpha = min(tested, key=losses.get) if tested else ALPHAS[1]
+    trials = {h: [] for h in (1, 2, 3)}
+    for query in samples:
+        if query['origin'] < boundary:
+            continue
+        for h in trials:
+            train = [s for s in samples if s['origin'] < query['origin'] and h in s['labels']
+                     and s['labels'][h]['released'] <= cutoff(query['origin'])]
+            if len(train) < MIN_TRAIN or h not in query['labels']:
+                continue
+            value, _ = predict(train, query, alpha, h)
+            trials[h].append({'origin': query['origin'], 'predicted': value,
+                             'actual': query['labels'][h]['change'],
+                             'last_change': (query['base']-query['base']/(1+query['x']['price_1']/100))*h})
+    built = features(rows, prices, ids, as_of, mode)
+    forecasts, coverage = {}, {}
+    if built:
+        base, x, groups = built
+        query = {'x': x}
+        previous_change = 0.0
+        for h in (1, 2, 3):
+            train = [s for s in samples if h in s['labels'] and s['labels'][h]['released'] <= cutoff(as_of)]
+            item = {'target_date': as_of+timedelta(days=h), 'training_n': len(train),
+                    'role': 'primary' if h == 1 else 'reference', 'change_cny_t': None,
+                    'price_cny_t': None, 'daily_change_cny_t': None}
+            if len(train) >= MIN_TRAIN and x['price_1'] is not None:
+                value, available = predict(train, query, alpha, h)
+                item.update(change_cny_t=value, price_cny_t=base+value,
+                            daily_change_cny_t=value-previous_change if previous_change is not None else None)
+                previous_change = value
+                if h == 1:
+                    coverage = {g: {'available': [], 'missing': []} for g in set(groups.values())}
+                    for name, group in groups.items():
+                        coverage[group]['available' if name in available else 'missing'].append(name)
+            else:
+                previous_change = None
+            forecasts[h] = item
+    return {'price_series': '山东地炼均价', 'same_day_base': built[0] if built else None,
+            'historical_feature_rows': len(samples),
+            'coverage_status': 'seven_groups_available' if len(coverage) == 7 and all(g['available'] for g in coverage.values()) else 'incomplete_inputs',
+            'alpha': alpha, 'alpha_selected_on_day1': bool(tested),
+            'day1_tuning_mae': losses, 'held_out_metrics': {h: score(t) for h, t in trials.items()},
+            'held_out_trials': trials, 'coverage': coverage, 'forecasts': forecasts}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--as-of', type=date.fromisoformat, required=True)
+    parser.add_argument('--mode', choices=('strict', 'reconstruction'), default='strict')
+    parser.add_argument('--output', type=Path)
+    args = parser.parse_args()
+    rows, digest = read_data(args.mode)
+    report = {'model': 'Seven-factor initial research model', 'mode': args.mode,
+              'as_of': args.as_of, 'cutoff': cutoff(args.as_of), 'input_sha256': digest,
+              'primary_objective': 'next calendar day change MAE in CNY/t',
+              'status': 'research_only', 'reference_horizons': [2, 3], 'minimum_training_rows': MIN_TRAIN,
+              'limitation': 'Screenshot reconstruction assumes historical visibility; all seven groups may not have usable data.',
+              'fuels': {fuel: run_fuel(rows, ids, args.as_of, args.mode) for fuel, ids in FUELS.items()}}
+    text = json.dumps(report, ensure_ascii=False, indent=2, default=str, allow_nan=False)+'\n'
+    if args.output:
+        args.output.write_text(text)
+    else:
+        print(text)
+
+
+if __name__ == '__main__':
+    main()
