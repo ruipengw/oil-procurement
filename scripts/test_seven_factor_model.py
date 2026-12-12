@@ -34,7 +34,10 @@ class SevenFactorChecks(unittest.TestCase):
             rows, _ = model.read_data(mode)
             before = model.weekly_inventory_context(rows, date(2026, 12, 9), mode)
             after = model.weekly_inventory_context(rows, date(2026, 12, 10), mode)
-            self.assertEqual(before['fuels']['gasoline']['price_pressure'], 'unknown')
+            # Earlier weeks can become available as the historical series is filled.
+            # The Dec 10 observation itself must remain invisible on Dec 9.
+            self.assertNotEqual(before['fuels']['gasoline']['observation_date'], date(2026, 12, 10))
+            self.assertNotEqual(before['fuels']['diesel']['observation_date'], date(2026, 12, 10))
             self.assertEqual(after['fuels']['gasoline']['price_pressure'], 'upward')
             self.assertEqual(after['fuels']['diesel']['price_pressure'], 'downward')
             self.assertEqual(after['fuels']['total']['price_pressure'], 'downward')
