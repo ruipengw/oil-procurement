@@ -67,7 +67,8 @@ def read_data(mode):
             raise ValueError('Non-finite observation')
         stamp = released(row)
         day = date.fromisoformat(row['date'])
-        if mode == 'reconstruction' and row.get('screenshot'):
+        confirmed_noon = row.get('published_at_basis') == 'user_confirmed_image_noon_china' and stamp is not None
+        if mode == 'reconstruction' and row.get('screenshot') and not confirmed_noon:
             # An explicit assumption for historical experiments, never strict OOS.
             stamp = cutoff(day)
         if mode == 'daily_final' and not row.get('weekly_auxiliary'):
@@ -76,7 +77,8 @@ def read_data(mode):
                 day += timedelta(days=1)
             if row.get('effective_at'):
                 day = datetime.fromisoformat(row['effective_at']).date()
-            stamp = cutoff(day)
+            if not confirmed_noon:
+                stamp = cutoff(day)
         result.append({**row, 'day': day, 'released': stamp})
     return result, sha256(raw + policy_raw).hexdigest()
 
