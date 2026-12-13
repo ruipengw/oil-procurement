@@ -4,7 +4,7 @@
   "mode": "strict",
   "as_of": "2026-12-13",
   "cutoff": "2026-12-13 20:00:00+08:00",
-  "input_sha256": "2372c40e055b989b27fc390a0546d4b46bc1f1ad4a36f40ef43ed71376ce8a4a",
+  "input_sha256": "b0f7a079a681402b804c1df41ef94e524419c3f56bc77b25ddb005a928905ec3",
   "primary_objective": "posted-price first; next calendar day change MAE in CNY/t, transaction fallback reported separately",
   "status": "research_only",
   "reference_horizons": [
@@ -147,8 +147,8 @@
   },
   "fuels": {
     "92#汽油": {
-      "price_series": null,
-      "same_day_base": null,
+      "price_series": "隆众山东独立炼厂企业挂牌均价（价格表单）",
+      "same_day_base": 8465,
       "historical_feature_rows": 192,
       "coverage_status": "incomplete_inputs",
       "alpha": 100.0,
@@ -1702,7 +1702,41 @@
         ]
       },
       "coverage": {},
-      "forecasts": {},
+      "forecasts": {
+        "1": {
+          "target_date": "2026-12-14",
+          "training_n": 190,
+          "role": "primary",
+          "change_cny_t": null,
+          "price_cny_t": null,
+          "daily_change_cny_t": null,
+          "price_basis": "posted",
+          "price_series_key": "posted_enterprise",
+          "prediction_target": "挂牌价"
+        },
+        "2": {
+          "target_date": "2026-12-15",
+          "training_n": 188,
+          "role": "reference",
+          "change_cny_t": null,
+          "price_cny_t": null,
+          "daily_change_cny_t": null,
+          "price_basis": "posted",
+          "price_series_key": "posted_enterprise",
+          "prediction_target": "挂牌价"
+        },
+        "3": {
+          "target_date": "2026-12-16",
+          "training_n": 187,
+          "role": "reference",
+          "change_cny_t": null,
+          "price_cny_t": null,
+          "daily_change_cny_t": null,
+          "price_basis": "posted",
+          "price_series_key": "posted_enterprise",
+          "prediction_target": "挂牌价"
+        }
+      },
       "weekly_inventory_context": {
         "status": "available",
         "observation_date": "2026-12-10",
@@ -1765,17 +1799,27 @@
         "interpretation": "库存下降提供价格支撑，上升形成下行压力；属于库存因素方向，不是最终价格预测。"
       },
       "price_basis": "posted",
-      "visible_price_days": 193,
+      "visible_price_days": 194,
       "primary_prediction_target": "posted",
       "price_selection": {
-        "selected_basis": null,
-        "selected_series_key": null,
-        "selected_series": null,
-        "base_price_cny_t": null,
+        "source_evidence": [
+          {
+            "source": "https://chatgpt.com/library?file_id=libfile_fde3_f-22a16a5754b88191ab3bd8abb1632a55_1cf0e0cf02f881919ba53798f5e08bfd&account_id=personal",
+            "source_id": "shandong_posted_gasoline92_price",
+            "published_at": "2026-12-13T12:00:00+08:00",
+            "released": "2026-12-13 12:00:00+08:00",
+            "session": "表单取价时点（版次未标）"
+          }
+        ],
+        "selected_basis": "posted",
+        "selected_series_key": "posted_enterprise",
+        "selected_series": "隆众山东独立炼厂企业挂牌均价（价格表单）",
+        "base_price_cny_t": 8465,
         "observation_date": "2026-12-13",
         "is_fallback": false,
-        "fallback_reason": "挂牌价与成交价均无当日可用观测",
-        "primary_target": "posted"
+        "fallback_reason": null,
+        "primary_target": "posted",
+        "classification_note": null
       },
       "metrics_by_price_basis": {
         "posted": {
@@ -1802,9 +1846,9 @@
               "last_change_mae_cny_t": 155.41818181818172
             }
           },
-          "selected_origins": 193,
+          "selected_origins": 194,
           "available_price_days_by_series": {
-            "posted_enterprise": 193
+            "posted_enterprise": 194
           }
         },
         "transaction": {
@@ -1835,7 +1879,7 @@
       "series_reports": {
         "posted_enterprise": {
           "price_series": "隆众山东独立炼厂企业挂牌均价（价格表单）",
-          "same_day_base": null,
+          "same_day_base": 8465,
           "historical_feature_rows": 192,
           "coverage_status": "incomplete_inputs",
           "alpha": 100.0,
@@ -3389,7 +3433,41 @@
             ]
           },
           "coverage": {},
-          "forecasts": {},
+          "forecasts": {
+            "1": {
+              "target_date": "2026-12-14",
+              "training_n": 190,
+              "role": "primary",
+              "change_cny_t": null,
+              "price_cny_t": null,
+              "daily_change_cny_t": null,
+              "price_basis": "posted",
+              "price_series_key": "posted_enterprise",
+              "prediction_target": "挂牌价"
+            },
+            "2": {
+              "target_date": "2026-12-15",
+              "training_n": 188,
+              "role": "reference",
+              "change_cny_t": null,
+              "price_cny_t": null,
+              "daily_change_cny_t": null,
+              "price_basis": "posted",
+              "price_series_key": "posted_enterprise",
+              "prediction_target": "挂牌价"
+            },
+            "3": {
+              "target_date": "2026-12-16",
+              "training_n": 187,
+              "role": "reference",
+              "change_cny_t": null,
+              "price_cny_t": null,
+              "daily_change_cny_t": null,
+              "price_basis": "posted",
+              "price_series_key": "posted_enterprise",
+              "prediction_target": "挂牌价"
+            }
+          },
           "weekly_inventory_context": {
             "status": "available",
             "observation_date": "2026-12-10",
@@ -3452,7 +3530,7 @@
             "interpretation": "库存下降提供价格支撑，上升形成下行压力；属于库存因素方向，不是最终价格预测。"
           },
           "price_basis": "posted",
-          "visible_price_days": 193
+          "visible_price_days": 194
         },
         "transaction_main": {
           "price_series": "山东地炼均价",
@@ -3659,8 +3737,8 @@
       "backtest_selection": "挂牌优先；无可用挂牌时成交补缺；标签两端均为同一来源序列和价格类型"
     },
     "95#汽油": {
-      "price_series": null,
-      "same_day_base": null,
+      "price_series": "隆众山东独立炼厂企业挂牌均价（价格表单）",
+      "same_day_base": 8549,
       "historical_feature_rows": 192,
       "coverage_status": "incomplete_inputs",
       "alpha": 100.0,
@@ -5214,7 +5292,41 @@
         ]
       },
       "coverage": {},
-      "forecasts": {},
+      "forecasts": {
+        "1": {
+          "target_date": "2026-12-14",
+          "training_n": 190,
+          "role": "primary",
+          "change_cny_t": null,
+          "price_cny_t": null,
+          "daily_change_cny_t": null,
+          "price_basis": "posted",
+          "price_series_key": "posted_enterprise",
+          "prediction_target": "挂牌价"
+        },
+        "2": {
+          "target_date": "2026-12-15",
+          "training_n": 188,
+          "role": "reference",
+          "change_cny_t": null,
+          "price_cny_t": null,
+          "daily_change_cny_t": null,
+          "price_basis": "posted",
+          "price_series_key": "posted_enterprise",
+          "prediction_target": "挂牌价"
+        },
+        "3": {
+          "target_date": "2026-12-16",
+          "training_n": 187,
+          "role": "reference",
+          "change_cny_t": null,
+          "price_cny_t": null,
+          "daily_change_cny_t": null,
+          "price_basis": "posted",
+          "price_series_key": "posted_enterprise",
+          "prediction_target": "挂牌价"
+        }
+      },
       "weekly_inventory_context": {
         "status": "available",
         "observation_date": "2026-12-10",
@@ -5277,17 +5389,27 @@
         "interpretation": "库存下降提供价格支撑，上升形成下行压力；属于库存因素方向，不是最终价格预测。"
       },
       "price_basis": "posted",
-      "visible_price_days": 193,
+      "visible_price_days": 194,
       "primary_prediction_target": "posted",
       "price_selection": {
-        "selected_basis": null,
-        "selected_series_key": null,
-        "selected_series": null,
-        "base_price_cny_t": null,
+        "source_evidence": [
+          {
+            "source": "https://chatgpt.com/library?file_id=libfile_fde3_f-22a16a5754b88191ab3bd8abb1632a55_1cf0e0cf02f881919ba53798f5e08bfd&account_id=personal",
+            "source_id": "shandong_posted_gasoline95_price",
+            "published_at": "2026-12-13T12:00:00+08:00",
+            "released": "2026-12-13 12:00:00+08:00",
+            "session": "表单取价时点（版次未标）"
+          }
+        ],
+        "selected_basis": "posted",
+        "selected_series_key": "posted_enterprise",
+        "selected_series": "隆众山东独立炼厂企业挂牌均价（价格表单）",
+        "base_price_cny_t": 8549,
         "observation_date": "2026-12-13",
         "is_fallback": false,
-        "fallback_reason": "挂牌价与成交价均无当日可用观测",
-        "primary_target": "posted"
+        "fallback_reason": null,
+        "primary_target": "posted",
+        "classification_note": null
       },
       "metrics_by_price_basis": {
         "posted": {
@@ -5314,9 +5436,9 @@
               "last_change_mae_cny_t": 156.43636363636372
             }
           },
-          "selected_origins": 193,
+          "selected_origins": 194,
           "available_price_days_by_series": {
-            "posted_enterprise": 193
+            "posted_enterprise": 194
           }
         },
         "transaction": {
@@ -5346,7 +5468,7 @@
       "series_reports": {
         "posted_enterprise": {
           "price_series": "隆众山东独立炼厂企业挂牌均价（价格表单）",
-          "same_day_base": null,
+          "same_day_base": 8549,
           "historical_feature_rows": 192,
           "coverage_status": "incomplete_inputs",
           "alpha": 100.0,
@@ -6900,7 +7022,41 @@
             ]
           },
           "coverage": {},
-          "forecasts": {},
+          "forecasts": {
+            "1": {
+              "target_date": "2026-12-14",
+              "training_n": 190,
+              "role": "primary",
+              "change_cny_t": null,
+              "price_cny_t": null,
+              "daily_change_cny_t": null,
+              "price_basis": "posted",
+              "price_series_key": "posted_enterprise",
+              "prediction_target": "挂牌价"
+            },
+            "2": {
+              "target_date": "2026-12-15",
+              "training_n": 188,
+              "role": "reference",
+              "change_cny_t": null,
+              "price_cny_t": null,
+              "daily_change_cny_t": null,
+              "price_basis": "posted",
+              "price_series_key": "posted_enterprise",
+              "prediction_target": "挂牌价"
+            },
+            "3": {
+              "target_date": "2026-12-16",
+              "training_n": 187,
+              "role": "reference",
+              "change_cny_t": null,
+              "price_cny_t": null,
+              "daily_change_cny_t": null,
+              "price_basis": "posted",
+              "price_series_key": "posted_enterprise",
+              "prediction_target": "挂牌价"
+            }
+          },
           "weekly_inventory_context": {
             "status": "available",
             "observation_date": "2026-12-10",
@@ -6963,7 +7119,7 @@
             "interpretation": "库存下降提供价格支撑，上升形成下行压力；属于库存因素方向，不是最终价格预测。"
           },
           "price_basis": "posted",
-          "visible_price_days": 193
+          "visible_price_days": 194
         },
         "transaction_main": {
           "price_series": "山东地炼均价",
@@ -7070,8 +7226,8 @@
       "backtest_selection": "挂牌优先；无可用挂牌时成交补缺；标签两端均为同一来源序列和价格类型"
     },
     "0#柴油": {
-      "price_series": null,
-      "same_day_base": null,
+      "price_series": "隆众山东独立炼厂企业挂牌均价（价格表单）",
+      "same_day_base": 7338,
       "historical_feature_rows": 190,
       "coverage_status": "incomplete_inputs",
       "alpha": 100.0,
@@ -8598,7 +8754,41 @@
         ]
       },
       "coverage": {},
-      "forecasts": {},
+      "forecasts": {
+        "1": {
+          "target_date": "2026-12-14",
+          "training_n": 186,
+          "role": "primary",
+          "change_cny_t": null,
+          "price_cny_t": null,
+          "daily_change_cny_t": null,
+          "price_basis": "posted",
+          "price_series_key": "posted_enterprise",
+          "prediction_target": "挂牌价"
+        },
+        "2": {
+          "target_date": "2026-12-15",
+          "training_n": 184,
+          "role": "reference",
+          "change_cny_t": null,
+          "price_cny_t": null,
+          "daily_change_cny_t": null,
+          "price_basis": "posted",
+          "price_series_key": "posted_enterprise",
+          "prediction_target": "挂牌价"
+        },
+        "3": {
+          "target_date": "2026-12-16",
+          "training_n": 183,
+          "role": "reference",
+          "change_cny_t": null,
+          "price_cny_t": null,
+          "daily_change_cny_t": null,
+          "price_basis": "posted",
+          "price_series_key": "posted_enterprise",
+          "prediction_target": "挂牌价"
+        }
+      },
       "weekly_inventory_context": {
         "status": "available",
         "observation_date": "2026-12-10",
@@ -8661,17 +8851,27 @@
         "interpretation": "库存下降提供价格支撑，上升形成下行压力；属于库存因素方向，不是最终价格预测。"
       },
       "price_basis": "posted",
-      "visible_price_days": 191,
+      "visible_price_days": 192,
       "primary_prediction_target": "posted",
       "price_selection": {
-        "selected_basis": null,
-        "selected_series_key": null,
-        "selected_series": null,
-        "base_price_cny_t": null,
+        "source_evidence": [
+          {
+            "source": "https://chatgpt.com/library?file_id=libfile_fde3_f-22a16a5754b88191ab3bd8abb1632a55_1cf0e0cf02f881919ba53798f5e08bfd&account_id=personal",
+            "source_id": "shandong_posted_diesel0_price",
+            "published_at": "2026-12-13T12:00:00+08:00",
+            "released": "2026-12-13 12:00:00+08:00",
+            "session": "表单取价时点（版次未标）"
+          }
+        ],
+        "selected_basis": "posted",
+        "selected_series_key": "posted_enterprise",
+        "selected_series": "隆众山东独立炼厂企业挂牌均价（价格表单）",
+        "base_price_cny_t": 7338,
         "observation_date": "2026-12-13",
         "is_fallback": false,
-        "fallback_reason": "挂牌价与成交价均无当日可用观测",
-        "primary_target": "posted"
+        "fallback_reason": null,
+        "primary_target": "posted",
+        "classification_note": null
       },
       "metrics_by_price_basis": {
         "posted": {
@@ -8698,9 +8898,9 @@
               "last_change_mae_cny_t": 115.4074074074076
             }
           },
-          "selected_origins": 191,
+          "selected_origins": 192,
           "available_price_days_by_series": {
-            "posted_enterprise": 191
+            "posted_enterprise": 192
           }
         },
         "transaction": {
@@ -8731,7 +8931,7 @@
       "series_reports": {
         "posted_enterprise": {
           "price_series": "隆众山东独立炼厂企业挂牌均价（价格表单）",
-          "same_day_base": null,
+          "same_day_base": 7338,
           "historical_feature_rows": 190,
           "coverage_status": "incomplete_inputs",
           "alpha": 100.0,
@@ -10258,7 +10458,41 @@
             ]
           },
           "coverage": {},
-          "forecasts": {},
+          "forecasts": {
+            "1": {
+              "target_date": "2026-12-14",
+              "training_n": 186,
+              "role": "primary",
+              "change_cny_t": null,
+              "price_cny_t": null,
+              "daily_change_cny_t": null,
+              "price_basis": "posted",
+              "price_series_key": "posted_enterprise",
+              "prediction_target": "挂牌价"
+            },
+            "2": {
+              "target_date": "2026-12-15",
+              "training_n": 184,
+              "role": "reference",
+              "change_cny_t": null,
+              "price_cny_t": null,
+              "daily_change_cny_t": null,
+              "price_basis": "posted",
+              "price_series_key": "posted_enterprise",
+              "prediction_target": "挂牌价"
+            },
+            "3": {
+              "target_date": "2026-12-16",
+              "training_n": 183,
+              "role": "reference",
+              "change_cny_t": null,
+              "price_cny_t": null,
+              "daily_change_cny_t": null,
+              "price_basis": "posted",
+              "price_series_key": "posted_enterprise",
+              "prediction_target": "挂牌价"
+            }
+          },
           "weekly_inventory_context": {
             "status": "available",
             "observation_date": "2026-12-10",
@@ -10321,7 +10555,7 @@
             "interpretation": "库存下降提供价格支撑，上升形成下行压力；属于库存因素方向，不是最终价格预测。"
           },
           "price_basis": "posted",
-          "visible_price_days": 191
+          "visible_price_days": 192
         },
         "transaction_main": {
           "price_series": "山东地炼均价",
@@ -10528,8 +10762,8 @@
       "backtest_selection": "挂牌优先；无可用挂牌时成交补缺；标签两端均为同一来源序列和价格类型"
     },
     "-10#柴油": {
-      "price_series": null,
-      "same_day_base": null,
+      "price_series": "隆众山东独立炼厂企业挂牌均价（价格表单）",
+      "same_day_base": 7322,
       "historical_feature_rows": 192,
       "coverage_status": "incomplete_inputs",
       "alpha": 100.0,
@@ -12083,7 +12317,41 @@
         ]
       },
       "coverage": {},
-      "forecasts": {},
+      "forecasts": {
+        "1": {
+          "target_date": "2026-12-14",
+          "training_n": 190,
+          "role": "primary",
+          "change_cny_t": null,
+          "price_cny_t": null,
+          "daily_change_cny_t": null,
+          "price_basis": "posted",
+          "price_series_key": "posted_enterprise",
+          "prediction_target": "挂牌价"
+        },
+        "2": {
+          "target_date": "2026-12-15",
+          "training_n": 188,
+          "role": "reference",
+          "change_cny_t": null,
+          "price_cny_t": null,
+          "daily_change_cny_t": null,
+          "price_basis": "posted",
+          "price_series_key": "posted_enterprise",
+          "prediction_target": "挂牌价"
+        },
+        "3": {
+          "target_date": "2026-12-16",
+          "training_n": 187,
+          "role": "reference",
+          "change_cny_t": null,
+          "price_cny_t": null,
+          "daily_change_cny_t": null,
+          "price_basis": "posted",
+          "price_series_key": "posted_enterprise",
+          "prediction_target": "挂牌价"
+        }
+      },
       "weekly_inventory_context": {
         "status": "available",
         "observation_date": "2026-12-10",
@@ -12146,17 +12414,27 @@
         "interpretation": "库存下降提供价格支撑，上升形成下行压力；属于库存因素方向，不是最终价格预测。"
       },
       "price_basis": "posted",
-      "visible_price_days": 193,
+      "visible_price_days": 194,
       "primary_prediction_target": "posted",
       "price_selection": {
-        "selected_basis": null,
-        "selected_series_key": null,
-        "selected_series": null,
-        "base_price_cny_t": null,
+        "source_evidence": [
+          {
+            "source": "https://chatgpt.com/library?file_id=libfile_fde3_f-22a16a5754b88191ab3bd8abb1632a55_1cf0e0cf02f881919ba53798f5e08bfd&account_id=personal",
+            "source_id": "shandong_posted_diesel_minus10_price",
+            "published_at": "2026-12-13T12:00:00+08:00",
+            "released": "2026-12-13 12:00:00+08:00",
+            "session": "表单取价时点（版次未标）"
+          }
+        ],
+        "selected_basis": "posted",
+        "selected_series_key": "posted_enterprise",
+        "selected_series": "隆众山东独立炼厂企业挂牌均价（价格表单）",
+        "base_price_cny_t": 7322,
         "observation_date": "2026-12-13",
         "is_fallback": false,
-        "fallback_reason": "挂牌价与成交价均无当日可用观测",
-        "primary_target": "posted"
+        "fallback_reason": null,
+        "primary_target": "posted",
+        "classification_note": null
       },
       "metrics_by_price_basis": {
         "posted": {
@@ -12183,9 +12461,9 @@
               "last_change_mae_cny_t": 195.63636363636394
             }
           },
-          "selected_origins": 193,
+          "selected_origins": 194,
           "available_price_days_by_series": {
-            "posted_enterprise": 193
+            "posted_enterprise": 194
           }
         },
         "transaction": {
@@ -12215,7 +12493,7 @@
       "series_reports": {
         "posted_enterprise": {
           "price_series": "隆众山东独立炼厂企业挂牌均价（价格表单）",
-          "same_day_base": null,
+          "same_day_base": 7322,
           "historical_feature_rows": 192,
           "coverage_status": "incomplete_inputs",
           "alpha": 100.0,
@@ -13769,7 +14047,41 @@
             ]
           },
           "coverage": {},
-          "forecasts": {},
+          "forecasts": {
+            "1": {
+              "target_date": "2026-12-14",
+              "training_n": 190,
+              "role": "primary",
+              "change_cny_t": null,
+              "price_cny_t": null,
+              "daily_change_cny_t": null,
+              "price_basis": "posted",
+              "price_series_key": "posted_enterprise",
+              "prediction_target": "挂牌价"
+            },
+            "2": {
+              "target_date": "2026-12-15",
+              "training_n": 188,
+              "role": "reference",
+              "change_cny_t": null,
+              "price_cny_t": null,
+              "daily_change_cny_t": null,
+              "price_basis": "posted",
+              "price_series_key": "posted_enterprise",
+              "prediction_target": "挂牌价"
+            },
+            "3": {
+              "target_date": "2026-12-16",
+              "training_n": 187,
+              "role": "reference",
+              "change_cny_t": null,
+              "price_cny_t": null,
+              "daily_change_cny_t": null,
+              "price_basis": "posted",
+              "price_series_key": "posted_enterprise",
+              "prediction_target": "挂牌价"
+            }
+          },
           "weekly_inventory_context": {
             "status": "available",
             "observation_date": "2026-12-10",
@@ -13832,7 +14144,7 @@
             "interpretation": "库存下降提供价格支撑，上升形成下行压力；属于库存因素方向，不是最终价格预测。"
           },
           "price_basis": "posted",
-          "visible_price_days": 193
+          "visible_price_days": 194
         },
         "transaction_main": {
           "price_series": "山东地炼均价",
@@ -14302,7 +14614,7 @@
       "backtest_selection": "挂牌优先；无可用挂牌时成交补缺；标签两端均为同一来源序列和价格类型"
     }
   },
-  "generated_at": "2026-12-13T21:34:23.538193+08:00",
+  "generated_at": "2026-12-13T21:45:30.540557+08:00",
   "deployment_feature": "unified-inventory-v1",
   "publication_status": "published_research_model",
   "refresh_policy": "rebuild on source data or model changes",
