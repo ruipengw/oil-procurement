@@ -1,9 +1,12 @@
 """Seven-factor research model. Select settings using next-day error only."""
 import argparse
 from collections import defaultdict
+from contextlib import closing
 from datetime import date, datetime, time, timedelta, timezone
 from hashlib import sha256
 import json
+import os
+import sqlite3
 from pathlib import Path
 
 import numpy as np
@@ -45,6 +48,43 @@ def released(row):
     return max(stamps) if stamps else None
 
 
+NOON_PRICE_IDS = {
+    '92#汽油': 'shandong_noon_gasoline92_price',
+    '95#汽油': 'shandong_noon_gasoline95_price',
+    '0#柴油': 'shandong_noon_diesel0_price',
+    '-10#柴油': 'shandong_noon_diesel_minus10_price',
+}
+
+
+def read_noon_quotes():
+    path = os.environ.get('SHANDONG_NOON_QUOTES_DB')
+    if not path:
+        return [], b''
+    uri = Path(path).expanduser().resolve().as_uri() + '?mode=ro'
+    query = '''
+        SELECT "日期", "牌号", "价格", "发布时间", "来源网址"
+        FROM "山东地炼午间报价均价"
+        WHERE "记录类型" = '企业均价' AND "版本" = '午间'
+          AND "单位" = '元/吨' AND "价格" > 0
+        ORDER BY "日期", "牌号"
+    '''
+    with closing(sqlite3.connect(uri, uri=True)) as conn:
+        points = conn.execute(query).fetchall()
+    rows = []
+    for day, grade, price, published, url in points:
+        if grade not in NOON_PRICE_IDS:
+            continue
+        stamp = datetime.fromisoformat(published)
+        if stamp.tzinfo is None or stamp.astimezone(CHINA).date().isoformat() != day:
+            raise ValueError(f'Invalid noon quote publication timestamp: {day}')
+        rows.append({
+            'date': day, 'id': NOON_PRICE_IDS[grade], 'value': price,
+            'series': '山东地炼午间报价均价', 'source': url,
+            'published_at': published, 'session': '午间',
+        })
+    return rows, json.dumps(rows, ensure_ascii=False).encode('utf-8')
+
+
 def read_data(mode):
     path = ROOT / 'data/v22-market-backfill.json'
     raw = path.read_bytes()
@@ -57,6 +97,9 @@ def read_data(mode):
         mapped_ids = {'gasoline_inventory_rate', 'diesel_inventory', 'utilization'}
         rows = [r for r in rows if r['id'] not in mapped_ids] + daily_rows
         raw += daily_raw
+    noon_rows, noon_raw = read_noon_quotes()
+    rows += noon_rows
+    raw += noon_raw
     # Preserve previously published evidence when a later screenshot revised a value.
     previous = [r['previous_record'] for r in rows if r.get('previous_record')]
     result = []
@@ -77,7 +120,7 @@ def read_data(mode):
                 day += timedelta(days=1)
             if row.get('effective_at'):
                 day = datetime.fromisoformat(row['effective_at']).date()
-            if not confirmed_noon:
+            if not confirmed_noon and row.get('session') != '午间':
                 stamp = cutoff(day)
         result.append({**row, 'day': day, 'released': stamp})
     return result, sha256(raw + policy_raw).hexdigest()
@@ -500,7 +543,7 @@ def run_fuel(rows, ids, as_of, mode, demand_features=False):
                     held_out_trials=preferred, metrics_by_price_basis=separated,
                     series_reports=reports,
                     price_policy_version=PRICE_POLICY['version'],
-                    backtest_selection='挂牌优先；无可用挂牌时成交补缺；标签两端均为同一来源序列和价格类型')
+                    backtest_selection='午间挂牌均价优先，缺失时按原报价及成交补缺顺序选择，标签两端使用同一价格序列')
     return selected
 
 
