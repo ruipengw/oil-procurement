@@ -27,6 +27,47 @@ FUELS = {
 }
 
 
+MARKET_SUPPLEMENT_PATH = ROOT / 'data/v33-market-2026-supplement.json'
+MARKET_SUPPLEMENT = json.loads(MARKET_SUPPLEMENT_PATH.read_text())
+CLOSURE = MARKET_SUPPLEMENT['shandong_market_closures']
+SALES_IDS = {'gasoline_sales_ratio', 'diesel_sales_ratio'}
+
+
+def shandong_market_closed(day):
+    return CLOSURE['from'] <= day.isoformat() <= CLOSURE['through']
+
+
+def supplemental_market_rows(existing):
+    existing_days = {(r['id'], r['date']) for r in existing if isinstance(r.get('value'), (int, float))}
+    for ident, dataset in MARKET_SUPPLEMENT['crude_sources'].items():
+        for day, value, *timestamps in dataset['records']:
+            if (ident, day) in existing_days:
+                continue
+            timing = (
+                {'available_at': timestamps[0]} if timestamps
+                else {'available_on': dataset['snapshot_date']}
+            )
+            yield {
+                'id': ident, 'date': day, 'value': value, 'unit': 'USD/bbl',
+                'series': dataset['series'], 'source': dataset['source'],
+                'source_name': dataset['source_name'], **timing,
+            }
+    existing_adjustments = {
+        (r['date'], r.get('fuel')) for r in existing if r['id'] == 'official_adjustment'
+    }
+    for event in MARKET_SUPPLEMENT['retail_adjustments']:
+        for fuel in ('gasoline', 'diesel'):
+            if (event['date'], fuel) in existing_adjustments:
+                continue
+            yield {
+                'id': 'official_adjustment', 'date': event['date'], 'fuel': fuel,
+                'value': event[fuel], 'unit': 'CNY/t', 'scope': '全国',
+                'series': '国家发改委国内汽柴油价格调整', 'source': event['source'],
+                'source_name': '国家发展改革委', 'announcement_date': event['announced_on'],
+                'available_at': event['effective_at'], 'effective_at': event['effective_at'],
+            }
+
+
 def cutoff(day):
     return datetime.combine(day, time(20), CHINA)
 
@@ -97,9 +138,10 @@ def read_data(mode):
         mapped_ids = {'gasoline_inventory_rate', 'diesel_inventory', 'utilization'}
         rows = [r for r in rows if r['id'] not in mapped_ids] + daily_rows
         raw += daily_raw
+    rows.extend(supplemental_market_rows(rows))
     noon_rows, noon_raw = read_noon_quotes()
     rows += noon_rows
-    raw += noon_raw
+    raw += noon_raw + MARKET_SUPPLEMENT_PATH.read_bytes()
     # Preserve previously published evidence when a later screenshot revised a value.
     previous = [r['previous_record'] for r in rows if r.get('previous_record')]
     result = []
@@ -122,6 +164,16 @@ def read_data(mode):
                 day = datetime.fromisoformat(row['effective_at']).date()
             if not confirmed_noon and row.get('session') != '午间':
                 stamp = cutoff(day)
+        if row['id'] in SALES_IDS and day.year == 2026:
+            if shandong_market_closed(day):
+                continue
+            published = day.isoformat() + 'T' + MARKET_SUPPLEMENT['daily_sales_availability']['local_time']
+            row = {**row, 'source_published_at': row.get('published_at'),
+                   'published_at': published, 'publication_time_basis': 'user_confirmed'}
+            stamp = datetime.fromisoformat(published)
+        if row['id'].endswith('_futures_close'):
+            # The continuous close has its own next-day availability rule.
+            stamp = released(row)
         result.append({**row, 'day': day, 'released': stamp})
     return result, sha256(raw + policy_raw).hexdigest()
 
@@ -201,6 +253,16 @@ def features(rows, price_rows, ids, origin, mode, demand_features=False):
             valid = fresh and len(days_oil) > lag
             v = 100*(points[days_oil[-1]]/points[days_oil[-1-lag]]-1) if valid else None
             put('国际原油', ident+f'_{lag}', v)
+    for benchmark in ('brent', 'wti'):
+        ident = f'{benchmark}_futures_close'
+        points = observations(rows, ident, origin, mode, 14)
+        days_oil = sorted(points)
+        fresh = bool(days_oil) and (origin-days_oil[-1]).days <= 4
+        for lag in (1, 3):
+            use_close = values[f'{benchmark}_futures_settlement_{lag}'] is None
+            valid = use_close and fresh and len(days_oil) > lag
+            change = 100*(points[days_oil[-1]]/points[days_oil[-1-lag]]-1) if valid else None
+            put('国际原油', ident+f'_{lag}', change)
     inventory = unified_inventory_signal(rows, fuel, inventory_id, origin, mode)
     put('分油品库存', inventory_id+'_level', inventory['capacity_rate_pct'])
     put('分油品库存', inventory_id+'_weekly_delta', inventory['weekly_change_pp'])
@@ -374,6 +436,7 @@ def score(trials):
 def run_price_series(rows, prices, ids, as_of, mode, demand_features=False):
     # Caller supplies exactly one registered price series and one quote basis.
     price_id = ids[0]
+    prices = [r for r in prices if not shandong_market_closed(r['day'])]
     origins = sorted({r['day'] for r in prices if r['day'] <= as_of})
     known_labels = observations(prices, price_id, as_of, mode)
     samples = []
@@ -434,6 +497,10 @@ def run_price_series(rows, prices, ids, as_of, mode, demand_features=False):
             item = {'target_date': as_of+timedelta(days=h), 'training_n': len(train),
                     'role': 'primary' if h == 1 else 'reference', 'change_cny_t': None,
                     'price_cny_t': None, 'daily_change_cny_t': None}
+            if shandong_market_closed(item['target_date']):
+                item['status'] = 'market_closed'
+                forecasts[h] = item
+                continue
             if len(train) >= MIN_TRAIN and x['price_1'] is not None:
                 value, available = predict(train, query, alpha, h)
                 item.update(change_cny_t=value, price_cny_t=base+value,
@@ -465,6 +532,7 @@ def price_pools(rows, price_id):
         if source_id is None:
             continue
         eligible = [r for r in rows if r['id'] == source_id
+                    and not shandong_market_closed(r['day'])
                     and r.get('series') == entry['series']
                     and (entry['basis'] != 'posted' or r.get('eligible_for_posted_price_research') is not False)]
         result[entry['key']] = {'policy': entry, 'rows': [
@@ -566,6 +634,7 @@ def main():
               'inventory_policy': INVENTORY_POLICY,
               'utilization_indicator': utilization_signal(rows, args.as_of, args.mode),
               'price_policy': PRICE_POLICY,
+              'shandong_market_closures': CLOSURE,
               'fuels': {fuel: run_fuel(rows, ids, args.as_of, args.mode, args.demand_features) for fuel, ids in FUELS.items()}}
     text = json.dumps(report, ensure_ascii=False, indent=2, default=str, allow_nan=False)+'\n'
     if args.output:
